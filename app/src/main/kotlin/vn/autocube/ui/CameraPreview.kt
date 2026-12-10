@@ -10,6 +10,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -73,7 +75,7 @@ fun CameraPreview(onObservation: (FaceObservation?) -> Unit, onError: () -> Unit
             worker.shutdown()
         }
     }
-    Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(28.dp))) {
         AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
         Canvas(Modifier.fillMaxSize()) {
             val left = size.width*.12f; val top = size.height*.12f

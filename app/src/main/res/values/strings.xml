@@ -2,7 +2,7 @@
     <string name="app_name">AutoCube</string>
     <string name="headline">Giải khối Rubik của bạn.</string>
     <string name="intro">Quét 6 mặt và làm theo từng bước xoay.</string>
-    <string name="offline">Rubik 3×3 · Dùng được offline</string>
+    <string name="offline">3×3 · Offline</string>
     <string name="manual">Nhập màu thủ công</string>
     <string name="continue_session">Tiếp tục</string>
     <string name="new_cube">Quét khối mới</string>
@@ -11,66 +11,81 @@
     <string name="cancel">Hủy</string>
     <string name="back">Quay lại</string>
     <string name="review">Kiểm tra 6 mặt</string>
-    <string name="review_help">Chọn mặt để nhập màu. Giữ mặt trên và mặt trước cố định theo hướng dẫn.</string>
+    <string name="review_help">Chạm một mặt để sửa màu.</string>
     <string name="fixed_scheme">Tâm mặc định: trên trắng, trước xanh lá. Đặt khối theo hai màu tâm này khi nhập.</string>
     <string name="face_u">Trên</string><string name="face_r">Phải</string><string name="face_f">Trước</string>
     <string name="face_d">Dưới</string><string name="face_l">Trái</string><string name="face_b">Sau</string>
     <string name="white">Trắng</string><string name="red">Đỏ</string><string name="green">Xanh lá</string>
     <string name="yellow">Vàng</string><string name="orange">Cam</string><string name="blue">Xanh dương</string>
-    <string name="solve">Tìm lời giải</string><string name="missing">Còn %1$d ô chưa nhập màu.</string>
+    <string name="solve">Tìm lời giải</string><string name="missing">Còn %1$d ô cần nhập.</string>
     <string name="count">%1$s: %2$d/9</string><string name="edit_face">Mặt %1$s</string>
     <string name="edge_up">Cạnh trên hướng về mặt %1$s</string>
-    <string name="choose_cell">Chọn một ô, sau đó chọn màu. Ô tâm được giữ cố định.</string>
+    <string name="choose_cell">Chọn ô → chọn màu. Tâm được cố định.</string>
     <string name="cell">Mặt %1$s, hàng %2$d cột %3$d, %4$s</string>
     <string name="unknown">Chưa nhập</string><string name="rotate">Xoay dữ liệu mặt 90°</string>
     <string name="rotate_warning">Chỉ xoay dữ liệu trên màn hình, không xoay lớp của khối thật.</string>
     <string name="done">Xong</string><string name="align">Căn hướng cầm khối</string>
     <string name="orientation">Trên: Trắng · Trước: Xanh lá</string>
     <string name="align_help">Đặt tâm trắng lên trên, tâm xanh lá hướng về bạn. Nếu đã xoay thêm khối ngoài hướng dẫn, hãy nhập lại màu hiện tại.</string>
-    <string name="aligned">Tôi đã cầm đúng</string>
+    <string name="aligned">Đã cầm đúng</string>
     <string name="guide">Hướng dẫn giải</string><string name="step">Bước %1$d / %2$d</string>
-    <string name="confirmed">Đã xác nhận %1$d / %2$d bước</string>
+    <string name="confirmed">%1$d / %2$d bước</string>
     <string name="replay">Xem lại động tác</string><string name="confirm_move">Đã xoay</string>
     <string name="mismatch">Khối không giống hình</string><string name="after_move">Sau khi xoay</string>
     <string name="before_move">Trước khi xoay</string>
     <string name="move_clockwise">Xoay mặt %1$s ¼ vòng theo chiều kim đồng hồ khi nhìn thẳng vào mặt đó.</string>
     <string name="move_prime">Xoay mặt %1$s ¼ vòng ngược chiều kim đồng hồ khi nhìn thẳng vào mặt đó.</string>
     <string name="move_double">Xoay mặt %1$s ½ vòng khi nhìn thẳng vào mặt đó.</string>
-    <string name="solving">Đang chuẩn bị bộ giải và tìm lời giải…</string>
+    <string name="solving">Đang tìm lời giải…</string>
     <string name="invalid_cube">Các màu hiện tại chưa tạo thành khối hợp lệ. Kiểm tra màu, hướng từng mặt và nhập lại nếu cần.</string>
     <string name="timeout">Chưa tìm được lời giải trong lần này. Hãy thử lại.</string>
     <string name="solve_failed">Chưa tính được lời giải đã kiểm chứng. Hãy kiểm tra lại màu.</string>
     <string name="save_failed">Chưa lưu được thay đổi. Tiến độ vẫn ở bước đã lưu trước đó; hãy thử lại thao tác.</string>
     <string name="restore_failed">Không đọc được phiên đã lưu. Bạn có thể nhập lại khối hiện tại.</string>
     <string name="close">Đóng</string><string name="recovery">Kiểm tra lại khối</string>
-    <string name="recovery_help">Căn lại mặt trên và mặt trước. Nếu vẫn khác hình, nhập lại đủ 6 mặt của khối đang cầm.</string>
+    <string name="recovery_help">Căn lại hướng cầm. Nếu vẫn khác, quét lại khối hiện tại.</string>
     <string name="realign">Căn lại hướng</string><string name="undo">Tôi xác nhận nhầm và chưa xoay</string>
     <string name="check_title">Khối của bạn đã hoàn thành chưa?</string>
-    <string name="check_help">Đã hết các bước. Hãy nhìn khối thật và kiểm tra cả 6 mặt.</string>
+    <string name="check_help">Kiểm tra cả 6 mặt của khối thật.</string>
     <string name="cube_solved">Khối đã giải</string><string name="not_yet">Chưa đúng</string>
     <string name="success">Bạn đã giải xong!</string><string name="another">Giải khối khác</string>
-    <string name="cube_description">Mô hình Rubik: mặt trên trắng, mặt trước xanh lá, mặt phải đỏ theo hướng chuẩn.</string>
-    <string name="saved_draft">Đã lưu %1$d / 54 ô</string>
+    <string name="cube_description">Mô hình Rubik 3D, hiển thị trạng thái dự kiến theo hướng cầm chuẩn.</string>
+    <string name="saved_draft">%1$d / 54 ô đã lưu</string>
     <string name="scan">Quét Rubik</string>
     <string name="scan_setup">Chuẩn bị quét</string>
     <string name="begin_scan">Bắt đầu quét</string>
     <string name="scan_setup_help">Đặt điện thoại vững, dùng camera sau và ánh sáng đều. Chỉ xoay toàn khối giữa các mặt, không xoay từng lớp. Đưa mặt cần quét trực diện vào khung và giữ đúng màu ở cạnh trên.</string>
-    <string name="scan_target">Quét mặt %1$s</string>
-    <string name="scan_top">Cạnh trên hướng về tâm màu %1$s</string>
-    <string name="scan_center">Tâm mặt đang quét phải là %1$s</string>
-    <string name="camera_explain">Cho phép camera để đọc màu trên khối Rubik.</string>
-    <string name="camera_denied">Chưa có quyền camera. Cho phép quét hoặc nhập màu thủ công; nếu đã chặn quyền, hãy mở cài đặt.</string>
+    <string name="scan_target">Mặt %1$s</string>
+    <string name="scan_top">Cạnh trên: %1$s</string>
+    <string name="scan_center">Tâm: %1$s</string>
+    <string name="camera_explain">Bật camera để quét khối.</string>
+    <string name="camera_denied">Chưa có quyền camera. Cấp quyền hoặc mở cài đặt.</string>
     <string name="allow_camera">Cho phép camera</string>
     <string name="open_settings">Mở cài đặt</string>
-    <string name="camera_failed">Chưa mở được camera. Bạn có thể thử lại hoặc nhập màu thủ công.</string>
+    <string name="camera_failed">Không mở được camera. Thử lại hoặc nhập màu.</string>
     <string name="retry_camera">Thử lại camera</string>
-    <string name="scan_hold">Căn 9 ô vào khung và giữ yên. Tránh bóng tối và phản sáng.</string>
-    <string name="scan_ready">Mẫu màu đã ổn định. Kiểm tra khối nằm đúng trong khung rồi chụp.</string>
+    <string name="scan_hold">Căn khối vào khung · Giữ yên</string>
+    <string name="scan_ready">Đã ổn định · Sẵn sàng chụp</string>
     <string name="capture_face">Chụp mặt</string>
-    <string name="confirm_colors">Kiểm tra 9 màu vừa đọc</string>
-    <string name="scan_edit_help">Chạm ô rồi chọn màu để sửa. Dấu ? là ô cần kiểm tra kỹ. Xác nhận màu của cả 9 ô trước khi lưu.</string>
-    <string name="center_mismatch">Màu tâm chưa đúng mặt đang quét. Kiểm tra hướng khối hoặc sửa màu nhận diện.</string>
-    <string name="save_face">Lưu mặt</string>
+    <string name="confirm_colors">Màu đã đúng chưa?</string>
+    <string name="scan_edit_help">Chạm ô để sửa · ? cần kiểm tra</string>
+    <string name="center_mismatch">Tâm chưa đúng. Kiểm tra hướng khối.</string>
+    <string name="save_face">Màu đúng, lưu mặt</string>
     <string name="recapture">Chụp lại</string>
-    <string name="rescan_face">Quét lại một mặt</string>
+    <string name="rescan_face">Quét lại mặt</string>
+    <string name="home_title">Giải Rubik.</string>
+    <string name="home_subtitle">Từng bước một.</string>
+    <string name="saved_session">Tiếp tục khối của bạn</string>
+    <string name="orientation_top">Trên · Trắng</string>
+    <string name="orientation_front">Trước · Xanh lá</string>
+    <string name="help">Hướng dẫn</string>
+    <string name="setup_brief">Giữ nguyên các lớp. Chỉ xoay toàn khối giữa các mặt quét.</string>
+    <string name="align_brief">Giữ khối theo hai tâm màu này.</string>
+    <string name="check_short">Kiểm tra khối</string>
+    <string name="turn_face">Mặt %1$s</string>
+    <string name="turn_half">½ vòng · 180°</string>
+    <string name="turn_counter">¼ vòng · Ngược chiều kim đồng hồ</string>
+    <string name="turn_clockwise">¼ vòng · Theo chiều kim đồng hồ</string>
+    <string name="rotation_perspective">Chiều xoay được tính khi nhìn thẳng vào mặt đang xoay. Bấm Xem lại để xem mẫu; chỉ bấm Đã xoay sau khi xoay khối thật.</string>
+    <string name="look_at_face">Nhìn thẳng vào mặt đang xoay.</string>
 </resources>

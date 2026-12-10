@@ -12,8 +12,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -35,33 +38,24 @@ class MainActivity : ComponentActivity() {
     var newDialog by remember { mutableStateOf(false) }
     BackHandler(state.screen!=Screen.Home) { if(state.busy)vm.cancelSolve() else vm.back() }
     val title=when(state.screen){Screen.Home->R.string.app_name; Screen.Setup->R.string.scan_setup; Screen.Scan->R.string.scan; Screen.Review->R.string.review; Screen.Align->R.string.align
-        Screen.Guide->R.string.guide;Screen.Check->R.string.check_title;Screen.Complete->R.string.success}
-    Scaffold(topBar={TopAppBar(title={Text(stringResource(title))},navigationIcon={
-        if(state.screen!=Screen.Home)TextButton(onClick={if(state.busy)vm.cancelSolve() else vm.back()}){Text(stringResource(R.string.back))}
+        Screen.Guide->R.string.guide;Screen.Check->R.string.check_short;Screen.Complete->R.string.app_name}
+    val backLabel = stringResource(R.string.back)
+    Scaffold(topBar={TopAppBar(colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent), title={Text(stringResource(title), style = MaterialTheme.typography.titleLarge)},navigationIcon={
+        if(state.screen!=Screen.Home)TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={if(state.busy)vm.cancelSolve() else vm.back()}){Text("‹", fontSize = 30.sp, modifier = Modifier.semantics { contentDescription = backLabel })}
     })}) { insets ->
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max=640.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+            if (state.screen == Screen.Guide) GuideScreen(state, vm)
+            else key(state.screen) { Column(Modifier.widthIn(max=640.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement=Arrangement.spacedBy(16.dp)) {
                 when(state.screen) {
-                    Screen.Home -> {
-                        Text(stringResource(R.string.headline),style=MaterialTheme.typography.displaySmall)
-                        Text(stringResource(R.string.intro),style=MaterialTheme.typography.bodyLarge)
-                        CubeViewport(Cube.SOLVED)
-                        Text(stringResource(R.string.offline),style=MaterialTheme.typography.bodyMedium)
-                        if(state.session!=null || state.draft.count{it=='?'}<48 || state.samples.any{it!=null}) {
-                            Text(state.session?.let{stringResource(R.string.confirmed,it.confirmed,it.moves.size)}
-                                ?:stringResource(R.string.saved_draft,state.draft.count{it!='?'}))
-                            PrimaryAction(stringResource(R.string.continue_session),!state.busy){vm.resume()}
-                            SecondaryAction(stringResource(R.string.new_cube),!state.busy){newDialog=true}
-                        } else {
-                            PrimaryAction(stringResource(R.string.scan),!state.busy){vm.openScan()}
-                            SecondaryAction(stringResource(R.string.manual),!state.busy){vm.openReview()}
-                        }
-                    }
+                    Screen.Home -> HomeScreen(state, vm) { newDialog = true }
                     Screen.Setup -> {
                         CubeViewport(Cube.SOLVED)
-                        Text(stringResource(R.string.scan_setup_help))
-                        Text(stringResource(R.string.fixed_scheme))
+                        SoftPanel {
+                            Orientation()
+                            Text(stringResource(R.string.setup_brief), style = MaterialTheme.typography.bodyLarge)
+                        }
+                        HelpDisclosure(stringResource(R.string.scan_setup_help))
                         PrimaryAction(stringResource(R.string.begin_scan),!state.busy){vm.beginScan()}
                         SecondaryAction(stringResource(R.string.manual),!state.busy){vm.openReview()}
                     }
@@ -69,11 +63,12 @@ class MainActivity : ComponentActivity() {
                     Screen.Review -> ReviewScreen(state,vm)
                     Screen.Align -> {
                         CubeViewport(state.session?.predicted ?: Cube.SOLVED)
-                        Orientation();Text(stringResource(R.string.align_help))
+                        SoftPanel { Orientation(); Text(stringResource(R.string.align_brief)) }
+                        HelpDisclosure(stringResource(R.string.align_help))
                         PrimaryAction(stringResource(R.string.aligned),!state.busy){vm.aligned()}
                         SecondaryAction(stringResource(R.string.new_cube),!state.busy){newDialog=true}
                     }
-                    Screen.Guide -> GuideScreen(state,vm)
+                    Screen.Guide -> Unit
                     Screen.Check -> {
                         CubeViewport(state.session?.predicted ?: Cube.SOLVED)
                         Text(stringResource(R.string.check_help))
@@ -81,20 +76,21 @@ class MainActivity : ComponentActivity() {
                         SecondaryAction(stringResource(R.string.not_yet),!state.busy){vm.recover()}
                     }
                     Screen.Complete -> {
+                        Text(stringResource(R.string.success), style = MaterialTheme.typography.displaySmall)
                         CubeViewport(Cube.SOLVED)
                         PrimaryAction(stringResource(R.string.another),!state.busy){vm.newCube()}
                     }
                 }
                 if(state.busy) { CircularProgressIndicator(color=MaterialTheme.colorScheme.secondary)
                     if(state.solving){Text(stringResource(R.string.solving));SecondaryAction(stringResource(R.string.cancel)){vm.cancelSolve()}} }
-            }
+            } }
         }
     }
-    state.error?.let { message -> AlertDialog(onDismissRequest=vm::dismissError,text={Text(stringResource(message))},confirmButton={TextButton(onClick=vm::dismissError){Text(stringResource(R.string.close))}}) }
+    state.error?.let { message -> AlertDialog(onDismissRequest=vm::dismissError,text={Text(stringResource(message))},confirmButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick=vm::dismissError){Text(stringResource(R.string.close))}}) }
     if(newDialog)AlertDialog(onDismissRequest={newDialog=false},title={Text(stringResource(R.string.new_title))},text={Text(stringResource(R.string.new_warning))},
-        confirmButton={TextButton(onClick={newDialog=false;vm.newCube()}){Text(stringResource(R.string.new_cube))}},dismissButton={TextButton(onClick={newDialog=false}){Text(stringResource(R.string.cancel))}})
+        confirmButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={newDialog=false;vm.newCube()}){Text(stringResource(R.string.new_cube))}},dismissButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={newDialog=false}){Text(stringResource(R.string.cancel))}})
     if(state.recovery)AlertDialog(onDismissRequest=vm::dismissRecovery,title={Text(stringResource(R.string.recovery))},text={
         Column { Text(stringResource(R.string.recovery_help));SecondaryAction(stringResource(R.string.undo),!state.busy){vm.undo()}
             SecondaryAction(stringResource(R.string.new_cube),!state.busy){vm.dismissRecovery();newDialog=true} }
-    },confirmButton={TextButton(onClick=vm::realign){Text(stringResource(R.string.realign))}},dismissButton={TextButton(onClick=vm::dismissRecovery){Text(stringResource(R.string.close))}})
+    },confirmButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick=vm::realign){Text(stringResource(R.string.realign))}},dismissButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick=vm::dismissRecovery){Text(stringResource(R.string.close))}})
 }

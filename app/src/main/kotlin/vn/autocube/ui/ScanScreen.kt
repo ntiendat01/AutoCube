@@ -46,8 +46,10 @@ fun ScanScreen(state: AppState, vm: AppViewModel) {
     var selectedCell by remember(face) { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { observation=null }
     Text(stringResource(R.string.scan_target,faceName(face)),style=MaterialTheme.typography.headlineMedium)
-    Text(stringResource(R.string.scan_top,stringResource(ColorNames[ScanPlan.top(face).ordinal])))
-    Text(stringResource(R.string.scan_center,stringResource(ColorNames[face.ordinal])),style=MaterialTheme.typography.bodyMedium)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        ColorLabel(stringResource(R.string.scan_top,stringResource(ColorNames[ScanPlan.top(face).ordinal])), StickerColors[ScanPlan.top(face).ordinal], Modifier.weight(1f))
+        ColorLabel(stringResource(R.string.scan_center,stringResource(ColorNames[face.ordinal])), StickerColors[face.ordinal], Modifier.weight(1f))
+    }
     if (!allowed) {
         Text(stringResource(if(denied)R.string.camera_denied else R.string.camera_explain))
         PrimaryAction(stringResource(R.string.allow_camera)) { permission.launch(Manifest.permission.CAMERA) }
@@ -66,7 +68,7 @@ fun ScanScreen(state: AppState, vm: AppViewModel) {
     if (captured == null) {
         key(face) { CameraPreview(onObservation={observation=it},onError={failed=true;observation=null}) }
         val current=observation
-        Text(stringResource(if(current?.stable==true)R.string.scan_ready else R.string.scan_hold))
+        Text(stringResource(if(current?.stable==true)R.string.scan_ready else R.string.scan_hold), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         PrimaryAction(stringResource(R.string.capture_face),!state.busy && current?.stable==true) {
             if(current != null && SystemClock.elapsedRealtime()-current.sampledAt < 1000) {
                 captured=current

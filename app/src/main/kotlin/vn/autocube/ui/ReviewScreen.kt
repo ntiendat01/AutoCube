@@ -13,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -25,19 +27,31 @@ import vn.autocube.cube.*
 @Composable fun ReviewScreen(state: AppState, vm: AppViewModel) {
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
     Text(stringResource(R.string.review_help),style=MaterialTheme.typography.bodyLarge)
-    Text(stringResource(R.string.fixed_scheme),style=MaterialTheme.typography.bodyMedium)
+    Orientation()
     Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally) {
         val rows = listOf(listOf(null,Face.U,null,null), listOf(Face.L,Face.F,Face.R,Face.B), listOf(null,Face.D,null,null))
         rows.forEach { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
             row.forEach { face -> Box(Modifier.weight(1f).aspectRatio(.85f)) {
-                if (face != null) Column(Modifier.fillMaxSize().clickable(enabled=!state.busy) { editing=face.ordinal },horizontalAlignment=Alignment.CenterHorizontally) {
+                if (face != null) Column(Modifier.fillMaxSize().padding(3.dp).shadow(3.dp,RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceContainer,RoundedCornerShape(10.dp)).clickable(enabled=!state.busy) { editing=face.ordinal },horizontalAlignment=Alignment.CenterHorizontally) {
                     FaceGrid(state.draft,face,Modifier.weight(1f))
                     Text(faceName(face),style=MaterialTheme.typography.bodyMedium)
                 }
             } }
         } }
     }
-    Face.entries.forEach { face -> Text(stringResource(R.string.count,stringResource(ColorNames[face.ordinal]),state.draft.count{it==face.name[0]}),style=MaterialTheme.typography.bodyMedium) }
+    SoftPanel {
+        Face.entries.chunked(3).forEach { faces ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                faces.forEach { face ->
+                    val count = state.draft.count { it == face.name[0] }
+                    val name = stringResource(ColorNames[face.ordinal])
+                    Column(Modifier.weight(1f).semantics { contentDescription = "$name $count/9" }) {
+                        ColorLabel("$count/9", StickerColors[face.ordinal])
+                    }
+                }
+            }
+        }
+    }
     val missing=state.draft.count{it=='?'}
     if(missing>0)Text(stringResource(R.string.missing,missing))
     PrimaryAction(stringResource(R.string.solve), !state.busy && missing==0) { vm.solve() }
@@ -94,6 +108,6 @@ import vn.autocube.cube.*
         }
     }
     if(rotateDialog)AlertDialog(onDismissRequest={rotateDialog=false},text={Text(stringResource(R.string.rotate_warning))},
-        confirmButton={TextButton(onClick={vm.rotate(face);rotateDialog=false}){Text(stringResource(R.string.rotate))}},
-        dismissButton={TextButton(onClick={rotateDialog=false}){Text(stringResource(R.string.cancel))}})
+        confirmButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={vm.rotate(face);rotateDialog=false}){Text(stringResource(R.string.rotate))}},
+        dismissButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={rotateDialog=false}){Text(stringResource(R.string.cancel))}})
 }

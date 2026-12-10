@@ -38,3 +38,5 @@ export GRADLE_USER_HOME="$PWD/.tools/gradle-home"
 ```
 
 `.tools/` và đường dẫn SDK riêng của máy được bỏ qua bởi Git. App không có quyền mạng và không cần tải model/tables khi dùng; lần solve đầu tạo bảng tìm kiếm trên CPU nền.
+
+Ảnh UI chạy trên emulator: [Home sáng](docs/screenshots/home-light.png), [Home tối](docs/screenshots/home-dark.png), [Guide](docs/screenshots/guide-light.png).

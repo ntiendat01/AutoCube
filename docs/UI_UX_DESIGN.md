@@ -1,8 +1,26 @@
 # AutoCube — UI/UX implementation guide
 
-Phiên bản 1.0 · 10/12/2026 · Android native / Jetpack Compose.
+Phiên bản 1.1 · 10/12/2026 · Android native / Jetpack Compose.
 
 Đây là chuẩn thị giác và tương tác để triển khai MVP, bổ sung cho [DESIGN.md](DESIGN.md). Màu chủ đạo theo yêu cầu: **mint thiên xanh dương (cyan mint)**. File này là nguồn chuẩn cho token, typography, component và bố cục; [SPEC.md](SPEC.md) là nguồn chuẩn cho nghiệp vụ và tiến độ giải. Đây là đặc tả, chưa phải UI đã chạy trên thiết bị.
+
+## Bản nâng cấp 3D và rút gọn nội dung — 10/12/2026
+
+Yêu cầu mới của người dùng: tăng cảm giác 3D, giảm chữ dư. Các quyết định dưới đây thay thế phần mô tả thị giác cũ nếu có khác biệt:
+
+- Cube dùng các cubie có vỏ tối, sticker bo góc và inset, perspective projection, ánh sáng theo mặt và bóng tiếp xúc. Cùng geometry/domain move transform như trước; demo không xác nhận bước.
+- Vùng cube có halo mint rất nhẹ, góc bo 32dp; không dùng khung căn camera làm trang trí quanh cube. Màu sticker giữ nhận diện, shading tiết chế; camera/editor không dùng tint ánh sáng này.
+- Home chỉ giữ chip “3×3 · Offline”, headline hai dòng “Giải Rubik. / Từng bước một.”, cube và CTA. Không lặp lại câu mô tả luồng.
+- CTA mint cao tối thiểu 58dp, radius 20dp, elevation 5dp/pressed 1dp; soft panel radius 24dp. Phân cấp text action nhỏ hơn CTA.
+- Hướng cầm rút thành hai nhãn có swatch và tên màu. Setup chỉ giữ cảnh báo không xoay lớp; chi tiết đặt máy/ánh sáng vào “Hướng dẫn”.
+- Guide nhóm ký hiệu, mặt và hướng xoay trong panel; vẫn giữ “Nhìn thẳng vào mặt đang xoay”. Trạng thái trước/sau nằm cùng hàng số bước. Replay, xác nhận và recovery giữ hành vi cũ.
+- Review thay 6 dòng đếm màu bằng lưới 3×2 có nhãn truy cập tên màu/số lượng; net có mặt nổi nhẹ, vẫn chọn cả mặt để mở editor.
+- Scan giữ mặt cần quét, hướng cạnh trên, tâm màu, một dòng chất lượng và CTA. Không xóa chỉ dẫn thiết yếu về orientation, sửa màu hoặc cảnh báo tâm sai.
+- Trên màn thấp (<700dp), tên mặt và chiều xoay nằm trước cube; viewport dùng tỷ lệ ngang hơn để nhường chỗ cho thao tác.
+- Màn Guide cố định thanh “Đã xoay”/recovery ở dưới; nội dung cube và lời hướng dẫn cuộn riêng trên màn nhỏ.
+- Mỗi màn reset vị trí cuộn khi đổi route, để CTA/màn mới không mở ở giữa nội dung.
+
+Đây là quy tắc bàn giao thiết kế, không phải tuyên bố visual QA đã pass. Ghi kết quả kiểm tra thực tế trong IMPLEMENTATION_STATUS.md.
 
 ## 1. Ý tưởng thiết kế
 
