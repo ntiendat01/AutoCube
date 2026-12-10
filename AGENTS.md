@@ -4,7 +4,7 @@
 
 AutoCube là app Android native giải Rubik vật lý 3×3. Đọc `docs/SCOPE.md`, `docs/SPEC.md`, `docs/DESIGN.md`, `docs/UI_UX_DESIGN.md`, `docs/ARCHITECTURE.md` và mốc liên quan trong `docs/ROADMAP.md` trước khi triển khai.
 
-Repo hiện chỉ có tài liệu. Không mô tả command, test, dependency hoặc tính năng chưa tồn tại là đã chạy/hoàn thành. Khi scaffold xong phải cập nhật README với môi trường và command thực tế.
+Repo đã có Android scaffold, cube engine, solver, CameraX scan và luồng nhập màu alpha. Đọc `docs/IMPLEMENTATION_STATUS.md` để biết giới hạn hiện tại. Không mô tả camera, test thiết bị hoặc tính năng chưa tồn tại là đã hoàn thành. Lệnh build/test và môi trường nằm trong README.
 
 MVP đã chốt: quét 6 mặt → người dùng sửa/xác nhận → validate → solve offline → hướng dẫn 3D → xác nhận từng bước. Không tự mở rộng sang theo dõi động tác camera, tài khoản, backend, quảng cáo hay loại cube khác nếu task không yêu cầu.
 

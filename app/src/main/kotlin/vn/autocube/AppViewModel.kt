@@ -1,0 +1,153 @@
+package vn.autocube
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import vn.autocube.cube.*
+import vn.autocube.data.SessionStore
+import vn.autocube.solver.*
+import vn.autocube.vision.*
+
+enum class Screen { Home, Setup, Scan, Review, Align, Guide, Check, Complete }
+data class AppState(
+    val screen: Screen = Screen.Home, val draft: String = emptyDraft(), val session: SolveSession? = null,
+    val samples: List<Int?> = List(54) { null }, val scanFace: Face = Face.F,
+    val busy: Boolean = true, val solving: Boolean = false, val error: Int? = null, val recovery: Boolean = false
+)
+fun emptyDraft() = (0..53).joinToString("") { if (it % 9 == 4) Face.entries[it / 9].name else "?" }
+
+class AppViewModel(app: Application) : AndroidViewModel(app) {
+    private val store = SessionStore(app)
+    private val solver = TwoPhaseSolver()
+    private val mutable = MutableStateFlow(AppState())
+    val state = mutable.asStateFlow()
+    private var solveJob: Job? = null
+    private var needsAlignment = false
+    init {
+        viewModelScope.launch {
+            try {
+                val saved = withContext(Dispatchers.IO) { store.load() }
+                mutable.value = AppState(draft = saved?.draft ?: emptyDraft(), session = saved?.session, samples = saved?.samples ?: List(54){null}, busy = false)
+            } catch (_: Exception) { mutable.value = AppState(busy = false, error = R.string.restore_failed) }
+        }
+    }
+    fun openScan() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Setup, error = null) }
+    fun beginScan() {
+        val s = mutable.value
+        val face = ScanPlan.order.firstOrNull { s.samples[it.ordinal*9+4] == null } ?: Face.F
+        mutable.value = s.copy(screen = Screen.Scan, scanFace = face)
+    }
+    fun chooseScanFace(face: Face) {
+        if (!mutable.value.busy) mutable.value = mutable.value.copy(scanFace = face)
+    }
+    fun saveScan(face: Face, colors: List<Rgb>, labels: String) {
+        val s = mutable.value
+        if (s.busy || s.screen != Screen.Scan || s.scanFace != face || colors.size != 9 || labels.length != 9) return
+        if (labels[4] != face.name[0]) return
+        val raw = s.samples.toMutableList()
+        val draft = s.draft.toCharArray()
+        for (i in 0..8) {
+            val index = face.ordinal*9+i
+            draft[index] = labels[i]
+            val guess = ColorReader.classify(colors[i])
+            raw[index] = if (i == 4 || labels[i] == guess.face.name[0]) colors[i].packed else null
+        }
+        val complete = Face.entries.all { raw[it.ordinal*9+4] != null }
+        val merged = if (complete) ScanPlan.merge(String(draft),raw) else String(draft)
+        val next = ScanPlan.order.firstOrNull { raw[it.ordinal*9+4] == null } ?: face
+        checkpoint(s.copy(draft = merged, samples = raw.toList(), session = null, scanFace = next,
+            screen = if (complete) Screen.Review else Screen.Scan, error = null))
+    }
+    fun openReview() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Review, error = null) }
+    fun resume() {
+        val s = mutable.value
+        mutable.value = s.copy(screen = if (s.session == null && s.samples.any{it != null} && s.samples.filterIndexed{i,_->i%9==4}.any{it==null}) Screen.Setup else if (s.session == null) Screen.Review else Screen.Align, error = null)
+    }
+    fun back() {
+        if (mutable.value.busy && !mutable.value.solving) return
+        solveJob?.cancel()
+        mutable.value = mutable.value.copy(screen = Screen.Home, busy = false, solving = false, recovery = false)
+    }
+    fun dismissError() { mutable.value = mutable.value.copy(error = null) }
+    fun edit(index: Int, face: Face) {
+        if (mutable.value.busy || index % 9 == 4) return
+        val chars = mutable.value.draft.toCharArray(); chars[index] = face.name[0]
+        val raw = mutable.value.samples.toMutableList(); raw[index] = null
+        checkpoint(mutable.value.copy(draft = String(chars), samples = raw.toList(), session = null, error = null))
+    }
+    fun rotate(face: Face) {
+        val s = mutable.value
+        if (s.busy) return
+        val a = s.draft.toCharArray(); val start = face.ordinal * 9
+        val order = intArrayOf(6,3,0,7,4,1,8,5,2)
+        for (i in 0..8) a[start+i] = s.draft[start+order[i]]
+        val raw = s.samples.toMutableList()
+        for (i in 0..8) raw[start+i] = s.samples[start+order[i]]
+        checkpoint(s.copy(draft = String(a), samples = raw.toList(), session = null))
+    }
+    fun newCube(scan: Boolean = true) { if (!mutable.value.busy) checkpoint(AppState(screen = if (scan) Screen.Setup else Screen.Review, busy = false)) }
+    fun solve() {
+        val s = mutable.value
+        if (s.busy || '?' in s.draft) return
+        val validation = CubeValidator.validate(Cube(s.draft))
+        val valid = validation.valid ?: run { mutable.value = s.copy(error = R.string.invalid_cube); return }
+        mutable.value = s.copy(busy = true, solving = true, error = null)
+        solveJob = viewModelScope.launch {
+            try {
+                when (val result = solver.solve(valid)) {
+                    is SolveResult.Success -> {
+                        val session = SolveSession(valid.cube, result.moves)
+                        saveAndPublish(s.copy(session = session, screen = if (session.finished) Screen.Check else Screen.Align))
+                    }
+                    SolveResult.Timeout -> mutable.value = s.copy(error = R.string.timeout)
+                    SolveResult.Failed -> mutable.value = s.copy(error = R.string.solve_failed)
+                }
+            } catch (e: CancellationException) { throw e }
+            catch (_: Exception) { mutable.value = s.copy(error = R.string.solve_failed) }
+        }
+    }
+    fun cancelSolve() {
+        if (!mutable.value.solving) return
+        solveJob?.cancel(); mutable.value = mutable.value.copy(busy = false, solving = false)
+    }
+    fun pauseGuide() {
+        needsAlignment = true
+        if (mutable.value.screen == Screen.Guide) mutable.value = mutable.value.copy(screen = Screen.Align)
+    }
+    fun aligned() {
+        needsAlignment = false
+        val session = mutable.value.session ?: return
+        mutable.value = mutable.value.copy(screen = if (session.finished) Screen.Check else Screen.Guide, recovery = false)
+    }
+    fun confirm(revision: Long, index: Int) {
+        val s = mutable.value
+        if (s.busy || s.screen != Screen.Guide) return
+        val old = s.session ?: return
+        val next = old.confirm(revision, index)
+        if (next == old) return
+        checkpoint(s.copy(session = next, screen = if (next.finished) Screen.Check else Screen.Guide))
+    }
+    fun recover() { mutable.value = mutable.value.copy(recovery = true) }
+    fun dismissRecovery() { mutable.value = mutable.value.copy(recovery = false) }
+    fun realign() { mutable.value = mutable.value.copy(recovery = false, screen = Screen.Align) }
+    fun undo() {
+        val s = mutable.value; val session = s.session ?: return
+        if (!s.busy) checkpoint(s.copy(session = session.undoConfirmation(), recovery = false, screen = Screen.Align))
+    }
+    fun completed() { checkpoint(mutable.value.copy(screen = Screen.Complete, session = null, draft = emptyDraft(), samples = List(54){null})) }
+    private fun checkpoint(next: AppState) {
+        if (mutable.value.busy) return
+        mutable.value = mutable.value.copy(busy = true)
+        viewModelScope.launch { saveAndPublish(next) }
+    }
+    private suspend fun saveAndPublish(next: AppState) {
+        try {
+            withContext(Dispatchers.IO) { store.save(next.draft, next.session, next.samples) }
+            mutable.value = next.copy(busy = false, solving = false,
+                screen = if (needsAlignment && next.screen == Screen.Guide) Screen.Align else next.screen)
+        } catch (_: Exception) { mutable.value = mutable.value.copy(busy = false, solving = false, error = R.string.save_failed) }
+    }
+}

@@ -2,10 +2,11 @@
 
 Ứng dụng Android giúp người dùng giải Rubik 3×3 đang cầm trên tay: quét 6 mặt, kiểm tra màu, tính lời giải offline và làm theo hướng dẫn 3D từng bước.
 
-**Trạng thái:** đã có bộ đặc tả; chưa triển khai app. Scope MVP được người dùng chọn ngày 10/12/2026: người dùng xác nhận mỗi bước xoay. Tự nhận biết lần xoay qua camera thuộc giai đoạn sau.
+**Trạng thái:** đang triển khai bản alpha quét camera và nhập màu thủ công; xem [tiến độ và giới hạn](docs/IMPLEMENTATION_STATUS.md). Scope MVP được người dùng chọn ngày 10/12/2026: người dùng xác nhận mỗi bước xoay. Tự nhận biết lần xoay qua camera thuộc giai đoạn sau.
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Trạng thái triển khai](docs/IMPLEMENTATION_STATUS.md) | Tính năng đã code, kết quả kiểm tra và giới hạn bản alpha |
 | [Scope](docs/SCOPE.md) | Người dùng, phạm vi MVP, tiêu chí phát hành |
 | [Product specs](docs/SPEC.md) | Luồng, quy tắc Rubik, trạng thái và acceptance criteria |
 | [Thiết kế](docs/DESIGN.md) | Màn hình, wireframe, màu sắc, tương tác, accessibility |
@@ -14,4 +15,26 @@
 | [Kế hoạch triển khai](docs/ROADMAP.md) | Mốc triển khai, thử nghiệm kỹ thuật, checklist kiểm thử |
 | [AGENTS.md](AGENTS.md) | Quy tắc dành cho coding agent làm việc trong repo |
 
-Quyết định nền tảng: native Kotlin + Jetpack Compose, CameraX, xử lý trên thiết bị, solver 3×3 qua adapter. Chưa chọn thư viện solver cụ thể hoặc khóa phiên bản dependency; các việc đó nằm ở mốc thử nghiệm kỹ thuật.
+Quyết định nền tảng: native Kotlin + Jetpack Compose, CameraX, xử lý trên thiết bị, solver 3×3 qua adapter. Bản alpha dùng solver two-phase viết trong dự án và dependency đã khóa trong version catalog; gate chất lượng trên thiết bị vẫn nằm trong roadmap.
+
+
+## Chạy dự án
+
+Yêu cầu JDK 17, Android SDK platform 36 và build-tools 35.0.0. Mở repo bằng Android Studio hoặc đặt `sdk.dir` trong `local.properties` (file này không commit). Gradle wrapper dùng 8.13; AGP 8.13.0, Kotlin 2.2.20 và Compose BOM 2025.10.00 được khóa trong version catalog.
+
+```sh
+./gradlew :core:cube:test :core:solver:test :core:vision:testDebugUnitTest
+./gradlew :app:assembleDebug :app:lintDebug
+```
+
+APK debug: `app/build/outputs/apk/debug/app-debug.apk`. Bản hiện tại quét camera sau hoặc nhập màu theo hướng tâm trắng trên/xanh lá trước; mapping màu tâm tùy chọn và kiểm chứng camera trên thiết bị còn trong roadmap.
+
+Môi trường đã tải toolchain cục bộ có thể dùng:
+
+```sh
+export JAVA_HOME="$PWD/.tools/jdk-x64/Contents/Home"
+export GRADLE_USER_HOME="$PWD/.tools/gradle-home"
+./gradlew :app:assembleDebug
+```
+
+`.tools/` và đường dẫn SDK riêng của máy được bỏ qua bởi Git. App không có quyền mạng và không cần tải model/tables khi dùng; lần solve đầu tạo bảng tìm kiếm trên CPU nền.

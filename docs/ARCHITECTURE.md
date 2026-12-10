@@ -94,7 +94,7 @@ CameraX dùng `STRATEGY_KEEP_ONLY_LATEST`, executor nền, `ImageProxy.close()` 
 5. Parse moves, replay và kiểm tra solved; chỉ commit solution nếu session revision chưa đổi.
 6. Nếu hủy thì bỏ output đến muộn và giải phóng worker; không khởi chạy vô hạn nhiều search đồng thời.
 
-Thuật toán two-phase là lựa chọn kiến trúc; thư viện cụ thể vẫn **pending**. M0 đánh giá nguồn gốc/license của code và tables, JVM compatibility, cold/warm latency, cancellation và fixture correctness. Không vendor code chỉ vì tìm được online.
+Bản alpha đã hiện thực two-phase trong `core:solver`, không vendor thư viện hoặc tables ngoài. Quyết định và giới hạn tại [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). Việc chọn engine phát hành vẫn cần benchmark trên Android. M0 đánh giá nguồn gốc/license của code và tables, JVM compatibility, cold/warm latency, cancellation và fixture correctness. Không vendor code chỉ vì tìm được online.
 
 ## Session state machine và persistence
 
