@@ -40,3 +40,8 @@ Quyết định: dùng bộ giải tự viết thay cho vendor solver bên ngoà
 ## Thu gọn mặt sau quét — 11/12/2026
 
 Lưới xác nhận sau khi chụp được căn giữa, giới hạn 208dp, gồm 3 ô ×64dp và hai khoảng cách 8dp mỗi chiều. Chọn ô, sửa màu và lưu mặt giữ nguyên hành vi. `:app:assembleDebug` và `:app:lintDebug` pass. Lượt smoke test trên emulator bị chặn bởi cảnh báo “System UI isn't responding”, chưa xác minh được màn sau chụp ở runtime trong lượt này; không coi đó là kết quả kiểm tra camera.
+
+
+## Xem toàn bộ chuỗi — 11/12/2026
+
+Align và Guide có ô “Toàn bộ bước xoay”, preview gọn một dòng và mở ra toàn bộ lời giải đã kiểm chứng, có số thứ tự và phân biệt bước hiện tại/đã xác nhận. Không có hành động nhảy bước; mở/đóng không sửa session. Đã smoke test trên emulator bằng fixture hợp lệ dài 23 nước: mở/đóng trên hai màn, checkpoint giữ `confirmed = 0`. Ảnh tại `docs/screenshots/solution-overview.png` và `solution-overview-guide.png`. Build debug và lint pass; chưa kiểm tra TalkBack/font 200% trong lượt này.

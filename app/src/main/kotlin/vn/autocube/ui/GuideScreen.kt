@@ -38,6 +38,7 @@ fun GuideScreen(state: AppState, vm: AppViewModel) {
             }
             LinearProgressIndicator(progress = { session.confirmed.toFloat() / session.moves.size },
             modifier = Modifier.fillMaxWidth().height(5.dp), color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.outlineVariant)
+            SolutionOverview(session)
             if (compact) {
                 Text("${move} · ${faceName(move.face)}", style = MaterialTheme.typography.titleLarge)
                 Text(direction, style = MaterialTheme.typography.bodyMedium)

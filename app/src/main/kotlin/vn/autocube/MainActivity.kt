@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
                     Screen.Scan -> ScanScreen(state,vm)
                     Screen.Review -> ReviewScreen(state,vm)
                     Screen.Align -> {
+                        state.session?.let { SolutionOverview(it) }
                         CubeViewport(state.session?.predicted ?: Cube.SOLVED)
                         SoftPanel { Orientation(); Text(stringResource(R.string.align_brief)) }
                         HelpDisclosure(stringResource(R.string.align_help))

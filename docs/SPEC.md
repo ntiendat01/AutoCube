@@ -82,6 +82,7 @@ Solver trả list move trong 18 nước U/R/F/D/L/B với suffix rỗng, `'`, `2
 
 Trước bước đầu, hiển thị hai màu tâm U/F và yêu cầu căn khối đúng hướng. Mỗi bước có cube 3D, highlight lớp, mũi tên, số bước và câu hướng dẫn. Ví dụ R: “Xoay mặt phải ¼ vòng theo chiều kim đồng hồ khi nhìn thẳng vào mặt phải.” Kèm animation để tránh hiểu nhầm từ góc nhìn trước.
 
+- “Toàn bộ bước xoay”: ô thu gọn có ở Align và Guide, mở ra toàn bộ lời giải đã kiểm chứng theo số thứ tự. Đánh dấu bước hiện tại/đã xác nhận; thao tác mở, đóng hoặc đọc chuỗi không đổi k.
 - “Xem lại động tác”: animation từ S(k) sang S(k+1), sau đó giữ minh họa; không đổi k.
 - “Đã xoay”: tăng k đúng một lần, lưu checkpoint, sang bước tiếp theo.
 - “Xem bước trước”: chế độ xem tham khảo, luôn ghi rõ đang xem lại; thoát trở về bước hiện tại, không làm lùi khối thật hay k.

@@ -88,4 +88,16 @@
     <string name="turn_clockwise">¼ vòng · Theo chiều kim đồng hồ</string>
     <string name="rotation_perspective">Chiều xoay được tính khi nhìn thẳng vào mặt đang xoay. Bấm Xem lại để xem mẫu; chỉ bấm Đã xoay sau khi xoay khối thật.</string>
     <string name="look_at_face">Nhìn thẳng vào mặt đang xoay.</string>
+    <string name="solution_all">Toàn bộ bước xoay</string>
+    <string name="solution_count">%1$d bước</string>
+    <string name="solution_expand">Mở toàn bộ chuỗi</string>
+    <string name="solution_collapse">Thu gọn chuỗi</string>
+    <string name="solution_reference">Thực hiện từ trái sang phải, theo số thứ tự.</string>
+    <string name="solution_done">Đã xác nhận</string>
+    <string name="solution_current">Bước hiện tại</string>
+    <string name="solution_pending">Chưa xác nhận</string>
+    <string name="solution_move_description">Bước %1$d, %2$s, %3$s</string>
+    <string name="solution_index">%1$d</string>
+    <string name="solution_notation_help">U trên · D dưới · L trái · R phải · F trước · B sau. Dấu ′: ngược chiều; 2: nửa vòng. Nhìn thẳng vào mặt đang xoay.</string>
+    <string name="solution_index_done">✓ %1$d</string>
 </resources>

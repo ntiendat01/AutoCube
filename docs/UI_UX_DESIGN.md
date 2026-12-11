@@ -174,6 +174,8 @@ Cube tĩnh, spinner nhỏ, “Đang tìm lời giải…”, nút “Hủy”. K
 
 ### Guide
 
+Align và Guide có ô “Toàn bộ bước xoay” gọn, mặc định thu lại với preview một dòng và tổng số bước. Chạm để mở lưới các nước theo thứ tự trái sang phải, xuống dòng theo chiều rộng. Mỗi nước có số thứ tự; bước hiện tại có viền mint đậm, các bước đã xác nhận dùng màu chữ phụ. Danh sách chỉ để đọc, không có thao tác nhảy bước hay tự cập nhật tiến độ. Ký hiệu U/D/L/R/F/B, dấu prime và 2 được giải thích ngắn khi mở. Ô mở rộng cuộn cùng nội dung; thanh xác nhận Guide vẫn cố định.
+
 ```text
 ┌──────────────────────────────┐
 │ ‹  Hướng dẫn giải         ⋮ │
