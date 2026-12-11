@@ -35,3 +35,8 @@ Quyết định: dùng bộ giải tự viết thay cho vendor solver bên ngoà
 - APK debug ở `app/build/outputs/apk/debug/app-debug.apk`.
 - `adb devices` chưa có máy kết nối; chưa chạy emulator hoặc test UI, TalkBack, camera và performance trên Android thật. Không đánh dấu visual QA hay gate sản phẩm là hoàn thành.
 
+
+
+## Thu gọn mặt sau quét — 11/12/2026
+
+Lưới xác nhận sau khi chụp được căn giữa, giới hạn 208dp, gồm 3 ô ×64dp và hai khoảng cách 8dp mỗi chiều. Chọn ô, sửa màu và lưu mặt giữ nguyên hành vi. `:app:assembleDebug` và `:app:lintDebug` pass. Lượt smoke test trên emulator bị chặn bởi cảnh báo “System UI isn't responding”, chưa xác minh được màn sau chụp ở runtime trong lượt này; không coi đó là kết quả kiểm tra camera.

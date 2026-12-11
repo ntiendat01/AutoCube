@@ -78,18 +78,25 @@ fun ScanScreen(state: AppState, vm: AppViewModel) {
     } else {
         val sample=captured!!
         Text(stringResource(R.string.confirm_colors))
-        repeat(3) { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            repeat(3) { column ->
-                val i=row*3+column; val guess=Face.valueOf(labels[i].toString())
-                val uncertain=ColorReader.classify(sample.colors[i]).uncertain
-                val desc=stringResource(R.string.cell,faceName(face),row+1,column+1,stringResource(ColorNames[guess.ordinal]))
-                Box(Modifier.weight(1f).aspectRatio(1f).heightIn(min=64.dp)
-                    .background(StickerColors[guess.ordinal]).border(if(selectedCell==i)4.dp else 1.dp,Ink)
-                    .clickable { selectedCell=i }.semantics { contentDescription=desc;selected=selectedCell==i },contentAlignment=Alignment.Center) {
-                    if(uncertain)Text("?",color=Ink)
-                }
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Column(
+                Modifier.widthIn(max = 208.dp).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                repeat(3) { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    repeat(3) { column ->
+                        val i=row*3+column; val guess=Face.valueOf(labels[i].toString())
+                        val uncertain=ColorReader.classify(sample.colors[i]).uncertain
+                        val desc=stringResource(R.string.cell,faceName(face),row+1,column+1,stringResource(ColorNames[guess.ordinal]))
+                        Box(Modifier.weight(1f).aspectRatio(1f).heightIn(min=64.dp)
+                            .background(StickerColors[guess.ordinal]).border(if(selectedCell==i)4.dp else 1.dp,Ink)
+                            .clickable { selectedCell=i }.semantics { contentDescription=desc;selected=selectedCell==i },contentAlignment=Alignment.Center) {
+                            if(uncertain)Text("?",color=Ink)
+                        }
+                    }
+                } }
             }
-        } }
+        }
         Text(stringResource(R.string.scan_edit_help))
         Face.entries.chunked(3).forEach { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
             row.forEach { color -> OutlinedButton(onClick={labels=labels.toCharArray().also{it[selectedCell]=color.name[0]}.concatToString()},

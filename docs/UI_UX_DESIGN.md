@@ -158,7 +158,7 @@ Căn hướng trước giải dùng cube lớn và hai nhãn màu lấy từ ses
 
 Reticle gồm nét mint và nét đệm tối; vùng lấy mẫu nằm bên trong 9 ô, không tint camera. Face strip 6 target ×48dp + gap 4dp vừa bề ngang content 320dp. Nhãn chữ đầy đủ của mặt hiện tại nằm bên trên; TalkBack đọc tên mặt, số thứ tự và trạng thái.
 
-Sau chụp chuyển sang lưới 3×3 tĩnh: “Kiểm tra màu mặt phải”. Ô chưa chắc có icon chấm hỏi, nút “Sửa màu”. CTA “Lưu mặt”, secondary “Chụp lại”. Không tự lưu/chuyển mặt chỉ vì khung ổn định. Cạnh trên và chuỗi F/R/B/L/U/D tuân theo bảng FR-02.
+Sau chụp, lưới xác nhận 3×3 được căn giữa, rộng tối đa **208dp** (ô 64dp, khoảng cách 8dp); không giãn theo chiều ngang màn hình. Tiêu đề: “Kiểm tra màu mặt phải”. Ô chưa chắc có icon chấm hỏi, nút “Sửa màu”. CTA “Lưu mặt”, secondary “Chụp lại”. Không tự lưu/chuyển mặt chỉ vì khung ổn định. Cạnh trên và chuỗi F/R/B/L/U/D tuân theo bảng FR-02.
 
 ### Review / Editor
 
