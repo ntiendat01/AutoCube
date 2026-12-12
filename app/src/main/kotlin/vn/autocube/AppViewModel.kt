@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import vn.autocube.cube.*
 import vn.autocube.data.SessionStore
 import vn.autocube.solver.*
@@ -19,22 +21,27 @@ data class AppState(
     val samples: List<Int?> = List(54) { null }, val scanFace: Face = Face.F,
     val busy: Boolean = true, val solving: Boolean = false, val error: Int? = null, val recovery: Boolean = false,
     val recoveryPage: RecoveryPage = RecoveryPage.Choices, val resumeCheck: Boolean = false,
-    val previous: SavedPlan? = null
+    val previous: SavedPlan? = null, val solveStage: SolveStage = SolveStage.Idle
 )
 fun emptyDraft() = (0..53).joinToString("") { if (it % 9 == 4) Face.entries[it / 9].name else "?" }
 
 class AppViewModel(
     private val store: SessionRepository,
     private val solveCube: suspend (ValidCube) -> SolveResult,
-    private val scopeOverride: CoroutineScope? = null
+    private val scopeOverride: CoroutineScope? = null,
+    private val solverStages: StateFlow<SolveStage>? = null
 ) : ViewModel() {
-    constructor(app: Application) : this(SessionStore(app), TwoPhaseSolver().let { engine -> { engine.solve(it) } })
+    constructor(app: Application) : this(app, TwoPhaseSolver { app.assets.open("solver-tables-v1.acb") })
+    private constructor(app: Application, engine: TwoPhaseSolver) : this(SessionStore(app), { engine.solve(it) }, null, engine.stage)
     private val scope get() = scopeOverride ?: viewModelScope
     private val mutable = MutableStateFlow(AppState())
     val state = mutable.asStateFlow()
     private var solveJob: Job? = null
     private var needsAlignment = false
     init {
+        if (solverStages != null) scope.launch {
+            solverStages.collect { stage -> mutable.update { it.copy(solveStage = stage) } }
+        }
         scope.launch {
             try {
                 val saved = withContext(Dispatchers.IO) { store.load() }

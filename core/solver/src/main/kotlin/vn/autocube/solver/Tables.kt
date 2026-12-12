@@ -2,13 +2,13 @@ package vn.autocube.solver
 
 import vn.autocube.cube.*
 
-internal class Tables(private val check: () -> Unit) {
+internal class Tables(private val check: () -> Unit, restored: TableData? = null) {
     val phase2Moves = intArrayOf(0, 1, 2, 4, 7, 9, 10, 11, 13, 16)
-    private val transforms = Move.all.map { Cubies.decode(Cube.SOLVED.apply(it))!! }
-    val transitions = arrayOfNulls<IntArray>(6)
+    private val transforms get() = ShortSolutions.transforms
+    val transitions: Array<IntArray?> = restored?.transitions?.map { it }?.toTypedArray() ?: arrayOfNulls(6)
     private val sizes = intArrayOf(2187, 2048, 495, 40320, 40320, 24)
     init {
-        for (type in 0..5) {
+        if (restored == null) for (type in 0..5) {
             val moveIds = if (type < 3) (0..17).toList() else phase2Moves.toList()
             val table = IntArray(sizes[type] * moveIds.size)
             for (value in 0 until sizes[type]) {
@@ -20,10 +20,10 @@ internal class Tables(private val check: () -> Unit) {
         }
     }
     fun next(type: Int, value: Int, move: Int) = transitions[type]!![value * (if (type < 3) 18 else 10) + move]
-    val twistSlice = pruning(0, 2, 0, Coordinates.sliceSolved)
-    val flipSlice = pruning(1, 2, 0, Coordinates.sliceSolved)
-    val cornerSlice = pruning(3, 5, 0, 0)
-    val edgeSlice = pruning(4, 5, 0, 0)
+    val twistSlice = restored?.pruning?.get(0) ?: pruning(0, 2, 0, Coordinates.sliceSolved)
+    val flipSlice = restored?.pruning?.get(1) ?: pruning(1, 2, 0, Coordinates.sliceSolved)
+    val cornerSlice = restored?.pruning?.get(2) ?: pruning(3, 5, 0, 0)
+    val edgeSlice = restored?.pruning?.get(3) ?: pruning(4, 5, 0, 0)
     private fun pruning(a: Int, b: Int, rootA: Int, rootB: Int): ByteArray {
         val width = sizes[b]
         val distances = ByteArray(sizes[a] * width) { -1 }

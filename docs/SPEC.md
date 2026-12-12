@@ -74,7 +74,7 @@ Lỗi có mã typed: `Incomplete`, `ColorCount`, `DuplicateCenter`, `InvalidCubi
 
 ## FR-05 — Tính lời giải
 
-Tính trên thiết bị bằng solver two-phase qua interface. Trạng thái `Initializing`, `Solving`, `Ready`, `Timeout`, `Failed`; có hủy và thử lại. Thời hạn solve mặc định 10 giây sau initialization. Callback của request cũ không được ghi đè session mới.
+Tính trên thiết bị bằng solver two-phase qua interface, thử tìm nhanh trong phạm vi bốn nước trước. Bảng tìm kiếm được đóng gói offline và kiểm tra checksum, có thể sinh lại khi asset không đọc được. Chi tiết tại [SOLVER_OPTIMIZATION.md](SOLVER_OPTIMIZATION.md). Trạng thái `Initializing`, `Solving`, `Ready`, `Timeout`, `Failed`; có hủy và thử lại. Thời hạn solve mặc định 10 giây sau initialization. Callback của request cũ không được ghi đè session mới.
 
 Solver trả list move trong 18 nước U/R/F/D/L/B với suffix rỗng, `'`, `2`. Mỗi nước 180° tính là một bước UI, hướng dẫn rõ “xoay nửa vòng”. Replay bằng domain engine từ trạng thái đầu phải solved trước khi chấp nhận. Không gọi lời giải “ngắn nhất”; mục tiêu là đủ ngắn, đúng và tính nhanh.
 

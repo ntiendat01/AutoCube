@@ -1,0 +1,4 @@
+<resources>
+    <string name="initializing_solver">Đang chuẩn bị bộ giải…</string>
+    <string name="solving_offline">Xử lý trên thiết bị của bạn</string>
+</resources>

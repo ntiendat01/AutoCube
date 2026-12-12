@@ -7,8 +7,9 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Trạng thái triển khai](docs/IMPLEMENTATION_STATUS.md) | Tính năng đã code, kết quả kiểm tra và giới hạn bản alpha |
+| [Tối ưu solver](docs/SOLVER_OPTIMIZATION.md) | Tìm nhanh trạng thái gần solved và bảng offline |
 | [Smart Recovery](docs/SMART_RECOVERY.md) | Giữ phiên khi quét lại, tiếp tục phiên và xem bước trước |
-| [Báo cáo](docs/report.md) | Thay đổi và bằng chứng kiểm thử Smart Recovery |
+| [Báo cáo theo task](docs/report/README.md) | Kết quả, kiểm thử và giới hạn của từng task |
 | [Smart Scan](docs/SMART_SCAN.md) | Kiểm tra chất lượng camera, tự chụp tùy chọn và chuyển mặt 3D |
 | [Scope](docs/SCOPE.md) | Người dùng, phạm vi MVP, tiêu chí phát hành |
 | [Product specs](docs/SPEC.md) | Luồng, quy tắc Rubik, trạng thái và acceptance criteria |
@@ -40,6 +41,10 @@ export GRADLE_USER_HOME="$PWD/.tools/gradle-home"
 ./gradlew :app:assembleDebug
 ```
 
-`.tools/` và đường dẫn SDK riêng của máy được bỏ qua bởi Git. App không có quyền mạng và không cần tải model/tables khi dùng; lần solve đầu tạo bảng tìm kiếm trên CPU nền.
+`.tools/` và đường dẫn SDK riêng của máy được bỏ qua bởi Git. App không có quyền mạng và không cần tải model/tables khi dùng; bảng tìm kiếm được đóng gói sẵn, kiểm tra checksum khi nạp. Nếu lỗi asset, app có thể tạo lại trên CPU nền. Nguồn gốc tại [licenses/SolverTables.md](licenses/SolverTables.md).
 
 Ảnh UI chạy trên emulator: [Home sáng](docs/screenshots/home-light.png), [Home tối](docs/screenshots/home-dark.png), [Guide](docs/screenshots/guide-light.png).
+
+Benchmark JVM dùng `./gradlew :core:solver:benchmark -Pcorpus=1000`. Tái tạo asset bằng `./gradlew :core:solver:generateTables` rồi chạy unit test để kiểm tra digest và tính tương đương. Kết quả từng task được lưu trong [docs/report/](docs/report/README.md).
+
+Bài đo trực tiếp trong Android có runner `vn.autocube.SolverSmokeInstrumentation` trong APK androidTest. Lệnh và kết quả nằm trong [báo cáo solver](docs/report/2026-12-12-solver-optimization.md). Runner không được đóng gói vào APK ứng dụng.

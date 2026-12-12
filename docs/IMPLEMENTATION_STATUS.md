@@ -20,7 +20,7 @@ Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 - Guide có replay, khôi phục hướng và xem bước trước, chưa có orbit/reset view, mũi tên theo lớp hoặc settings giảm motion/tốc độ/rung. Highlight lớp không thay thế cho kiểm chứng chiều xoay bằng cube thật.
 - Chưa tối ưu hai pane landscape/tablet hoặc accessibility alternative net trong Guide; cần review trực quan trên emulator và thiết bị.
 - Lỗi validate được chặn nhưng hiện dùng thông điệp tổng quát, chưa đánh dấu ô liên quan hoặc mô tả riêng từng mã lỗi.
-- Cold initialization tạo pruning tables trong RAM; chưa lưu cache/tables vào assets, chưa đo cold latency trên Android thật. Giao diện chưa tách rõ initializing và solving.
+- Đã có bảng tìm kiếm đóng gói offline và tìm nhanh lời giải trong bốn nước. Preparing/Searching được hiển thị riêng. Chưa đo cold latency trên điện thoại thật.
 - Save lỗi giữ trạng thái cũ và cho thử lại thao tác; chưa có hàng đợi retry riêng. Phiên mới thông thường thay thế phiên cũ sau xác nhận. Recovery draft giữ phiên trước trong cùng snapshot v3 đến khi có lời giải mới đã kiểm chứng.
 - Chưa đạt gate M0–M5: cần corpus camera, benchmark Android và thử người mới.
 
@@ -57,4 +57,10 @@ Align và Guide có ô “Toàn bộ bước xoay”, preview gọn một dòng 
 
 ## Smart Recovery — 12/12/2026
 
-Thực hiện theo [thiết kế](SMART_RECOVERY.md), kết quả và giới hạn tại [report.md](report.md). Có câu hỏi xác nhận nhầm, so sánh trạng thái, xem các bước đã xác nhận, kiểm tra khi resume và giữ phiên cũ khi quét lại. Đọc snapshot v1/v2, ghi v3. Sáu unit test ViewModel chạy thành công cùng core:cube, assembleDebug và lintDebug. Kết quả smoke và phạm vi chưa xác minh được ghi trong report.
+Thực hiện theo [thiết kế](SMART_RECOVERY.md), kết quả và giới hạn tại [báo cáo Smart Recovery](report/2026-12-12-smart-recovery.md). Có câu hỏi xác nhận nhầm, so sánh trạng thái, xem các bước đã xác nhận, kiểm tra khi resume và giữ phiên cũ khi quét lại. Đọc snapshot v1/v2, ghi v3. Sáu unit test ViewModel chạy thành công cùng core:cube, assembleDebug và lintDebug. Kết quả smoke và phạm vi chưa xác minh được ghi trong report.
+
+## Tối ưu solver — 12/12/2026
+
+Thiết kế tại [SOLVER_OPTIMIZATION.md](SOLVER_OPTIMIZATION.md), số đo và giới hạn tại [báo cáo riêng](report/2026-12-12-solver-optimization.md). Bảng asset được sinh từ code hiện tại, kiểm tra SHA-256 và đối chiếu từng phần tử trong test. Khối gần solved có thể giải mà không nạp bảng two-phase. Kết quả JVM không thay cho benchmark thiết bị thật.
+
+Đợt solver có 22 unit test pass, corpus JVM 1.000 scramble không lỗi, build/lint pass. Android runner trên emulator đã kiểm tra asset thật, 20 warm scramble và hủy/thử lại thành công. Màn chờ có smoke UI ở lượt trước sửa bộ đệm checksum. Lượt UI cuối bị ANR của System UI trên emulator chặn, chưa xác minh lại trọn luồng chạm sau bản sửa đó. Chi tiết và số đo nằm trong báo cáo task.

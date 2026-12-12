@@ -33,7 +33,7 @@ MVP đã chốt: quét 6 mặt → người dùng sửa/xác nhận → validate
 3. Thay đổi cube engine cần test permutation, inverse, validity và fixture độc lập. Thay đổi session cần test resume/duplicate event. Camera cần kiểm tra thiết bị thật.
 4. Khi Gradle đã tồn tại: chạy unit test của module bị ảnh hưởng; với app chạy lint và assemble debug. UI/camera thay đổi cần chạy smoke test trên emulator hoặc máy thật tương ứng. Ghi rõ phần không chạy được và lý do.
 5. Không dùng snapshot tự sinh từ cùng implementation làm bằng chứng duy nhất cho tính đúng của phép xoay.
-6. Tổng kết thay đổi, bằng chứng kiểm thử và hạn chế thực tế. Không commit/push/release trừ khi task yêu cầu.
+6. Mỗi task có một báo cáo riêng trong `docs/report/YYYY-MM-DD-ten-task.md`. Ghi mục tiêu, thay đổi, kiểm thử thực tế, giới hạn và phần còn lại. Cập nhật mục lục `docs/report/README.md`, giữ báo cáo các task trước, không ghi đè bằng báo cáo task mới. Tổng kết thay đổi, bằng chứng kiểm thử và hạn chế thực tế. Không commit/push/release trừ khi task yêu cầu.
 
 ## Definition of done
 

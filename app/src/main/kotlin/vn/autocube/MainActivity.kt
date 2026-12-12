@@ -67,7 +67,8 @@ private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
         if(state.screen!=Screen.Home)TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={if(state.busy)vm.cancelSolve() else vm.back()}){Text("‹", fontSize = 30.sp, modifier = Modifier.semantics { contentDescription = backLabel })}
     })}) { insets ->
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-            if (state.screen == Screen.Guide) GuideScreen(state, vm)
+            if (state.solving) SolvingScreen(state, vm)
+            else if (state.screen == Screen.Guide) GuideScreen(state, vm)
             else key(state.screen) {
                 val scroll = rememberScrollState()
                 Column(Modifier.widthIn(max=640.dp).fillMaxWidth().verticalScroll(scroll).padding(20.dp),

@@ -172,6 +172,8 @@ Lỗi ở gần net và giữ đường sửa: “Màu đỏ đang có 8 ô. Ki�
 
 ### Solving
 
+Bản triển khai 12/12/2026 dùng màn chờ riêng trong lúc giải, giữ nút hủy trong vùng nhìn thấy. Nhãn theo trạng thái Preparing/Searching của solver, không phụ thuộc vị trí cuộn của Review.
+
 Cube tĩnh, spinner nhỏ, “Đang tìm lời giải…”, nút “Hủy”. Khi chuẩn bị tables dùng “Đang chuẩn bị bộ giải…”. Không dùng % giả hoặc chuỗi bước giả. Timeout: “Chưa tìm được lời giải trong lần này.” với “Thử lại” và “Kiểm tra màu”. Không viết “AI đang suy nghĩ”.
 
 ### Guide

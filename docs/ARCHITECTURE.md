@@ -92,11 +92,13 @@ CameraX dùng `STRATEGY_KEEP_ONLY_LATEST`, executor nền, `ImageProxy.close()` 
 ## Solver lifecycle
 
 1. Validate trước khi gọi adapter; chốt input và revision bất biến.
-2. Initialize tables từ assets hoặc cache nội bộ có version/checksum. First-run phải offline; nếu tạo tables tại máy phải benchmark riêng thời gian và bộ nhớ.
+2. Thử tìm lời giải trong bốn nước bằng bảng gặp nhau hai chiều. Nếu chưa có kết quả, nạp bảng asset v1 với checksum cố định, lỗi đọc thì tạo lại offline. First-run phải offline; nếu tạo tables tại máy phải benchmark riêng thời gian và bộ nhớ.
 3. Chạy search trên CPU dispatcher giới hạn, giữ UI có thể hủy.
 4. Timeout phải được engine hỗ trợ bằng deadline/cancellation checks. Bọc code blocking không hợp tác bằng `withTimeout` đơn thuần không đảm bảo dừng CPU; đây là tiêu chí chọn implementation ở M0.
 5. Parse moves, replay và kiểm tra solved; chỉ commit solution nếu session revision chưa đổi.
 6. Nếu hủy thì bỏ output đến muộn và giải phóng worker; không khởi chạy vô hạn nhiều search đồng thời.
+
+Đợt [tối ưu solver](SOLVER_OPTIMIZATION.md) bổ sung nhánh gần solved, asset tạo từ code dự án và StateFlow Preparing/Searching/Idle. Tên asset có đuôi .acb để Android giữ nguyên nội dung gzip, đã kiểm tra tên trong APK.
 
 Bản alpha đã hiện thực two-phase trong `core:solver`, không vendor thư viện hoặc tables ngoài. Quyết định và giới hạn tại [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). Việc chọn engine phát hành vẫn cần benchmark trên Android. M0 đánh giá nguồn gốc/license của code và tables, JVM compatibility, cold/warm latency, cancellation và fixture correctness. Không vendor code chỉ vì tìm được online.
 

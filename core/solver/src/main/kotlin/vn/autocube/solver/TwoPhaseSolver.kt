@@ -5,6 +5,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import vn.autocube.cube.*
 import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.io.InputStream
+import java.io.IOException
 
 sealed interface SolveResult {
     data class Success(val moves: List<Move>) : SolveResult
@@ -12,26 +16,53 @@ sealed interface SolveResult {
     data object Failed : SolveResult
 }
 
+enum class SolveStage { Idle, Preparing, Searching }
+
 /** Original implementation of two-phase search; no third-party solver source or tables. */
-class TwoPhaseSolver {
+class TwoPhaseSolver(private val tableSource: (() -> InputStream)? = null) {
+    private val mutableStage = MutableStateFlow(SolveStage.Idle)
+    val stage = mutableStage.asStateFlow()
     private val mutex = Mutex()
     private var tables: Tables? = null
     suspend fun solve(cube: ValidCube, timeoutMillis: Long = 10_000): SolveResult = withContext(Dispatchers.Default) {
         mutex.withLock {
-            if (cube.cube.solved) return@withLock SolveResult.Success(emptyList())
-            val context = coroutineContext
-            val t = tables ?: Tables { context.ensureActive() }.also { tables = it }
-            val deadline = System.nanoTime() + timeoutMillis * 1_000_000
             try {
-                val search = Search(t) {
+                if (cube.cube.solved) return@withLock SolveResult.Success(emptyList())
+                if (timeoutMillis <= 0) return@withLock SolveResult.Timeout
+                val context = coroutineContext
+                val budgetNanos = timeoutMillis.coerceAtMost(Long.MAX_VALUE / 1_000_000) * 1_000_000
+                var searchStarted = System.nanoTime()
+                val check = {
                     context.ensureActive()
-                    if (System.nanoTime() >= deadline) throw SearchTimeout()
+                    if (System.nanoTime() - searchStarted >= budgetNanos) throw SearchTimeout()
                 }
-                val moves = search.solve(cube.cubies)
-                if (moves != null && cube.cube.apply(moves).solved) SolveResult.Success(moves) else SolveResult.Failed
+                mutableStage.value = SolveStage.Searching
+                val short = ShortSolutions.find(cube.cubies,check)
+                if (short != null) return@withLock verified(cube,short)
+                mutableStage.value = SolveStage.Preparing
+                val t = tables ?: loadTables { context.ensureActive() }.also { tables = it }
+                // Preparation has its own duration. Search remains limited after the tables are ready.
+                searchStarted = System.nanoTime()
+                mutableStage.value = SolveStage.Searching
+                val moves = Search(t,check).solve(cube.cubies)
+                if (moves != null) verified(cube,moves) else SolveResult.Failed
             } catch (_: SearchTimeout) { SolveResult.Timeout }
+            finally { mutableStage.value = SolveStage.Idle }
         }
     }
+
+    private fun loadTables(check: () -> Unit): Tables {
+        if (tableSource != null) {
+            try { return tableSource.invoke().use { TableCodec.read(it,check) } }
+            catch (_: IOException) { /* Offline regeneration if a packaged asset cannot be read. */ }
+            catch (_: IllegalArgumentException) { /* Reject an incompatible or corrupted asset. */ }
+        }
+        return Tables(check)
+    }
+
+    private fun verified(cube: ValidCube, moves: List<Move>): SolveResult =
+        if (cube.cube.apply(moves).solved) SolveResult.Success(moves) else SolveResult.Failed
+
     private class SearchTimeout : RuntimeException()
     private class Search(val t: Tables, val check: () -> Unit) {
         private val path = IntArray(32)
@@ -83,6 +114,6 @@ class TwoPhaseSolver {
             }
             return false
         }
-        companion object { val transforms = Move.all.map { Cubies.decode(Cube.SOLVED.apply(it))!! } }
+        companion object { val transforms get() = ShortSolutions.transforms }
     }
 }

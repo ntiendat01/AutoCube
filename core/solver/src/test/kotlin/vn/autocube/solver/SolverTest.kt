@@ -13,7 +13,7 @@ class SolverTest {
     }
     @Test fun cancellationStopsInitialization() = runBlocking {
         val solver = TwoPhaseSolver()
-        val valid = CubeValidator.validate(Cube.SOLVED.apply(Move(Face.R))).valid!!
+        val valid = CubeValidator.validate(Cube.SOLVED.apply(Move.parse("R U F2 L D B R2 F U2 D R B2 L2 U F D2 R L B U2"))).valid!!
         val task = launch(Dispatchers.Default) { solver.solve(valid) }
         delay(10)
         withTimeout(2000) { task.cancelAndJoin() }
