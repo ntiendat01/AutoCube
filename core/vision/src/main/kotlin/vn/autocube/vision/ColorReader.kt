@@ -1,9 +1,11 @@
 package vn.autocube.vision
 
 import vn.autocube.cube.Face
+import vn.autocube.cube.ColorScheme
 import kotlin.math.*
 
 data class Rgb(val r: Int, val g: Int, val b: Int) {
+    val brightness get() = maxOf(r,g,b)
     val packed get() = (r shl 16) or (g shl 8) or b
     companion object { fun unpack(c: Int) = Rgb(c shr 16 and 255, c shr 8 and 255, c and 255) }
 }
@@ -30,26 +32,12 @@ object ColorReader {
         val x = feature(a); val y = feature(b)
         return sqrt(x.indices.sumOf { (x[it] - y[it]).pow(2) })
     }
-    fun classify(rgb: Rgb, centers: Map<Face, Rgb> = emptyMap()): ColorGuess {
-        val ranked = Face.entries.map { f -> f to distance(rgb, centers[f] ?: Rgb.unpack(defaults[f.ordinal])) }.sortedBy { it.second }
+    fun classify(
+        rgb: Rgb, centers: Map<Face, Rgb> = emptyMap(), scheme: ColorScheme = ColorScheme()
+    ): ColorGuess {
+        val ranked = Face.entries.map { f -> f to distance(rgb, centers[f] ?: Rgb.unpack(defaults[scheme[f].ordinal])) }.sortedBy { it.second }
         val best = ranked[0]
         val exposure = maxOf(rgb.r, rgb.g, rgb.b)
         return ColorGuess(best.first, best.second > .50 || ranked[1].second - best.second < .12 || exposure < 45)
     }
-}
-
-/** Requires the same nine samples to remain stable for at least 400ms. */
-class StabilityGate {
-    private var previous: List<Rgb>? = null
-    private var stableSince = 0L
-    fun update(colors: List<Rgb>, nowMs: Long): Boolean {
-        val old = previous
-        val stable = old != null && colors.size == 9 && old.zip(colors).all {
-            ColorReader.distance(it.first, it.second) < .08 && abs(maxOf(it.first.r,it.first.g,it.first.b) - maxOf(it.second.r,it.second.g,it.second.b)) < 18
-        }
-        if (!stable) stableSince = nowMs
-        previous = colors.toList()
-        return stable && nowMs - stableSince >= 400
-    }
-    fun reset() { previous = null; stableSince = 0 }
 }

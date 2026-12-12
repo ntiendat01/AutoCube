@@ -1,0 +1,32 @@
+<resources>
+    <string name="change_grip">Đổi hướng cầm</string>
+    <string name="choose_top">Tâm ở trên</string>
+    <string name="choose_front">Tâm hướng ra trước</string>
+    <string name="selected_color">✓ %1$s</string>
+    <string name="faces_saved">Đã lưu %1$d/6</string>
+    <string name="checked_face">%1$s ✓</string>
+    <string name="current_face">Đang quét</string>
+    <string name="pending_face">Chưa quét</string>
+    <string name="saved_face">Đã lưu</string>
+    <string name="scan_dark">Đưa khối ra chỗ sáng hơn</string>
+    <string name="scan_glare">Nghiêng nhẹ để tránh chói</string>
+    <string name="scan_duplicate">Đã lưu mặt này. Đổi sang tâm cần quét.</string>
+    <string name="scan_align">Căn các đường chia khớp lưới</string>
+    <string name="scan_blur">Ảnh mờ. Giữ khối thẳng và rõ nét.</string>
+    <string name="scan_uncertain">Kiểm tra các ô có dấu hỏi</string>
+    <string name="auto_capture">Tự chụp</string>
+    <string name="capture_check">Chụp để kiểm tra</string>
+    <string name="center_locked">Tâm cố định</string>
+    <string name="verify_color">Cần xác nhận màu</string>
+    <string name="edit_colors">Chạm ô để sửa màu</string>
+    <string name="question_mark">\?</string>
+    <string name="rotate_whole">Xoay cả khối</string>
+    <string name="skip_rotation">Bỏ qua</string>
+    <string name="bring_right">phải</string>
+    <string name="bring_left">trái</string>
+    <string name="bring_top">trên</string>
+    <string name="bring_bottom">dưới</string>
+    <string name="flip_over">Lật cả khối nửa vòng quanh trục ngang</string>
+    <string name="rotate_sequence">Đưa mặt %1$s về phía camera</string>
+    <string name="repeat_rotation">Xem lại · %1$s</string>
+</resources>

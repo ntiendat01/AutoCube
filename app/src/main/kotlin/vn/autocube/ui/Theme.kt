@@ -34,5 +34,5 @@ private val Dark = darkColorScheme(primary = Mint, onPrimary = Color(0xFF083B3D)
         labelLarge = base.labelLarge.copy(fontFamily = Typeface, fontSize = 16.sp)
     ), content = content)
 }
-val StickerColors = listOf(Color(0xFFF4F4F0), Color(0xFFC62828), Color(0xFF138A46),
+internal val physicalColors = listOf(Color(0xFFF4F4F0), Color(0xFFC62828), Color(0xFF138A46),
     Color(0xFFFFD500), Color(0xFFF57C00), Color(0xFF1565C0))

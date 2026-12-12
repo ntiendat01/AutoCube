@@ -26,7 +26,7 @@
     <string name="rotate_warning">Chỉ xoay dữ liệu trên màn hình, không xoay lớp của khối thật.</string>
     <string name="done">Xong</string><string name="align">Căn hướng cầm khối</string>
     <string name="orientation">Trên: Trắng · Trước: Xanh lá</string>
-    <string name="align_help">Đặt tâm trắng lên trên, tâm xanh lá hướng về bạn. Nếu đã xoay thêm khối ngoài hướng dẫn, hãy nhập lại màu hiện tại.</string>
+    <string name="align_help">Đặt hai tâm theo đúng màu và hướng trên màn hình. Nếu đã xoay thêm khối ngoài hướng dẫn, hãy nhập lại màu hiện tại.</string>
     <string name="aligned">Đã cầm đúng</string>
     <string name="guide">Hướng dẫn giải</string><string name="step">Bước %1$d / %2$d</string>
     <string name="confirmed">%1$d / %2$d bước</string>
@@ -68,7 +68,7 @@
     <string name="scan_ready">Đã ổn định · Sẵn sàng chụp</string>
     <string name="capture_face">Chụp mặt</string>
     <string name="confirm_colors">Màu đã đúng chưa?</string>
-    <string name="scan_edit_help">Chạm ô để sửa · ? cần kiểm tra</string>
+    <string name="scan_edit_help">Chọn màu cho từng ô có dấu hỏi</string>
     <string name="center_mismatch">Tâm chưa đúng. Kiểm tra hướng khối.</string>
     <string name="save_face">Màu đúng, lưu mặt</string>
     <string name="recapture">Chụp lại</string>
@@ -76,8 +76,8 @@
     <string name="home_title">Giải Rubik.</string>
     <string name="home_subtitle">Từng bước một.</string>
     <string name="saved_session">Tiếp tục khối của bạn</string>
-    <string name="orientation_top">Trên · Trắng</string>
-    <string name="orientation_front">Trước · Xanh lá</string>
+    <string name="orientation_top">Trên · %1$s</string>
+    <string name="orientation_front">Trước · %1$s</string>
     <string name="help">Hướng dẫn</string>
     <string name="setup_brief">Giữ nguyên các lớp. Chỉ xoay toàn khối giữa các mặt quét.</string>
     <string name="align_brief">Giữ khối theo hai tâm màu này.</string>

@@ -16,7 +16,7 @@ import vn.autocube.R
 import vn.autocube.cube.Face
 
 val FaceNames = listOf(R.string.face_u, R.string.face_r, R.string.face_f, R.string.face_d, R.string.face_l, R.string.face_b)
-val ColorNames = listOf(R.string.white, R.string.red, R.string.green, R.string.yellow, R.string.orange, R.string.blue)
+internal val physicalNames = listOf(R.string.white, R.string.red, R.string.green, R.string.yellow, R.string.orange, R.string.blue)
 
 @Composable
 fun PrimaryAction(label: String, enabled: Boolean = true, onClick: () -> Unit) {
@@ -57,8 +57,8 @@ fun ColorLabel(label: String, color: Color, modifier: Modifier = Modifier) {
 @Composable
 fun Orientation() {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        ColorLabel(stringResource(R.string.orientation_top), StickerColors[0], Modifier.weight(1f))
-        ColorLabel(stringResource(R.string.orientation_front), StickerColors[2], Modifier.weight(1f))
+        ColorLabel(stringResource(R.string.orientation_top, stringResource(ColorNames[0])), StickerColors[0], Modifier.weight(1f))
+        ColorLabel(stringResource(R.string.orientation_front, stringResource(ColorNames[2])), StickerColors[2], Modifier.weight(1f))
     }
 }
 

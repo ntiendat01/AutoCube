@@ -7,7 +7,7 @@ Thực hiện theo gate thay vì cam kết ngày phát hành trước khi có d�
 | M0 — Thử nghiệm rủi ro | Solver JVM benchmark, demo 18 move, thử ROI trên camera, wizard orientation | Chọn solver/license, thiết bị tham chiếu, renderer, scan approach; khóa toolchain |
 | M1 — Cube core | State, moves, facelet/cubie conversion, validator, solver adapter | Fixtures độc lập và corpus 1.000 scramble pass, timeout/cancel hoạt động |
 | M2 — Luồng không camera | Nhập tay → solve → căn hướng → guide → complete, persistence | Một người giải được cube thật; resume và double tap đúng |
-| M3 — Camera scan | CameraX, 6 mặt, chất lượng mẫu, review/edit | Ground truth và orientation đúng; scan đạt gate chất lượng |
+| M3 — Camera scan | CameraX, [Smart Scan và chuyển mặt](SMART_SCAN.md), 6 mặt, chất lượng mẫu, review/edit | Ground truth và orientation đúng; scan đạt gate chất lượng |
 | M4 — UX và recovery | Lỗi camera, sửa màu, quét lại, pause, accessibility | Full flow trên máy thật, các error state đều có đường ra |
 | M5 — Beta | Bộ cài offline, test người mới, benchmark, tài liệu vận hành | Đạt tiêu chí SCOPE; không còn blocker, ghi known limitations |
 | M6 — Nghiên cứu live | Theo dõi động tác, orientation và recovery | Đánh giá riêng trước khi nhận là scope phát hành |

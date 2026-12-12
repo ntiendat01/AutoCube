@@ -33,6 +33,8 @@ Màn đầu có “Quét Rubik”, “Nhập màu thủ công”, và “Tiếp 
 
 ## FR-02 — Hướng khối và quét
 
+Chi tiết Smart Scan và hoạt ảnh xoay cả khối nằm trong [SMART_SCAN.md](SMART_SCAN.md). Bản alpha chọn một trong 24 hướng của khối màu chuẩn.
+
 Người dùng chọn một mặt làm F (trước), mặt kề phía trên làm U. Hai màu tâm xác định frame chuẩn; không hardcode trắng luôn là U. UI ghi màu tâm “trên” và “trước”. Theo wizard đưa lần lượt F, R, B, L, U, D về phía camera, có animation xoay toàn khối và dấu cạnh trên. Thứ tự thu thập khác thứ tự serialize.
 
 Định hướng ảnh chuẩn, khi nhìn trực diện từng mặt:
@@ -48,7 +50,7 @@ Người dùng chọn một mặt làm F (trước), mặt kề phía trên làm
 
 Wizard phải minh họa chuyển tiếp đúng bảng này, đặc biệt L→U và U→D. Mỗi mặt được nhìn trực diện, 9 ô ở trong khung, không mirror preview camera sau. Tâm trùng mặt đã lưu thì cảnh báo quét trùng. Không suy ra rotation trong mặt chỉ từ màu tâm.
 
-Preview có khung 3×3, nhãn mặt, số mặt đã lưu, hướng cạnh trên và gợi ý duy nhất tại mỗi thời điểm: “Đưa khối vào khung”, “Giữ yên”, “Tránh chỗ phản sáng” hoặc “Sẵn sàng chụp”. P0 dùng nút chụp; không tự chuyển mặt khi dữ liệu ổn định. Sau chụp hiển thị 9 ô để xác nhận. Có chụp lại và quay lại mặt trước.
+Preview có khung 3×3, nhãn mặt, số mặt đã lưu, hướng cạnh trên và gợi ý duy nhất tại mỗi thời điểm: “Đưa khối vào khung”, “Giữ yên”, “Tránh chỗ phản sáng” hoặc “Sẵn sàng chụp”. Mặc định dùng nút chụp. Người dùng có thể bật tự chụp để xem lại khi ổn định và đủ điều kiện chất lượng. Chỉ chuyển mặt sau khi lưu thành công. Sau chụp hiển thị 9 ô để xác nhận. Có chụp lại và quay lại mặt trước.
 
 Vision lấy mẫu vùng trong sticker, tránh viền; dùng màu tâm làm tham chiếu, giữ mẫu màu số học để phân loại lại sau đủ 6 tâm. Ô chưa chắc phải được gắn cờ và sửa/xác nhận, không ép đủ 9 ô mỗi màu để che sai số. Threshold chất lượng là tham số cần hiệu chuẩn ở M0/M3.
 

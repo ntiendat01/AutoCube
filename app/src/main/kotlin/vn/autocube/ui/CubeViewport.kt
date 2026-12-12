@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import vn.autocube.R
 import vn.autocube.cube.*
+import vn.autocube.vision.ScanRotation
 import kotlin.math.*
 
 private data class Point(val x: Float, val y: Float, val z: Float) {
@@ -30,8 +31,10 @@ private data class Facet(val corners: List<Point>, val normal: Point, val color:
 
 /** Cubelet shells + inset stickers share the domain move transform. Lighting never changes color identity. */
 @Composable
-fun CubeViewport(cube: Cube, modifier: Modifier = Modifier, move: Move? = null, progress: Float = 0f, compact: Boolean = false) {
-    val description = stringResource(R.string.cube_description)
+fun CubeViewport(cube: Cube, modifier: Modifier = Modifier, move: Move? = null, progress: Float = 0f, compact: Boolean = false,
+                 rotation: ScanRotation? = null) {
+    val palette = StickerColors
+    val description = stringResource(if (rotation == null) R.string.cube_description else R.string.rotate_whole)
     val stage = MaterialTheme.colorScheme.primaryContainer
     Canvas(modifier.widthIn(max = 374.dp).fillMaxWidth().aspectRatio(if (compact) 1.7f else 1.1f)
         .background(Brush.radialGradient(listOf(stage.copy(alpha = .45f), stage.copy(alpha = .04f))), RoundedCornerShape(32.dp))
@@ -53,11 +56,26 @@ fun CubeViewport(cube: Cube, modifier: Modifier = Modifier, move: Move? = null, 
         }
         val axis = move?.let { Geometry.normal(it.face).point() }
         val angle = move?.let { -(if (it.turns == 3) -1 else it.turns) * PI.toFloat() / 2 * progress } ?: 0f
+        val grip = rotation?.let { path ->
+            val step = (progress * path.turns.size).coerceIn(0f, path.turns.size.toFloat())
+            val index = step.toInt()
+            val pose = path.poses[index]
+            val right = pose.up.cross(pose.front).point()
+            val up = pose.up.point()
+            val front = pose.front.point()
+            val spin = path.turns.getOrNull(index)?.axis?.point()
+            val radians = (step - index) * PI.toFloat() / 2
+            fun transform(p: Point): Point {
+                val oriented = Point(p.dot(right), p.dot(up), p.dot(front))
+                return if (spin == null) oriented else oriented.rotate(spin, radians)
+            }
+            ::transform
+        }
         val facets = ArrayList<Facet>()
         for (x in -1..1) for (y in -1..1) for (z in -1..1) {
             val position = Vec(x, y, z)
             val active = move != null && position.dot(Geometry.normal(move.face)) == 1
-            fun rotated(p: Point) = if (active) p.rotate(axis!!, angle) else p
+            fun rotated(p: Point) = grip?.invoke(p) ?: if (active) p.rotate(axis!!, angle) else p
             for (face in Face.entries) {
                 val normal = Geometry.normal(face)
                 val right = Geometry.right(face).point()
@@ -70,7 +88,11 @@ fun CubeViewport(cube: Cube, modifier: Modifier = Modifier, move: Move? = null, 
                 facets += Facet(corners(.485f, .485f), rotated(normal.point()), Color(0xFF172C30), false, false)
                 if (position.dot(normal) == 1) {
                     val index = Geometry.stickers.indexOf(Sticker(position, normal))
-                    val color = StickerColors[Face.valueOf(cube.facelets[index].toString()).ordinal]
+                    val color = when {
+                        grip == null -> palette[Face.valueOf(cube.facelets[index].toString()).ordinal]
+                        index % 9 == 4 -> palette[face.ordinal]
+                        else -> Color(0xFF98ACAE)
+                    }
                     facets += Facet(corners(.497f, .425f), rotated(normal.point()), color, true, active)
                 }
             }

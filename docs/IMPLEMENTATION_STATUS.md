@@ -1,11 +1,11 @@
 # Trạng thái triển khai
 
-Ngày 10/12/2026. Bản code đầu tiên triển khai luồng nhập màu trước camera, theo thứ tự M1/M2 trong ROADMAP.
+Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập tay.
 
 ## Có trong mã nguồn
 
 - Android native Kotlin + Compose, minSdk 26, compile/target SDK 36.
-- Module app, core:cube, core:solver, core:data. Chưa tạo module vision khi chưa có camera implementation.
+- Module app, core:cube, core:solver, core:data và core:vision. CameraX phân tích 9 vùng màu trên luồng nền.
 - Lõi 54 facelet, 18 nước xoay, chuyển cubie, kiểm tra count/tâm/cubie/orientation/parity.
 - Bộ giải two-phase viết trong dự án, có pruning tables tạo offline, search deadline và cooperative cancellation; replay lời giải trước khi trả thành công.
 - Home, review net, editor 3×3, xoay dữ liệu mặt có xác nhận, căn hướng, guide, recovery và xác nhận hoàn thành.
@@ -15,8 +15,8 @@ Ngày 10/12/2026. Bản code đầu tiên triển khai luồng nhập màu trư�
 
 ## Giới hạn hiện tại so với specs đích
 
-- Chưa có camera, xin quyền, wizard quét hoặc phân loại màu. Home chỉ đưa ra nhập màu thủ công.
-- Chỉ hỗ trợ scheme mặc định U=trắng, R=đỏ, F=xanh lá, D=vàng, L=cam, B=xanh dương. Cần mapping tâm tùy chọn ở mốc tiếp theo.
+- Chưa đo độ chính xác màu, tỷ lệ quét thành công toàn khối và hiệu năng trên điện thoại thật.
+- Có 24 hướng cầm từ bố trí tâm chuẩn. Chưa hỗ trợ bố trí tâm tùy ý.
 - Guide có replay và khôi phục hướng, chưa có xem bước trước, orbit/reset view, mũi tên theo lớp hoặc settings giảm motion/tốc độ/rung. Highlight lớp không thay thế cho kiểm chứng chiều xoay bằng cube thật.
 - Chưa tối ưu hai pane landscape/tablet hoặc accessibility alternative net trong Guide; cần review trực quan trên emulator và thiết bị.
 - Lỗi validate được chặn nhưng hiện dùng thông điệp tổng quát, chưa đánh dấu ô liên quan hoặc mô tả riêng từng mã lỗi.
@@ -29,13 +29,11 @@ Quyết định: dùng bộ giải tự viết thay cho vendor solver bên ngoà
 ## Xác minh trên máy phát triển
 
 - JDK 17, Gradle 8.13, Android SDK 36 đã được cài vào `.tools/` (không commit).
-- `:core:cube:test`: 5 test pass, gồm fixture R độc lập, invalid states, cubie composition và stale confirmation.
+- `:core:cube:test`: 6 test pass, gồm fixture R độc lập, invalid states, cubie composition, 24 hướng cầm và stale confirmation.
 - `:core:solver:test -Pcorpus=1000`: 3 test pass, gồm coordinate roundtrip, cancellation và 1.000 scramble seed 2026 dài 25 nước. Mọi lời giải thành công replay ra solved; đây không phải corpus ngẫu nhiên đều trên mọi trạng thái Rubik.
 - `:app:assembleDebug` và `:app:lintDebug` đã chạy thành công; lint còn các cảnh báo dependency có phiên bản mới. Giữ bộ phiên bản hiện tại để toolchain nhất quán, chưa nâng lên AGP major mới.
 - APK debug ở `app/build/outputs/apk/debug/app-debug.apk`.
-- `adb devices` chưa có máy kết nối; chưa chạy emulator hoặc test UI, TalkBack, camera và performance trên Android thật. Không đánh dấu visual QA hay gate sản phẩm là hoàn thành.
-
-
+- Đã có các lượt thử UI trên emulator. Chưa đo camera, TalkBack và hiệu năng trên máy thật.
 
 ## Thu gọn mặt sau quét — 11/12/2026
 
@@ -45,3 +43,14 @@ Lưới xác nhận sau khi chụp được căn giữa, giới hạn 208dp, g�
 ## Xem toàn bộ chuỗi — 11/12/2026
 
 Align và Guide có ô “Toàn bộ bước xoay”, preview gọn một dòng và mở ra toàn bộ lời giải đã kiểm chứng, có số thứ tự và phân biệt bước hiện tại/đã xác nhận. Không có hành động nhảy bước; mở/đóng không sửa session. Đã smoke test trên emulator bằng fixture hợp lệ dài 23 nước: mở/đóng trên hai màn, checkpoint giữ `confirmed = 0`. Ảnh tại `docs/screenshots/solution-overview.png` và `solution-overview-guide.png`. Build debug và lint pass; chưa kiểm tra TalkBack/font 200% trong lượt này.
+
+## Smart Scan và chuyển mặt 3D — 12/12/2026
+
+Đã triển khai [thiết kế M3](SMART_SCAN.md) với 24 hướng cầm chuẩn, gợi ý theo chất lượng, chấm màu, cảnh báo trùng tâm, tự chụp tùy chọn, sửa từng ô và hoạt ảnh chuyển mặt có thể xem lại.
+
+- 24 unit test qua, gồm 6 ở cube, 15 ở vision, 3 ở solver với 1.000 scramble. Kiểm tra cặp màu dễ nhầm trên mẫu tổng hợp, độ tối, chói, lệch, mờ, ngắt luồng, ngưỡng chụp và hướng đích cho cả 36 cặp mặt kể cả cùng mặt. Build debug và lint thành công, 0 lỗi và 16 cảnh báo lint.
+- Emulator Android 15, camera sau giả lập bằng ảnh bất đối xứng. Mở phiên v1 cũ, chọn hướng mới vàng trên và xanh lá trước, chặn sai tâm, tự chụp đúng 9 màu, giữ 0/6 trước khi xác nhận. Sau khi lưu, hiển thị hoạt ảnh, chặn mặt trùng và phục hồi đúng hướng cùng tiến độ 1/6 khi buộc dừng rồi mở lại.
+- Đưa sáu mẫu 3×3 tổng hợp vào camera ảo theo F → R → B → L → U → D. Các mặt mô tả trạng thái của fixture R độc lập với tâm vàng trên và xanh lá trước. Tự chụp và xác nhận bằng tay từng mặt, không sửa ô. Sau hiệu chỉnh, cả 54 ô khớp fixture. Màn căn hướng giữ đúng hai tâm và confirmed = 0.
+- Trên emulator, lần gọi đầu chưa xong sau 10 giây tính cả khởi tạo. Sau đó solver trả về chuỗi đã kiểm chứng `R U2 D2 R2 L2 U2 D2 L2` dài 8 bước dù fixture này chỉ cần `R′`. Chưa tách thời gian tạo bảng và tìm kiếm, chưa có số đo máy thật. Tối ưu lời giải nằm ngoài đợt Smart Scan.
+- Ảnh chụp emulator gồm [preview](screenshots/smart-scan.png), [xác nhận](screenshots/scan-confirmation.png) và [chuyển mặt](screenshots/scan-transition.png). Chỉ dùng mẫu màu tổng hợp cho bài thử này.
+- Chưa có kết quả quét trên điện thoại và Rubik thật. Cần đo dưới nhiều điều kiện sáng, kiểm tra crop khi xoay màn hình, hiệu năng, quyền camera bị thu hồi, TalkBack và font 200% trước khi kết luận đạt M3/M4.

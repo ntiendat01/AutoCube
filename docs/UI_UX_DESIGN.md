@@ -138,6 +138,8 @@ Căn hướng trước giải dùng cube lớn và hai nhãn màu lấy từ ses
 
 ### Scan / Xác nhận mặt
 
+Cập nhật 12/12/2026 theo [Smart Scan](SMART_SCAN.md). Setup cho đổi hai màu tâm kề nhau trước khi nhập dữ liệu. Preview có chấm màu, cảnh báo vàng kèm dấu hỏi và công tắc tự chụp mặc định tắt. Sau khi lưu, cube chỉ màu tâm minh họa cách xoay cả khối trong vùng preview. Có thể bỏ qua hoặc xem lại. Hướng chuyển mặt dùng hệ tọa độ camera sau. Giữ nguyên kích thước lưới xác nhận.
+
 ```text
 ┌──────────────────────────────┐
 │ ‹  Quét Rubik         2 / 6  │

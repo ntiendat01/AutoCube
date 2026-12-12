@@ -7,6 +7,7 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Trạng thái triển khai](docs/IMPLEMENTATION_STATUS.md) | Tính năng đã code, kết quả kiểm tra và giới hạn bản alpha |
+| [Smart Scan](docs/SMART_SCAN.md) | Kiểm tra chất lượng camera, tự chụp tùy chọn và chuyển mặt 3D |
 | [Scope](docs/SCOPE.md) | Người dùng, phạm vi MVP, tiêu chí phát hành |
 | [Product specs](docs/SPEC.md) | Luồng, quy tắc Rubik, trạng thái và acceptance criteria |
 | [Thiết kế](docs/DESIGN.md) | Màn hình, wireframe, màu sắc, tương tác, accessibility |
@@ -27,7 +28,7 @@ Yêu cầu JDK 17, Android SDK platform 36 và build-tools 35.0.0. Mở repo b�
 ./gradlew :app:assembleDebug :app:lintDebug
 ```
 
-APK debug: `app/build/outputs/apk/debug/app-debug.apk`. Bản hiện tại quét camera sau hoặc nhập màu theo hướng tâm trắng trên/xanh lá trước; mapping màu tâm tùy chọn và kiểm chứng camera trên thiết bị còn trong roadmap.
+APK debug: `app/build/outputs/apk/debug/app-debug.apk`. Hướng mặc định có tâm trắng trên và xanh lá trước. Khi chuẩn bị quét có thể chọn một trong 24 hướng cầm của khối có bố trí màu chuẩn. Chất lượng camera cần được kiểm chứng trên máy thật.
 
 Môi trường đã tải toolchain cục bộ có thể dùng:
 

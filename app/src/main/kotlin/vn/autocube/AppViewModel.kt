@@ -14,6 +14,7 @@ import vn.autocube.vision.*
 enum class Screen { Home, Setup, Scan, Review, Align, Guide, Check, Complete }
 data class AppState(
     val screen: Screen = Screen.Home, val draft: String = emptyDraft(), val session: SolveSession? = null,
+    val scheme: ColorScheme = ColorScheme(),
     val samples: List<Int?> = List(54) { null }, val scanFace: Face = Face.F,
     val busy: Boolean = true, val solving: Boolean = false, val error: Int? = null, val recovery: Boolean = false
 )
@@ -30,11 +31,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val saved = withContext(Dispatchers.IO) { store.load() }
-                mutable.value = AppState(draft = saved?.draft ?: emptyDraft(), session = saved?.session, samples = saved?.samples ?: List(54){null}, busy = false)
+                mutable.value = AppState(draft = saved?.draft ?: emptyDraft(), session = saved?.session, samples = saved?.samples ?: List(54){null}, scheme = saved?.scheme ?: ColorScheme(), busy = false)
             } catch (_: Exception) { mutable.value = AppState(busy = false, error = R.string.restore_failed) }
         }
     }
     fun openScan() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Setup, error = null) }
+    fun setGrip(scheme: ColorScheme) {
+        val s = mutable.value
+        if (!s.busy && s.screen == Screen.Setup && s.draft == emptyDraft() && s.samples.all { it == null }) {
+            mutable.value = s.copy(scheme = scheme)
+        }
+    }
     fun beginScan() {
         val s = mutable.value
         val face = ScanPlan.order.firstOrNull { s.samples[it.ordinal*9+4] == null } ?: Face.F
@@ -43,17 +50,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseScanFace(face: Face) {
         if (!mutable.value.busy) mutable.value = mutable.value.copy(scanFace = face)
     }
-    fun saveScan(face: Face, colors: List<Rgb>, labels: String) {
+    fun saveScan(face: Face, frame: FaceObservation, labels: String, edited: Set<Int>) {
         val s = mutable.value
-        if (s.busy || s.screen != Screen.Scan || s.scanFace != face || colors.size != 9 || labels.length != 9) return
-        if (labels[4] != face.name[0]) return
+        if (s.busy || s.screen != Screen.Scan || s.scanFace != face || !frame.canCapture || labels.length != 9) return
+        if (labels[4] != face.name[0] || frame.guesses[4].face != face || labels.any { it !in "URFDLB" }) return
         val raw = s.samples.toMutableList()
         val draft = s.draft.toCharArray()
         for (i in 0..8) {
             val index = face.ordinal*9+i
             draft[index] = labels[i]
-            val guess = ColorReader.classify(colors[i])
-            raw[index] = if (i == 4 || labels[i] == guess.face.name[0]) colors[i].packed else null
+            raw[index] = if (i in edited && i != 4) null else frame.colors[i].packed
         }
         val complete = Face.entries.all { raw[it.ordinal*9+4] != null }
         val merged = if (complete) ScanPlan.merge(String(draft),raw) else String(draft)
@@ -145,7 +151,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     private suspend fun saveAndPublish(next: AppState) {
         try {
-            withContext(Dispatchers.IO) { store.save(next.draft, next.session, next.samples) }
+            withContext(Dispatchers.IO) { store.save(next.draft, next.session, next.samples, next.scheme) }
             mutable.value = next.copy(busy = false, solving = false,
                 screen = if (needsAlignment && next.screen == Screen.Guide) Screen.Align else next.screen)
         } catch (_: Exception) { mutable.value = mutable.value.copy(busy = false, solving = false, error = R.string.save_failed) }

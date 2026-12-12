@@ -67,6 +67,10 @@ Các đoạn trên là hợp đồng dự kiến, chưa phải source compile đ
 
 ## Pipeline camera
 
+[Smart Scan](SMART_SCAN.md) dùng ColorScheme trong core:cube để đổi giữa 6 màu vật lý và Face logic. Snapshot v2 ghi chuỗi sáu chỉ số màu theo URFDLB và kiểm tra hướng hợp lệ. Snapshot v1 dùng hướng mặc định. Bản alpha chỉ xoay bố trí tâm chuẩn, chưa hỗ trợ bố trí tâm tùy ý.
+
+FrameSampler lấy màu và lát cắt đường phân cách trong cùng tọa độ ngắm. ScanQuality xử lý tín hiệu trước khi gửi kết quả lên UI. Mức tin cậy thấp chỉ cho kiểm tra tay. Giữ cách phân tích nhẹ này để chạy offline, đổi lại cần đo ngưỡng trên từng nhóm thiết bị. ScanRotation tìm chuỗi xoay toàn khối ngắn giữa hai tư thế qua 24 hướng, dùng chung phép chiếu 3D và không thay đổi engine. Việc dừng camera khi minh họa tránh lấy mẫu lúc đang đổi mặt, đổi lại camera cần khởi động lại sau chuyển động.
+
 ```text
 CameraX ImageProxy
   → rotation/crop transform

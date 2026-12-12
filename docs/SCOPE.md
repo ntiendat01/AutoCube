@@ -20,7 +20,7 @@ Giúp người mới giải một khối Rubik 3×3 đã xáo trộn mà không 
 
 | Ưu tiên | Tính năng | Ranh giới |
 | --- | --- | --- |
-| P0 | Quét 6 mặt bằng camera | Khung căn 3×3, gợi ý ổn định, chụp và xác nhận từng mặt |
+| P0 | Quét 6 mặt bằng camera | [Smart Scan](SMART_SCAN.md), hoạt ảnh đổi mặt, chụp tay hoặc tự chụp tùy chọn và xác nhận từng mặt |
 | P0 | Nhập/sửa màu | Sửa từng ô, nhập toàn khối khi camera không khả dụng |
 | P0 | Kiểm tra trạng thái | Màu, tâm, cubie, orientation và parity |
 | P0 | Giải offline | Solver two-phase qua adapter; kiểm chứng lời giải bằng replay |
