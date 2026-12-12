@@ -63,6 +63,8 @@ Guide mặc định dùng mô hình trên nền trơn, camera ngừng chạy sau
 
 ## Hành vi chi tiết
 
+Luồng recovery triển khai chi tiết tại [SMART_RECOVERY.md](SMART_RECOVERY.md).
+
 - Scan chỉ hiển thị một gợi ý ưu tiên: camera lỗi → khối ngoài khung → mờ/chói → giữ yên → sẵn sàng. Thiết kế [Smart Scan](SMART_SCAN.md) bổ sung chấm màu, tùy chọn tự chụp và hoạt ảnh chỉ hướng sau khi lưu. Gợi ý không nhấp nháy theo từng frame; dùng ổn định theo thời gian.
 - Face strip 6 mặt cho biết đã lưu bằng dấu check và nhãn mặt, không chỉ màu. Có thể chạm mặt đã lưu để xem/chụp lại.
 - Review net chỉ để tổng quan. Chạm mặt mở editor đủ lớn; mỗi ô đọc được bởi TalkBack: “Mặt trước, hàng 1 cột 2, đỏ”. Palette màu có tên đầy đủ và chọn trạng thái bằng viền + check.

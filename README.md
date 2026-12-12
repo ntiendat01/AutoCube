@@ -7,6 +7,8 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Trạng thái triển khai](docs/IMPLEMENTATION_STATUS.md) | Tính năng đã code, kết quả kiểm tra và giới hạn bản alpha |
+| [Smart Recovery](docs/SMART_RECOVERY.md) | Giữ phiên khi quét lại, tiếp tục phiên và xem bước trước |
+| [Báo cáo](docs/report.md) | Thay đổi và bằng chứng kiểm thử Smart Recovery |
 | [Smart Scan](docs/SMART_SCAN.md) | Kiểm tra chất lượng camera, tự chụp tùy chọn và chuyển mặt 3D |
 | [Scope](docs/SCOPE.md) | Người dùng, phạm vi MVP, tiêu chí phát hành |
 | [Product specs](docs/SPEC.md) | Luồng, quy tắc Rubik, trạng thái và acceptance criteria |
@@ -24,7 +26,7 @@ Quyết định nền tảng: native Kotlin + Jetpack Compose, CameraX, xử lý
 Yêu cầu JDK 17, Android SDK platform 36 và build-tools 35.0.0. Mở repo bằng Android Studio hoặc đặt `sdk.dir` trong `local.properties` (file này không commit). Gradle wrapper dùng 8.13; AGP 8.13.0, Kotlin 2.2.20 và Compose BOM 2025.10.00 được khóa trong version catalog.
 
 ```sh
-./gradlew :core:cube:test :core:solver:test :core:vision:testDebugUnitTest
+./gradlew :app:testDebugUnitTest :core:cube:test :core:solver:test :core:vision:testDebugUnitTest
 ./gradlew :app:assembleDebug :app:lintDebug
 ```
 

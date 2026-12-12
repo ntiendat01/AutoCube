@@ -27,7 +27,7 @@ fun HomeScreen(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
         Text(stringResource(R.string.home_subtitle), style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.secondary)
     }
     CubeViewport(Cube.SOLVED)
-    val saved = state.session != null || state.draft.count { it == '?' } < 48 || state.samples.any { it != null }
+    val saved = state.previous != null || state.session != null || state.draft.count { it == '?' } < 48 || state.samples.any { it != null }
     if (saved) {
         SoftPanel {
             Text(stringResource(R.string.saved_session), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

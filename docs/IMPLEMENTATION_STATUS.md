@@ -17,11 +17,11 @@ Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 
 - Chưa đo độ chính xác màu, tỷ lệ quét thành công toàn khối và hiệu năng trên điện thoại thật.
 - Có 24 hướng cầm từ bố trí tâm chuẩn. Chưa hỗ trợ bố trí tâm tùy ý.
-- Guide có replay và khôi phục hướng, chưa có xem bước trước, orbit/reset view, mũi tên theo lớp hoặc settings giảm motion/tốc độ/rung. Highlight lớp không thay thế cho kiểm chứng chiều xoay bằng cube thật.
+- Guide có replay, khôi phục hướng và xem bước trước, chưa có orbit/reset view, mũi tên theo lớp hoặc settings giảm motion/tốc độ/rung. Highlight lớp không thay thế cho kiểm chứng chiều xoay bằng cube thật.
 - Chưa tối ưu hai pane landscape/tablet hoặc accessibility alternative net trong Guide; cần review trực quan trên emulator và thiết bị.
 - Lỗi validate được chặn nhưng hiện dùng thông điệp tổng quát, chưa đánh dấu ô liên quan hoặc mô tả riêng từng mã lỗi.
 - Cold initialization tạo pruning tables trong RAM; chưa lưu cache/tables vào assets, chưa đo cold latency trên Android thật. Giao diện chưa tách rõ initializing và solving.
-- Save lỗi giữ trạng thái cũ và cho thử lại thao tác; chưa có hàng đợi retry riêng. Phiên mới thay thế phiên cũ sau xác nhận, chưa có recovery draft giữ hai snapshot song song.
+- Save lỗi giữ trạng thái cũ và cho thử lại thao tác; chưa có hàng đợi retry riêng. Phiên mới thông thường thay thế phiên cũ sau xác nhận. Recovery draft giữ phiên trước trong cùng snapshot v3 đến khi có lời giải mới đã kiểm chứng.
 - Chưa đạt gate M0–M5: cần corpus camera, benchmark Android và thử người mới.
 
 Quyết định: dùng bộ giải tự viết thay cho vendor solver bên ngoài, để tránh chưa xác minh license implementation/tables. Đây là quyết định kỹ thuật cho prototype; cần dựa benchmark correctness/performance trước khi nhận là engine phát hành. Thuật toán tham khảo: [Kociemba two-phase](https://kociemba.org/math/twophase.htm); không sao chép source hoặc tables từ nguồn này.
@@ -54,3 +54,7 @@ Align và Guide có ô “Toàn bộ bước xoay”, preview gọn một dòng 
 - Trên emulator, lần gọi đầu chưa xong sau 10 giây tính cả khởi tạo. Sau đó solver trả về chuỗi đã kiểm chứng `R U2 D2 R2 L2 U2 D2 L2` dài 8 bước dù fixture này chỉ cần `R′`. Chưa tách thời gian tạo bảng và tìm kiếm, chưa có số đo máy thật. Tối ưu lời giải nằm ngoài đợt Smart Scan.
 - Ảnh chụp emulator gồm [preview](screenshots/smart-scan.png), [xác nhận](screenshots/scan-confirmation.png) và [chuyển mặt](screenshots/scan-transition.png). Chỉ dùng mẫu màu tổng hợp cho bài thử này.
 - Chưa có kết quả quét trên điện thoại và Rubik thật. Cần đo dưới nhiều điều kiện sáng, kiểm tra crop khi xoay màn hình, hiệu năng, quyền camera bị thu hồi, TalkBack và font 200% trước khi kết luận đạt M3/M4.
+
+## Smart Recovery — 12/12/2026
+
+Thực hiện theo [thiết kế](SMART_RECOVERY.md), kết quả và giới hạn tại [report.md](report.md). Có câu hỏi xác nhận nhầm, so sánh trạng thái, xem các bước đã xác nhận, kiểm tra khi resume và giữ phiên cũ khi quét lại. Đọc snapshot v1/v2, ghi v3. Sáu unit test ViewModel chạy thành công cùng core:cube, assembleDebug và lintDebug. Kết quả smoke và phạm vi chưa xác minh được ghi trong report.

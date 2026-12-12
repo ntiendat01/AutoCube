@@ -102,6 +102,10 @@ Bản alpha đã hiện thực two-phase trong `core:solver`, không vendor thư
 
 ## Session state machine và persistence
 
+Smart Recovery dùng snapshot v3, giữ draft mới và một SavedPlan previous trong cùng AtomicFile. Đọc tương thích v1/v2. SessionRepository nằm ở core:cube, SessionStore ở core:data và AppViewModel nhận repository/solver qua constructor để test lỗi và hủy. Đây là một thay đổi nhỏ tại ranh giới storage, không thêm framework DI. Xóa previous và lưu lời giải thay thế là cùng transaction. Nếu lỗi ghi, UI giữ state trước commit. Restore giữ confirmed, tăng revision, đi qua kiểm tra khi resume. Chi tiết ở [SMART_RECOVERY.md](SMART_RECOVERY.md).
+
+Route History và trạng thái so sánh chỉ thuộc UI. Không ghi checkpoint khi duyệt hình. Ra nền từ History/Guide/Check về Align, resumeCheck khóa tiếp tục cho đến khi người dùng trả lời. Trạng thái hỏi lại không cần ghi disk vì mọi phiên nạp từ disk đều hỏi lại. Khi commit lời giải đã bắt đầu, nút hủy solver kết thúc để tránh coroutine bị hủy giữa ghi disk và công bố state.
+
 ```mermaid
 stateDiagram-v2
     [*] --> Draft

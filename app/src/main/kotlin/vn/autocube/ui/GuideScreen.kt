@@ -67,6 +67,7 @@ fun GuideScreen(state: AppState, vm: AppViewModel) {
                     }
                 }
             }
+            if (session.confirmed > 0) SecondaryAction(stringResource(R.string.previous_step), !state.busy && !playing, vm::openHistory)
             HelpDisclosure(stringResource(R.string.rotation_perspective))
         }
         Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp) {

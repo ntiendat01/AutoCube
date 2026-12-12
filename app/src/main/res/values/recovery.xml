@@ -1,0 +1,30 @@
+<resources>
+    <string name="recovery_pick">Chọn tình huống bạn đang gặp.</string>
+    <string name="grip_wrong">Tôi cầm sai hướng</string>
+    <string name="mistake">Tôi bấm xác nhận nhầm</string>
+    <string name="mistake_question">Bạn đã xoay khối thật chưa?</string>
+    <string name="mistake_explain">Bạn vừa xác nhận bước %1$d. Chỉ lùi tiến độ nếu bạn chưa thực hiện động tác đó.</string>
+    <string name="not_turned">Chưa xoay · Lùi một bước</string>
+    <string name="already_turned">Đã xoay · Giữ tiến độ</string>
+    <string name="unsure_rescan">Đã xoay thêm hoặc không chắc · Quét lại</string>
+    <string name="rescan_current">Quét lại khối hiện tại</string>
+    <string name="compare_states">So sánh trạng thái</string>
+    <string name="compare_help">Đối chiếu cả hướng cầm và màu ô. Hình là trạng thái dự kiến từ các bước đã xác nhận. Camera chưa kiểm tra khối thật.</string>
+    <string name="saved_state">Theo bước đã lưu</string>
+    <string name="show_saved">Xem trạng thái đã lưu</string>
+    <string name="show_next">Xem sau động tác tiếp theo</string>
+    <string name="resume_question">Bạn có xoay thêm từ lần trước?</string>
+    <string name="resume_help">Nếu đã xoay nhưng chưa xác nhận, hoặc không nhớ rõ, hãy quét lại khối hiện tại.</string>
+    <string name="unchanged">Chưa xoay thêm</string>
+    <string name="previous_kept">Phiên trước vẫn được giữ</string>
+    <string name="previous_help">Bản quét mới chỉ thay phiên trước sau khi có lời giải hợp lệ.</string>
+    <string name="restore_previous">Kiểm tra phiên trước</string>
+    <string name="restore_warning">Bỏ bản quét lại và mở phiên trước để kiểm tra. Chỉ tiếp tục nếu khối thật vẫn khớp trạng thái đã lưu.</string>
+    <string name="previous_step">Xem bước trước</string>
+    <string name="reference_step">Xem lại bước %1$d · Đã xác nhận %2$d bước</string>
+    <string name="reference_help">Đang xem tham khảo. Tiến độ giữ nguyên. Không xoay theo hình nếu chỉ muốn xem lại.</string>
+    <string name="reference_move">%1$s · Mặt %2$s</string>
+    <string name="earlier_step">Bước trước</string>
+    <string name="later_step">Bước sau</string>
+    <string name="return_current">Về bước hiện tại</string>
+</resources>

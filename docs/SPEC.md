@@ -82,6 +82,8 @@ Solver trả list move trong 18 nước U/R/F/D/L/B với suffix rỗng, `'`, `2
 
 ## FR-06 — Hướng dẫn giải
 
+Luồng phục hồi và xem tham khảo theo [SMART_RECOVERY.md](SMART_RECOVERY.md).
+
 Trước bước đầu, hiển thị hai màu tâm U/F và yêu cầu căn khối đúng hướng. Mỗi bước có cube 3D, highlight lớp, mũi tên, số bước và câu hướng dẫn. Ví dụ R: “Xoay mặt phải ¼ vòng theo chiều kim đồng hồ khi nhìn thẳng vào mặt phải.” Kèm animation để tránh hiểu nhầm từ góc nhìn trước.
 
 - “Toàn bộ bước xoay”: ô thu gọn có ở Align và Guide, mở ra toàn bộ lời giải đã kiểm chứng theo số thứ tự. Đánh dấu bước hiện tại/đã xác nhận; thao tác mở, đóng hoặc đọc chuỗi không đổi k.
@@ -98,7 +100,7 @@ MVP không tự thay đổi frame cầm trong lời giải; xoay góc xem mô h�
 
 ## FR-07 — Kết thúc và phục hồi
 
-Hết move chỉ hiển thị “Đã hết các bước — khối của bạn đã hoàn thành chưa?”. “Khối đã giải” ghi `CompletedByUser`; “Chưa đúng” đi đến quét lại. Không hiển thị “Camera đã xác minh” trong MVP. Phiên có một checkpoint active, không có màn lịch sử P0. Xóa phiên xóa dữ liệu đã lưu.
+Hết move chỉ hiển thị “Đã hết các bước — khối của bạn đã hoàn thành chưa?”. “Khối đã giải” ghi `CompletedByUser`; “Chưa đúng” đi đến quét lại. Không hiển thị “Camera đã xác minh” trong MVP. Phiên có một checkpoint active. Quét lại có thêm một phiên dự phòng cho đến khi thay lời giải thành công. Xem bước trước là chế độ tham khảo trong phiên, không phải lịch sử nhiều phiên. Xóa phiên xóa dữ liệu đã lưu.
 
 Quét lại từ guide giữ phiên cũ cho đến khi trạng thái mới được xác nhận; khi người dùng bắt đầu thay đổi khối hoặc không chắc trạng thái cũ, đánh dấu phiên cũ cần kiểm tra trước khi resume. Lời giải mới thay thế toàn bộ plan, reset k = 0 và tăng revision, không nối đuôi lời giải cũ.
 
