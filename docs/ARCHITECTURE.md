@@ -32,6 +32,10 @@ Trong `app`, dùng package `feature/home`, `scan`, `review`, `guide`, `settings`
 
 Renderer ban đầu ở `app/ui/cube`: vẽ sticker polygon từ tọa độ 3D, camera projection và depth sorting; animation xoay layer quanh trục dùng geometry từ engine. Camera orbit chỉ đổi view matrix. Nếu prototype không đáp ứng occlusion/performance, đổi renderer sau interface `CubeRenderer`, ghi ADR trước khi kéo engine đồ họa lớn vào app.
 
+CubeScene chứa vector, camera và cung chỉ hướng, không thay state cube. CubeMesh cache vỏ cubie và sticker theo cube/move face/palette, để orbit không xây lại geometry. CubeViewport áp dụng phép quay layer dùng normal từ domain rồi chiếu camera. Test so endpoint với phép xoay nguyên domain và fixture R/F độc lập. Preview lấy apply(initial, prefix), không tạo plan hoặc cập nhật confirmed.
+
+Guide giữ camera, tốc độ và index tham khảo trong Compose state. Chỉ footer ở chế độ bước hiện tại phát confirm với revision/index. ModalBottomSheet được gỡ khỏi composition khi đóng. Sự lựa chọn này giữ domain và storage gọn, đổi lại tốc độ xem chưa được lưu qua process death. Chi tiết ở [GUIDE_UI.md](GUIDE_UI.md).
+
 ## Domain contracts
 
 ```kotlin

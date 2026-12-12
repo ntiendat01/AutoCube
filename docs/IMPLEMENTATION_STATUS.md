@@ -9,7 +9,7 @@ Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 - Lõi 54 facelet, 18 nước xoay, chuyển cubie, kiểm tra count/tâm/cubie/orientation/parity.
 - Bộ giải two-phase viết trong dự án, có pruning tables tạo offline, search deadline và cooperative cancellation; replay lời giải trước khi trả thành công.
 - Home, review net, editor 3×3, xoay dữ liệu mặt có xác nhận, căn hướng, guide, recovery và xác nhận hoàn thành.
-- Cube vẽ từ geometry domain bằng Compose Canvas; demo xoay layer, xem lại không tăng tiến độ.
+- Cube vẽ từ geometry domain bằng Compose Canvas; mũi tên theo mặt, orbit/pinch/focus/reset, demo xoay layer, xem trước toàn bộ lời giải và replay không tăng tiến độ.
 - Session checkpoint dùng AtomicFile, validate lại khi phục hồi; chặn stale confirmation bằng revision + index.
 - Theme mint light/dark và font Be Vietnam Pro đóng gói offline, license ở `licenses/`.
 
@@ -17,8 +17,8 @@ Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 
 - Chưa đo độ chính xác màu, tỷ lệ quét thành công toàn khối và hiệu năng trên điện thoại thật.
 - Có 24 hướng cầm từ bố trí tâm chuẩn. Chưa hỗ trợ bố trí tâm tùy ý.
-- Guide có replay, khôi phục hướng và xem bước trước, chưa có orbit/reset view, mũi tên theo lớp hoặc settings giảm motion/tốc độ/rung. Highlight lớp không thay thế cho kiểm chứng chiều xoay bằng cube thật.
-- Chưa tối ưu hai pane landscape/tablet hoặc accessibility alternative net trong Guide; cần review trực quan trên emulator và thiết bị.
+- Guide có tốc độ Bình thường/Chậm trong UI, chưa có settings lưu lâu dài cho motion/tốc độ/rung. Highlight và mũi tên cần kiểm chứng chiều xoay bằng cube thật.
+- Guide đã có hai cột trên màn ngang từ 600dp và kiểm tra emulator light/dark/font 200%; chưa có alternative net cho accessibility, chưa kiểm tra đầy đủ TalkBack hoặc tablet thật.
 - Lỗi validate được chặn nhưng hiện dùng thông điệp tổng quát, chưa đánh dấu ô liên quan hoặc mô tả riêng từng mã lỗi.
 - Đã có bảng tìm kiếm đóng gói offline và tìm nhanh lời giải trong bốn nước. Preparing/Searching được hiển thị riêng. Chưa đo cold latency trên điện thoại thật.
 - Save lỗi giữ trạng thái cũ và cho thử lại thao tác; chưa có hàng đợi retry riêng. Phiên mới thông thường thay thế phiên cũ sau xác nhận. Recovery draft giữ phiên trước trong cùng snapshot v3 đến khi có lời giải mới đã kiểm chứng.
@@ -64,3 +64,9 @@ Thực hiện theo [thiết kế](SMART_RECOVERY.md), kết quả và giới h�
 Thiết kế tại [SOLVER_OPTIMIZATION.md](SOLVER_OPTIMIZATION.md), số đo và giới hạn tại [báo cáo riêng](report/2026-12-12-solver-optimization.md). Bảng asset được sinh từ code hiện tại, kiểm tra SHA-256 và đối chiếu từng phần tử trong test. Khối gần solved có thể giải mà không nạp bảng two-phase. Kết quả JVM không thay cho benchmark thiết bị thật.
 
 Đợt solver có 22 unit test pass, corpus JVM 1.000 scramble không lỗi, build/lint pass. Android runner trên emulator đã kiểm tra asset thật, 20 warm scramble và hủy/thử lại thành công. Màn chờ có smoke UI ở lượt trước sửa bộ đệm checksum. Lượt UI cuối bị ANR của System UI trên emulator chặn, chưa xác minh lại trọn luồng chạm sau bản sửa đó. Chi tiết và số đo nằm trong báo cáo task.
+
+## UI/UX hướng dẫn 3D — 12/12/2026
+
+Thiết kế tại [GUIDE_UI.md](GUIDE_UI.md), bằng chứng và giới hạn tại [báo cáo task](report/2026-12-12-guide-ui-ux.md). Có mũi tên, điều khiển góc nhìn, mini hướng chuẩn, thanh bước kế tiếp, bảng toàn bộ lời giải và chế độ xem tham khảo tách khỏi tiến độ. Replay cạnh xác nhận, tốc độ 900/1500ms và bố cục ngang hai cột.
+
+Đợt này có 16 unit test pass (app 10, core:cube 6), assembleDebug/androidTest và lintDebug thành công (0 lỗi, 22 cảnh báo). Kiểm tra thao tác đầy đủ trên emulator 360×640dp xác minh kéo/pinch, replay, preview và Back không tăng confirmed; chỉ xác nhận rõ ràng mới tăng từ 0 lên 1. Các cấu hình trực quan và ảnh chụp được ghi trong báo cáo. Chưa kiểm tra điện thoại, cube thật, FPS hoặc TalkBack đầy đủ.

@@ -7,6 +7,7 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Trạng thái triển khai](docs/IMPLEMENTATION_STATUS.md) | Tính năng đã code, kết quả kiểm tra và giới hạn bản alpha |
+| [Hướng dẫn 3D](docs/GUIDE_UI.md) | Orbit, zoom, mũi tên và xem trước công thức |
 | [Tối ưu solver](docs/SOLVER_OPTIMIZATION.md) | Tìm nhanh trạng thái gần solved và bảng offline |
 | [Smart Recovery](docs/SMART_RECOVERY.md) | Giữ phiên khi quét lại, tiếp tục phiên và xem bước trước |
 | [Báo cáo theo task](docs/report/README.md) | Kết quả, kiểm thử và giới hạn của từng task |

@@ -180,7 +180,9 @@ Cube tĩnh, spinner nhỏ, “Đang tìm lời giải…”, nút “Hủy”. K
 
 Cập nhật 12/12/2026 theo [Smart Recovery](SMART_RECOVERY.md). Guide và Check có “Xem bước trước” khi đã xác nhận ít nhất một nước. Màn tham khảo có hình trước/sau, nút đổi bước và “Về bước hiện tại”, luôn hiện số bước đã xác nhận. Recovery chia thành lựa chọn tình huống, câu hỏi xoay thật và so sánh trước/sau. Align khi resume đặt câu hỏi xoay thêm ở đầu màn, khóa “Đã cầm đúng” cho tới khi người dùng xác nhận chưa xoay thêm. Bản nháp quét lại có banner phiên trước và xác nhận trước khi bỏ bản nháp để khôi phục.
 
-Align và Guide có ô “Toàn bộ bước xoay” gọn, mặc định thu lại với preview một dòng và tổng số bước. Chạm để mở lưới các nước theo thứ tự trái sang phải, xuống dòng theo chiều rộng. Mỗi nước có số thứ tự; bước hiện tại có viền mint đậm, các bước đã xác nhận dùng màu chữ phụ. Danh sách chỉ để đọc, không có thao tác nhảy bước hay tự cập nhật tiến độ. Ký hiệu U/D/L/R/F/B, dấu prime và 2 được giải thích ngắn khi mở. Ô mở rộng cuộn cùng nội dung; thanh xác nhận Guide vẫn cố định.
+Bản nâng cấp ngày 12/12/2026 theo [GUIDE_UI.md](GUIDE_UI.md) dùng mũi tên cung trên mặt xoay và orbit/pinch 3D. Guide giữ thanh các nước sắp tới, bảng toàn bộ mở từ dưới. Align có ô thu gọn mở cùng bảng ở chế độ đọc. Chạm một nước khác trong Guide để xem trước/xem lại, có nhãn tham khảo và thay CTA xác nhận bằng Về bước hiện tại. Tốc độ 900/1500ms, Replay ở cạnh xác nhận trong footer. Nội dung cuộn khi màn thấp hoặc phóng chữ. Khung ngang đủ rộng chia cube và nội dung thành hai phần.
+
+Mặc định B/L/D được nhìn ở góc thấy mặt đang xoay, U/R/F theo góc chuẩn. Mini cube tham chiếu cùng trạng thái ở hướng U/F chỉ hiện khi đổi góc. Nút reset đưa góc và zoom về chuẩn. Tâm và màu sticker giữ nguyên. Các thao tác đọc, xem trước và đổi góc không ghi session.
 
 ```text
 ┌──────────────────────────────┐

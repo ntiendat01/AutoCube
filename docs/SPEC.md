@@ -82,11 +82,11 @@ Solver trả list move trong 18 nước U/R/F/D/L/B với suffix rỗng, `'`, `2
 
 ## FR-06 — Hướng dẫn giải
 
-Luồng phục hồi và xem tham khảo theo [SMART_RECOVERY.md](SMART_RECOVERY.md).
+Luồng phục hồi theo [SMART_RECOVERY.md](SMART_RECOVERY.md), giao diện 3D và xem trước theo [GUIDE_UI.md](GUIDE_UI.md).
 
 Trước bước đầu, hiển thị hai màu tâm U/F và yêu cầu căn khối đúng hướng. Mỗi bước có cube 3D, highlight lớp, mũi tên, số bước và câu hướng dẫn. Ví dụ R: “Xoay mặt phải ¼ vòng theo chiều kim đồng hồ khi nhìn thẳng vào mặt phải.” Kèm animation để tránh hiểu nhầm từ góc nhìn trước.
 
-- “Toàn bộ bước xoay”: ô thu gọn có ở Align và Guide, mở ra toàn bộ lời giải đã kiểm chứng theo số thứ tự. Đánh dấu bước hiện tại/đã xác nhận; thao tác mở, đóng hoặc đọc chuỗi không đổi k.
+- “Toàn bộ bước xoay”: Align có ô thu gọn, Guide có thanh bước hiện tại và tối đa bốn bước tiếp theo. Mở bảng từ dưới để xem toàn bộ lời giải. Chạm nước khác trong Guide mở chế độ tham khảo, thay nút xác nhận bằng Về bước hiện tại. Mở, đóng, xem trước hoặc chạy animation không đổi k.
 - “Xem lại động tác”: animation từ S(k) sang S(k+1), sau đó giữ minh họa; không đổi k.
 - “Đã xoay”: tăng k đúng một lần, lưu checkpoint, sang bước tiếp theo.
 - “Xem bước trước”: chế độ xem tham khảo, luôn ghi rõ đang xem lại; thoát trở về bước hiện tại, không làm lùi khối thật hay k.
@@ -94,7 +94,7 @@ Trước bước đầu, hiển thị hai màu tâm U/F và yêu cầu căn kh�
 - “Khối không giống hình”: tạm dừng, cho căn lại U/F, hoặc quét lại đủ 6 mặt để tạo lời giải mới từ khối hiện tại.
 - “Tạm dừng”: lưu tiến độ; resume phải nhắc kiểm tra hướng và xác nhận khối không bị xoay thêm.
 
-MVP không tự thay đổi frame cầm trong lời giải; xoay góc xem mô hình không thay đổi ký hiệu nước đi. Có nút reset góc xem về U/F và mini cube giữ frame tham chiếu.
+Guide có kéo orbit, pinch/zoom bằng nút, góc nhìn thấy mặt B/L/D khi mở nước đó và mini cube ở hướng U/F. Góc camera không thay đổi frame cầm trong lời giải; xoay góc xem mô hình không thay đổi ký hiệu nước đi. Có nút reset góc xem về U/F và mini cube giữ frame tham chiếu.
 
 **AC:** nhấn nhanh hai lần không bỏ bước; replay không tăng tiến độ; k là số bước người dùng xác nhận và S(k) luôn bằng apply(initial, moves.take(k)). Sau mất tiến trình ở giữa animation, phục hồi k cuối đã lưu và hỏi người dùng đã xoay thêm hay chưa.
 

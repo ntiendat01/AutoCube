@@ -28,6 +28,12 @@ private val Dark = darkColorScheme(primary = Mint, onPrimary = Color(0xFF083B3D)
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, typography = Typography(
         displaySmall = TextStyle(fontFamily = Typeface, fontSize = 36.sp, lineHeight = 46.sp, fontWeight = FontWeight.Bold),
         headlineMedium = TextStyle(fontFamily = Typeface, fontSize = 24.sp, lineHeight = 34.sp, fontWeight = FontWeight.SemiBold),
+        titleMedium = base.titleMedium.copy(fontFamily = Typeface),
+        titleSmall = base.titleSmall.copy(fontFamily = Typeface),
+        headlineSmall = base.headlineSmall.copy(fontFamily = Typeface),
+        labelSmall = base.labelSmall.copy(fontFamily = Typeface),
+        labelMedium = base.labelMedium.copy(fontFamily = Typeface),
+        bodySmall = base.bodySmall.copy(fontFamily = Typeface),
         titleLarge = TextStyle(fontFamily = Typeface, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
         bodyLarge = TextStyle(fontFamily = Typeface, fontSize = 16.sp, lineHeight = 26.sp),
         bodyMedium = base.bodyMedium.copy(fontFamily = Typeface, fontSize = 14.sp, lineHeight = 20.sp),

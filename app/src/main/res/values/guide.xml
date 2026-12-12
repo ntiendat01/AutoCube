@@ -1,0 +1,30 @@
+<resources>
+    <string name="view_reset">Về hướng chuẩn</string>
+    <string name="view_focus">Nhìn mặt %1$s</string>
+    <string name="view_zoom_in">Phóng to mô hình</string>
+    <string name="view_zoom_out">Thu nhỏ mô hình</string>
+    <string name="view_face_short">Xem mặt</string>
+    <string name="interactive_cube">Mô hình 3D, mặt đang xoay %1$s. Kéo để đổi góc nhìn, chụm để phóng to. Góc nhìn không thay đổi hướng cầm chuẩn.</string>
+    <string name="reference_orientation">Mô hình tham chiếu theo hướng chuẩn Trên và Trước</string>
+    <string name="reference_short">Hướng chuẩn</string>
+    <string name="face_hidden">Mặt đang xoay ở phía khuất. Chọn Xem mặt.</string>
+    <string name="minus_symbol">−</string>
+    <string name="plus_symbol">+</string>
+    <string name="reset_symbol">↺</string>
+    <string name="tap_preview">Chạm một nước để xem trước. Tiến độ giữ nguyên.</string>
+    <string name="all_moves_short">Toàn bộ</string>
+    <string name="playback_speed">Tốc độ</string>
+    <string name="speed_normal">Bình thường</string>
+    <string name="speed_slow">Chậm</string>
+    <string name="help_symbol">?</string>
+    <string name="rotation_help_title">Cách đọc chiều xoay</string>
+    <string name="view_standard_state">Hướng chuẩn</string>
+    <string name="view_changed_state">Đã đổi góc nhìn</string>
+    <string name="view_state">%1$s · %2$d%%</string>
+    <string name="notation_help">Cách đọc ký hiệu</string>
+    <string name="guide_preview_step">Xem trước %1$d/%2$d</string>
+    <string name="guide_confirmed_count">Đã xác nhận %1$d bước</string>
+    <string name="guide_review_step">Xem lại %1$d/%2$d</string>
+    <string name="replay_short">Xem lại</string>
+    <string name="current_step_short">Bước hiện tại</string>
+</resources>
