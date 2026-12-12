@@ -273,3 +273,7 @@ Không hiển thị mã parity, confidence số thập phân, solver version ho�
 - [ ] Screenshot bàn giao đủ Home, Scan, Review invalid, Guide, recovery, completion ở light/dark; không ghi đã xác minh trước khi chạy thực tế.
 
 Phạm vi bàn giao lần này: tài liệu triển khai và wireframe chữ. Font assets, mockup render và mã Compose sẽ được tạo khi triển khai UI theo tài liệu này.
+
+## Smart Review — 12/12/2026
+
+[SMART_REVIEW.md](SMART_REVIEW.md) bổ sung thông báo inline theo loại lỗi, dấu hỏi ở ô thiếu, lọc màu thừa, mở đúng mặt cần sửa, preview xoay 90° và quét lại mặt từ editor. Nút giải cố định, chỉ bật khi hợp lệ. Lỗi toàn khối chưa có vị trí không đánh dấu tùy ý.

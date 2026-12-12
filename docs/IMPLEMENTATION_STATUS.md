@@ -19,7 +19,7 @@ Cập nhật 12/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 - Có 24 hướng cầm từ bố trí tâm chuẩn. Chưa hỗ trợ bố trí tâm tùy ý.
 - Guide có tốc độ Bình thường/Chậm trong UI, chưa có settings lưu lâu dài cho motion/tốc độ/rung. Highlight và mũi tên cần kiểm chứng chiều xoay bằng cube thật.
 - Guide đã có hai cột trên màn ngang từ 600dp và kiểm tra emulator light/dark/font 200%; chưa có alternative net cho accessibility, chưa kiểm tra đầy đủ TalkBack hoặc tablet thật.
-- Lỗi validate được chặn nhưng hiện dùng thông điệp tổng quát, chưa đánh dấu ô liên quan hoặc mô tả riêng từng mã lỗi.
+- Smart Review báo thiếu ô, lệch số lượng màu và thông báo theo CubeIssue. Có đối chiếu màu thừa, preview xoay mặt và quét lại đúng mặt. Lỗi cấu trúc toàn khối chưa có vị trí cạnh/góc cụ thể.
 - Đã có bảng tìm kiếm đóng gói offline và tìm nhanh lời giải trong bốn nước. Preparing/Searching được hiển thị riêng. Chưa đo cold latency trên điện thoại thật.
 - Save lỗi giữ trạng thái cũ và cho thử lại thao tác; chưa có hàng đợi retry riêng. Phiên mới thông thường thay thế phiên cũ sau xác nhận. Recovery draft giữ phiên trước trong cùng snapshot v3 đến khi có lời giải mới đã kiểm chứng.
 - Chưa đạt gate M0–M5: cần corpus camera, benchmark Android và thử người mới.
@@ -70,3 +70,7 @@ Thiết kế tại [SOLVER_OPTIMIZATION.md](SOLVER_OPTIMIZATION.md), số đo v�
 Thiết kế tại [GUIDE_UI.md](GUIDE_UI.md), bằng chứng và giới hạn tại [báo cáo task](report/2026-12-12-guide-ui-ux.md). Có mũi tên, điều khiển góc nhìn, mini hướng chuẩn, thanh bước kế tiếp, bảng toàn bộ lời giải và chế độ xem tham khảo tách khỏi tiến độ. Replay cạnh xác nhận, tốc độ 900/1500ms và bố cục ngang hai cột.
 
 Đợt này có 16 unit test pass (app 10, core:cube 6), assembleDebug/androidTest và lintDebug thành công (0 lỗi, 22 cảnh báo). Kiểm tra thao tác đầy đủ trên emulator 360×640dp xác minh kéo/pinch, replay, preview và Back không tăng confirmed; chỉ xác nhận rõ ràng mới tăng từ 0 lên 1. Các cấu hình trực quan và ảnh chụp được ghi trong báo cáo. Chưa kiểm tra điện thoại, cube thật, FPS hoặc TalkBack đầy đủ.
+
+## Smart Review — 12/12/2026
+
+Triển khai theo [SMART_REVIEW.md](SMART_REVIEW.md). Review phân tích draft tức thời và chỉ bật tìm lời giải khi hợp lệ. Quét lại mặt đi thẳng tới mặt đích, giữ nguyên năm mặt còn lại, hủy giữ bản nháp cũ. Có 35 unit test pass, build debug/androidTest và lint thành công (0 lỗi, 24 cảnh báo). Kết quả emulator và giới hạn thiết bị tại [báo cáo task](report/2026-12-12-smart-review.md). Chưa kiểm chứng nhận diện quét lại trên điện thoại và cube thật.

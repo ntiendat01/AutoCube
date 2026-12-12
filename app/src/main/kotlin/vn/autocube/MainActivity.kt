@@ -69,6 +69,7 @@ private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
             if (state.solving) SolvingScreen(state, vm)
             else if (state.screen == Screen.Guide) GuideScreen(state, vm)
+            else if (state.screen == Screen.Review) ReviewScreen(state, vm)
             else key(state.screen) {
                 val scroll = rememberScrollState()
                 Column(Modifier.widthIn(max=640.dp).fillMaxWidth().verticalScroll(scroll).padding(20.dp),
@@ -87,7 +88,7 @@ private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
                         SecondaryAction(stringResource(R.string.manual),!state.busy){vm.openReview()}
                     }
                     Screen.Scan -> ScanScreen(state,vm,scroll)
-                    Screen.Review -> ReviewScreen(state,vm)
+                    Screen.Review -> Unit
                     Screen.History -> HistoryScreen(state, vm)
                     Screen.Align -> {
                         if (state.resumeCheck) ResumeCheck(state, vm)

@@ -21,6 +21,7 @@ data class AppState(
     val samples: List<Int?> = List(54) { null }, val scanFace: Face = Face.F,
     val busy: Boolean = true, val solving: Boolean = false, val error: Int? = null, val recovery: Boolean = false,
     val recoveryPage: RecoveryPage = RecoveryPage.Choices, val resumeCheck: Boolean = false,
+    val rescanFace: Face? = null,
     val previous: SavedPlan? = null, val solveStage: SolveStage = SolveStage.Idle
 )
 fun emptyDraft() = (0..53).joinToString("") { if (it % 9 == 4) Face.entries[it / 9].name else "?" }
@@ -61,8 +62,13 @@ class AppViewModel(
         val face = ScanPlan.order.firstOrNull { s.samples[it.ordinal*9+4] == null } ?: Face.F
         mutable.value = s.copy(screen = Screen.Scan, scanFace = face)
     }
+    fun rescan(face: Face) {
+        val s = mutable.value
+        if (s.busy || s.screen != Screen.Review || s.session != null) return
+        mutable.value = s.copy(screen = Screen.Scan, scanFace = face, rescanFace = face, error = null)
+    }
     fun chooseScanFace(face: Face) {
-        if (!mutable.value.busy) mutable.value = mutable.value.copy(scanFace = face)
+        if (!mutable.value.busy && mutable.value.rescanFace == null) mutable.value = mutable.value.copy(scanFace = face)
     }
     fun saveScan(face: Face, frame: FaceObservation, labels: String, edited: Set<Int>) {
         val s = mutable.value
@@ -76,18 +82,19 @@ class AppViewModel(
             raw[index] = if (i in edited && i != 4) null else frame.colors[i].packed
         }
         val complete = Face.entries.all { raw[it.ordinal*9+4] != null }
-        val merged = if (complete) ScanPlan.merge(String(draft),raw) else String(draft)
+        val merged = if (complete && s.rescanFace == null) ScanPlan.merge(String(draft),raw) else String(draft)
         val next = ScanPlan.order.firstOrNull { raw[it.ordinal*9+4] == null } ?: face
         checkpoint(s.copy(draft = merged, samples = raw.toList(), session = null, scanFace = next,
-            screen = if (complete) Screen.Review else Screen.Scan, error = null))
+            screen = if (complete || s.rescanFace != null) Screen.Review else Screen.Scan, rescanFace = null, error = null))
     }
-    fun openReview() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Review, error = null) }
+    fun openReview() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Review, rescanFace = null, error = null) }
     fun resume() {
         val s = mutable.value
         mutable.value = s.copy(screen = if (s.session == null && s.samples.any{it != null} && s.samples.filterIndexed{i,_->i%9==4}.any{it==null}) Screen.Setup else if (s.session == null) Screen.Review else Screen.Align, resumeCheck = s.session != null, error = null)
     }
     fun back() {
         if (mutable.value.busy && !mutable.value.solving) return
+        if (mutable.value.rescanFace != null) { openReview(); return }
         if (mutable.value.screen == Screen.History) { leaveHistory(); return }
         solveJob?.cancel()
         mutable.value = mutable.value.copy(screen = Screen.Home, busy = false, solving = false, recovery = false)

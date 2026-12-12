@@ -147,3 +147,7 @@ Thêm `MoveObserver` xuất observation: visible facelets, pose, chất lượng
 - [CameraX Image analysis](https://developer.android.com/media/camera/camerax/analyze): backpressure, lifecycle và đóng ImageProxy.
 - [Kociemba two-phase](https://kociemba.org/math/twophase.htm): nền tảng thuật toán giải hai pha.
 - [Kociemba facelet level](https://kociemba.org/math/faceletlevel.htm): phép xoay và biểu diễn permutation.
+
+## Smart Review
+
+ReviewAnalysis là phép phân tích draft thuần Kotlin ở app, dùng CubeValidator hiện có. rescanFace là route tạm trong AppState, không thay schema checkpoint. Quét lại một mặt bỏ phân loại merge toàn khối để bảo toàn các mặt khác. Chỉ commit nhãn và mẫu mặt đích sau xác nhận màu. Chi tiết và tradeoff ở [SMART_REVIEW.md](SMART_REVIEW.md).

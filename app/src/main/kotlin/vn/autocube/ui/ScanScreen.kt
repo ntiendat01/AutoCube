@@ -78,7 +78,7 @@ fun ScanScreen(state: AppState, vm: AppViewModel, scroll: ScrollState) {
             Text(stringResource(R.string.camera_failed))
             SecondaryAction(stringResource(R.string.retry_camera)) { failed = false }
         }
-        SecondaryAction(stringResource(R.string.manual)) { vm.openReview() }
+        SecondaryAction(stringResource(if(state.rescanFace!=null) R.string.cancel_rescan else R.string.manual)) { vm.openReview() }
         return
     }
     val frame = captured
@@ -92,13 +92,13 @@ fun ScanScreen(state: AppState, vm: AppViewModel, scroll: ScrollState) {
             LiveScan(target, auto, { auto = it }, { captured = it }, { failed = true })
         }
     }
-    FaceProgress(face, saved.keys, !state.busy) {
+    FaceProgress(face, saved.keys, !state.busy && state.rescanFace == null) {
         if (it != face) { captured = null; vm.chooseScanFace(it) }
     }
     if (path != null && !playing && frame == null) {
         SecondaryAction(stringResource(R.string.repeat_rotation, rotationText(path))) { playing = true }
     }
-    SecondaryAction(stringResource(R.string.review), !state.busy, vm::openReview)
+    SecondaryAction(stringResource(if (state.rescanFace != null) R.string.cancel_rescan else R.string.review), !state.busy, vm::openReview)
 }
 
 @Composable

@@ -13,7 +13,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -26,49 +25,70 @@ import vn.autocube.cube.*
 
 @Composable fun ReviewScreen(state: AppState, vm: AppViewModel) {
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
-    Text(stringResource(R.string.review_help),style=MaterialTheme.typography.bodyLarge)
+    var filter by rememberSaveable { mutableStateOf<Int?>(null) }
+    val analysis = remember(state.draft) { ReviewAnalysis.inspect(state.draft) }
+    Box(Modifier.fillMaxSize(),contentAlignment = Alignment.TopCenter) {
+    Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    PreviousPlanBanner(state,vm)
+    ReviewFindings(analysis) { editing=analysis.missing.first()/9 }
     Orientation()
-    Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally) {
-        val rows = listOf(listOf(null,Face.U,null,null), listOf(Face.L,Face.F,Face.R,Face.B), listOf(null,Face.D,null,null))
-        rows.forEach { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-            row.forEach { face -> Box(Modifier.weight(1f).aspectRatio(.85f)) {
-                if (face != null) Column(Modifier.fillMaxSize().padding(3.dp).shadow(3.dp,RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceContainer,RoundedCornerShape(10.dp)).clickable(enabled=!state.busy) { editing=face.ordinal },horizontalAlignment=Alignment.CenterHorizontally) {
-                    FaceGrid(state.draft,face,Modifier.weight(1f))
-                    Text(faceName(face),style=MaterialTheme.typography.bodyMedium)
+    val largeFont=androidx.compose.ui.platform.LocalDensity.current.fontScale>1.3f
+    val rows = listOf(listOf(null,Face.U,null,null), listOf(Face.L,Face.F,Face.R,Face.B), listOf(null,Face.D,null,null))
+    rows.forEach { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+        row.forEach { face -> Box(Modifier.weight(1f).aspectRatio(if(largeFont) .60f else .85f)) {
+            if (face != null) {
+                val missing = analysis.missing.count { it/9 == face.ordinal }
+                val label = if (missing > 0) stringResource(R.string.review_face_missing,faceName(face),missing)
+                    else stringResource(R.string.review_face_open,faceName(face))
+                Column(Modifier.fillMaxSize().padding(2.dp).shadow(3.dp,RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainer,RoundedCornerShape(10.dp))
+                    .clickable(enabled=!state.busy) { editing=face.ordinal }
+                    .semantics(mergeDescendants = true) { contentDescription=label },
+                    horizontalAlignment=Alignment.CenterHorizontally) {
+                    FaceGrid(state.draft,face,Modifier.weight(1f),filter)
+                    Text(faceName(face),style=MaterialTheme.typography.labelSmall)
+                    if (missing>0) Text(stringResource(R.string.question_mark),color=MaterialTheme.colorScheme.error)
                 }
-            } }
+            }
         } }
-    }
-    SoftPanel {
-        Face.entries.chunked(3).forEach { faces ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                faces.forEach { face ->
-                    val count = state.draft.count { it == face.name[0] }
-                    val name = stringResource(ColorNames[face.ordinal])
-                    Column(Modifier.weight(1f).semantics { contentDescription = "$name $count/9" }) {
-                        ColorLabel("$count/9", StickerColors[face.ordinal])
-                    }
+    } }
+    ReviewCounts(analysis,filter) { filter=it }
+    Text(stringResource(R.string.review_help),style=MaterialTheme.typography.bodyMedium)
+    Face.entries.chunked(3).forEach { faces ->
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            faces.forEach { face ->
+                TextButton(onClick={ editing=face.ordinal },enabled=!state.busy,modifier=Modifier.weight(1f).heightIn(min=48.dp),
+                    colors=ButtonDefaults.textButtonColors(contentColor=MaterialTheme.colorScheme.secondary)) {
+                    Text(faceName(face),style=MaterialTheme.typography.labelMedium)
                 }
             }
         }
     }
-    val missing=state.draft.count{it=='?'}
-    if(missing>0)Text(stringResource(R.string.missing,missing))
-    PrimaryAction(stringResource(R.string.solve), !state.busy && missing==0) { vm.solve() }
-    SecondaryAction(stringResource(R.string.rescan_face),!state.busy) { vm.openScan() }
-    editing?.let { ordinal -> FaceEditor(state,Face.entries[ordinal],vm) { editing=null } }
+    }
+    Surface(shadowElevation=4.dp) {
+        Column(Modifier.padding(12.dp)) {
+            PrimaryAction(stringResource(R.string.solve),!state.busy && analysis.valid,vm::solve)
+        }
+    }
+    }
+    }
+    editing?.let { ordinal -> FaceEditor(state,Face.entries[ordinal],vm,filter) { editing=null } }
 }
-@Composable private fun FaceGrid(draft:String,face:Face,modifier:Modifier=Modifier) {
+@Composable private fun FaceGrid(draft:String,face:Face,modifier:Modifier=Modifier,filter:Int?=null) {
     Column(modifier,verticalArrangement=Arrangement.spacedBy(2.dp)) {
         repeat(3) { r -> Row(Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(2.dp)) {
             repeat(3) { c -> val ch=draft[face.ordinal*9+r*3+c]
-                Box(Modifier.weight(1f).fillMaxHeight().background(if(ch=='?')Color(0xFFD3E5E5) else StickerColors[Face.valueOf(ch.toString()).ordinal],RoundedCornerShape(2.dp)).border(1.dp,Ink))
+                Box(Modifier.weight(1f).fillMaxHeight().background(if(ch=='?')Color(0xFFD3E5E5) else StickerColors[Face.valueOf(ch.toString()).ordinal],RoundedCornerShape(2.dp)).border(if(filter!=null && ch==Face.entries[filter].name[0])3.dp else 1.dp,if(filter!=null && ch==Face.entries[filter].name[0])MaterialTheme.colorScheme.secondary else Ink),contentAlignment=Alignment.Center) {
+                    if(ch=='?') Text(stringResource(R.string.question_mark),color=Ink)
+                }
             }
         } }
     }
 }
-@Composable private fun FaceEditor(state:AppState,face:Face,vm:AppViewModel,onClose:()->Unit) {
-    var cell by rememberSaveable(face) { mutableIntStateOf(0) }
+@Composable private fun FaceEditor(state:AppState,face:Face,vm:AppViewModel,filter:Int?,onClose:()->Unit) {
+    var cell by rememberSaveable(face) { mutableIntStateOf((0..8).firstOrNull { state.draft[face.ordinal*9+it]=='?' } ?: (0..8).firstOrNull { it!=4 && filter!=null && state.draft[face.ordinal*9+it]==Face.entries[filter].name[0] } ?: 0) }
     var rotateDialog by remember { mutableStateOf(false) }
     Dialog(onClose,properties=DialogProperties(usePlatformDefaultWidth=false)) {
         Surface(Modifier.fillMaxSize()) {
@@ -77,19 +97,23 @@ import vn.autocube.cube.*
                 val up = when(face) { Face.U -> Face.B; Face.D -> Face.F; else -> Face.U }
                 Text(stringResource(R.string.edge_up,faceName(up)))
                 Text(stringResource(R.string.choose_cell))
+                LaunchedEffect(state.draft) {
+                    if(state.draft[face.ordinal*9+cell]!='?') (0..8).firstOrNull { state.draft[face.ordinal*9+it]=='?' }?.let { cell=it }
+                }
                 repeat(3) { r -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     repeat(3) { c ->
                         val i=r*3+c; val ch=state.draft[face.ordinal*9+i]
                         val color=if(ch=='?')null else Face.valueOf(ch.toString())
                         val name=color?.let{stringResource(ColorNames[it.ordinal])} ?: stringResource(R.string.unknown)
                         val desc=stringResource(R.string.cell,faceName(face),r+1,c+1,name)
+                        val status=stringResource(if(i==4) R.string.center_locked else if(ch=='?') R.string.review_cell_status else R.string.choose_cell)
                         Box(Modifier.weight(1f).aspectRatio(1f).heightIn(min=64.dp)
                             .background(color?.let{StickerColors[it.ordinal]} ?: MaterialTheme.colorScheme.surfaceVariant,RoundedCornerShape(4.dp))
                             .border(if(cell==i)4.dp else 1.dp,if(cell==i)Deep else Ink,RoundedCornerShape(4.dp))
                             .clickable(enabled=i!=4 && !state.busy) { cell=i }
-                            .semantics { contentDescription=desc; selected=cell==i },contentAlignment=Alignment.Center) {
+                            .semantics { contentDescription=desc; stateDescription=status; selected=cell==i },contentAlignment=Alignment.Center) {
                             if(i==4)Text(face.name,color=Ink)
-                            if(ch=='?')Text("?",color=Ink)
+                            if(ch=='?')Text(stringResource(R.string.question_mark),color=Ink)
                         }
                     }
                 } }
@@ -102,12 +126,21 @@ import vn.autocube.cube.*
                         }
                     } }
                 } }
+                SecondaryAction(stringResource(R.string.review_rescan,faceName(face)),!state.busy) { vm.rescan(face);onClose() }
                 SecondaryAction(stringResource(R.string.rotate),!state.busy){rotateDialog=true}
                 PrimaryAction(stringResource(R.string.done),!state.busy,onClose)
             }
         }
     }
-    if(rotateDialog)AlertDialog(onDismissRequest={rotateDialog=false},text={Text(stringResource(R.string.rotate_warning))},
-        confirmButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={vm.rotate(face);rotateDialog=false}){Text(stringResource(R.string.rotate))}},
-        dismissButton={TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={rotateDialog=false}){Text(stringResource(R.string.cancel))}})
+    if(rotateDialog)AlertDialog(onDismissRequest={rotateDialog=false},
+        title={Text(stringResource(R.string.review_rotation_preview))},
+        text={Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.rotate_warning))
+            val chars=state.draft.toCharArray()
+            val order=intArrayOf(6,3,0,7,4,1,8,5,2)
+            repeat(9) { chars[face.ordinal*9+it]=state.draft[face.ordinal*9+order[it]] }
+            FaceGrid(String(chars),face,Modifier.size(180.dp))
+        }},
+        confirmButton={TextButton(enabled=!state.busy,colors=ButtonDefaults.textButtonColors(contentColor=MaterialTheme.colorScheme.secondary),onClick={vm.rotate(face);rotateDialog=false}){Text(stringResource(R.string.review_rotation_apply))}},
+        dismissButton={TextButton(onClick={rotateDialog=false}){Text(stringResource(R.string.cancel))}})
 }

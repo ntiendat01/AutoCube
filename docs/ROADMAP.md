@@ -58,3 +58,5 @@ Thực hiện theo gate thay vì cam kết ngày phát hành trước khi có d�
 | Live tracking khó quan sát | Che tay, mặt khuất, nhiều candidate tương đương | M6 riêng, yêu cầu thêm góc nhìn hoặc fallback tay |
 
 Ưu tiên bắt đầu M0 rồi M1/M2 để sớm có luồng giải hoàn chỉnh từ nhập tay. Camera được nối vào cùng domain contract ở M3, giúp tách lỗi nhận diện khỏi lỗi solver và hướng dẫn.
+
+Đợt M4 có [Smart Review](SMART_REVIEW.md) và quét lại đúng mặt. Gate camera thật và kiểm thử người mới vẫn giữ như trên.

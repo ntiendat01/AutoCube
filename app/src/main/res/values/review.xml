@@ -1,0 +1,26 @@
+<resources>
+    <string name="review_color_issue">Số lượng màu chưa khớp</string>
+    <string name="review_ready">Đã kiểm tra 6 mặt</string>
+    <string name="review_missing">Còn %1$d ô cần kiểm tra</string>
+    <string name="review_fix_missing">Kiểm tra ô còn thiếu</string>
+    <string name="review_count">%1$s · %2$d/9</string>
+    <string name="review_excess">%1$s thừa %2$d ô</string>
+    <string name="review_shortage">%1$s thiếu %2$d ô</string>
+    <string name="review_candidates">Chạm màu thừa để xem các ô cần đối chiếu. Chưa xác định ô nào sai.</string>
+    <string name="review_global">Kiểm tra màu và hướng cạnh trên của từng mặt. Có thể xoay dữ liệu hoặc quét lại mặt.</string>
+    <string name="review_centers">Tâm chưa khớp hướng cầm. Cần kiểm tra lại bản quét.</string>
+    <string name="review_cubie">Có cạnh hoặc góc có màu không hợp lệ.</string>
+    <string name="review_duplicate">Có cạnh hoặc góc bị lặp trong bản quét.</string>
+    <string name="review_twist">Hướng các góc chưa tạo thành khối hợp lệ.</string>
+    <string name="review_flip">Hướng các cạnh chưa tạo thành khối hợp lệ.</string>
+    <string name="review_parity">Vị trí các cạnh và góc chưa tạo thành khối hợp lệ.</string>
+    <string name="review_face_missing">%1$s · %2$d ô thiếu</string>
+    <string name="review_face_open">Mở mặt %1$s</string>
+    <string name="review_rescan">Quét lại mặt %1$s</string>
+    <string name="cancel_rescan">Hủy quét lại</string>
+    <string name="review_rotation_preview">Xem trước xoay dữ liệu 90°</string>
+    <string name="review_rotation_apply">Lưu hướng mặt</string>
+    <string name="review_cell_status">Ô cần kiểm tra</string>
+    <string name="review_filter">Đang đối chiếu màu %1$s</string>
+    <string name="review_clear_filter">Bỏ lọc màu</string>
+</resources>

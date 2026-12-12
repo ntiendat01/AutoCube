@@ -111,3 +111,5 @@ Quét lại từ guide giữ phiên cũ cho đến khi trạng thái mới đư�
 - Pause/background giải phóng camera; session snapshot bền vững sau mỗi edit được xác nhận và mỗi bước; ảnh thô không lưu.
 - Có dark/light theme, font scale 200%, TalkBack, giảm chuyển động, không dùng riêng màu để truyền lỗi hoặc chọn mặt.
 - Benchmark và bài test camera ghi model máy, Android version, ánh sáng, cube, cấu hình và sample size. Không lấy emulator làm bằng chứng chất lượng camera.
+
+Chi tiết triển khai Review và quét lại một mặt tại [SMART_REVIEW.md](SMART_REVIEW.md). Nút giải dựa trên validation hiện tại. Lượt quét lại đơn lẻ giữ nguyên năm mặt còn lại.
