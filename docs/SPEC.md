@@ -96,6 +96,8 @@ Trước bước đầu, hiển thị hai màu tâm U/F và yêu cầu căn kh�
 
 Guide có kéo orbit, pinch/zoom bằng nút, góc nhìn thấy mặt B/L/D khi mở nước đó và mini cube ở hướng U/F. Góc camera không thay đổi frame cầm trong lời giải; xoay góc xem mô hình không thay đổi ký hiệu nước đi. Có nút reset góc xem về U/F và mini cube giữ frame tham chiếu.
 
+Nút mở rộng cho phép quan sát và phát lại nước đang xem ở toàn màn hình. Đóng hoặc Back giữ bước, góc và mức phóng hiện tại. Chỉ màn Guide ở bước đang làm có hành động xác nhận. Khi mặt xoay gần như nhìn ngang hoặc bị khuất, ẩn mũi tên và gợi ý “Xem mặt”.
+
 **AC:** nhấn nhanh hai lần không bỏ bước; replay không tăng tiến độ; k là số bước người dùng xác nhận và S(k) luôn bằng apply(initial, moves.take(k)). Sau mất tiến trình ở giữa animation, phục hồi k cuối đã lưu và hỏi người dùng đã xoay thêm hay chưa.
 
 ## FR-07 — Kết thúc và phục hồi

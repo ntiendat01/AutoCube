@@ -74,3 +74,9 @@ Thiết kế tại [GUIDE_UI.md](GUIDE_UI.md), bằng chứng và giới hạn t
 ## Smart Review — 12/12/2026
 
 Triển khai theo [SMART_REVIEW.md](SMART_REVIEW.md). Review phân tích draft tức thời và chỉ bật tìm lời giải khi hợp lệ. Quét lại mặt đi thẳng tới mặt đích, giữ nguyên năm mặt còn lại, hủy giữ bản nháp cũ. Có 35 unit test pass, build debug/androidTest và lint thành công (0 lỗi, 24 cảnh báo). Kết quả emulator và giới hạn thiết bị tại [báo cáo task](report/2026-12-12-smart-review.md). Chưa kiểm chứng nhận diện quét lại trên điện thoại và cube thật.
+
+## Mô hình Rubik 3D — 14/12/2026
+
+Cập nhật phối cảnh, ánh sáng, viền lớp và cung chỉ chiều xoay của mô hình dùng chung. Guide đặt điều khiển dưới khối, hỗ trợ xem và phát lại toàn màn hình. Đổi góc và phát lại giữ nguyên tiến độ. Xem [thiết kế](GUIDE_UI.md) và [báo cáo kèm ảnh](report/2026-12-14-cube-3d.md).
+
+Đã chạy 38 unit test thành công, build APK debug và APK kiểm thử, lint có 0 lỗi và 24 cảnh báo. Đã kiểm tra Guide trên máy ảo Android 15 với năm cấu hình, gồm chữ 200%, màn ngang và nền tối. Chưa đo FPS hay kiểm tra TalkBack đầy đủ, điện thoại và Rubik thật.

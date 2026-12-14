@@ -79,7 +79,7 @@ private fun GuideTurn(
             horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1.15f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                InteractiveCube(cube,move,progress.value,compact = true)
+                InteractiveCube(cube, move, progress.value, true, !playing && !state.busy, ::replay)
                 Orientation()
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -95,11 +95,11 @@ private fun GuideTurn(
             }
         } else Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp,vertical = if (compact) 4.dp else 8.dp),
-                verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp)) {
+                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 10.dp)) {
                 status()
                 plan()
                 MoveInstructions(move)
-                InteractiveCube(cube,move,progress.value,compact)
+                InteractiveCube(cube, move, progress.value, compact, !playing && !state.busy, ::replay)
                 Orientation()
                 PlaybackSpeed(slow,setSlow,!playing)
                 if (session.confirmed > 0) SecondaryAction(stringResource(R.string.previous_step),!state.busy && !playing,vm::openHistory)

@@ -6,6 +6,42 @@ import vn.autocube.cube.*
 import kotlin.math.PI
 
 class CubeSceneTest {
+    @Test fun oppositeArrowsRetraceTheSamePathAndGrazingAnglesHideTheArrow() {
+        for (face in Face.entries) {
+            val clockwise = TurnArc.points(Move(face))
+            val reverse = TurnArc.points(Move(face, 3)).reversed()
+            clockwise.zip(reverse).forEach { (a,b) -> near(a,b) }
+        }
+        val grazing = CubeView(pitch = -.46f)
+        assertFalse(grazing.visible(Face.U))
+        assertFalse(grazing.visible(Face.D))
+    }
+
+    @Test fun cameraTakesShortRouteAcrossBackAndSettlesExactlyOnTarget() {
+        val start = CubeView(3.1f, .4f, 1.6f)
+        val end = CubeView(-3.1f)
+        val middle = start.toward(end,.5f)
+        assertTrue(middle.camera.unit().dot(start.camera.unit()) > .96f)
+        assertEquals(1.3f, middle.zoom, .001f)
+        assertEquals(end, start.toward(end,1f))
+        assertEquals(CubeView(), start.toward(CubeView(),1f))
+    }
+
+    @Test fun meshHasOnlyExteriorStickersAndTheTwoCutSurfaces() {
+        for (face in Face.entries) {
+            val facets = cubeMesh(Cube.SOLVED, physicalColors, face, false)
+            assertEquals(54, facets.count { it.sticker != null })
+            assertEquals(21, facets.count { it.sticker != null && it.layer })
+            assertEquals(18, facets.count { it.sticker == null })
+            val axis = Geometry.normal(face).point()
+            for (facet in facets.filter { it.sticker == null }) {
+                assertEquals(.5f,facet.center.dot(axis),.0001f)
+            }
+            val centerOnly = cubeMesh(Cube.SOLVED, physicalColors, null, true)
+            assertEquals(1, centerOnly.count { it.sticker == physicalColors[face.ordinal] })
+        }
+    }
+
     private fun near(a: Point, b: Point) {
         assertEquals(a.x,b.x,.0001f)
         assertEquals(a.y,b.y,.0001f)

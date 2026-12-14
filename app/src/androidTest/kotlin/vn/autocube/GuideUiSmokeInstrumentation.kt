@@ -22,25 +22,42 @@ class GuideUiSmokeInstrumentation : Instrumentation() {
             val store = SessionStore(targetContext)
             store.save(Checkpoint(cube.facelets,SolveSession(cube,moves)))
             val ui = GuideUiDriver(this)
+            val prefix = options.getString("shotPrefix") ?: "guide-interactive"
             val activity = startActivitySync(Intent(targetContext,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             ui.click("Tiếp tục")
             ui.click("Chưa xoay thêm")
+            ui.shot(prefix+"-align")
             ui.click("Đã cầm đúng")
             ui.await("Bước 1 / 25")
-            val prefix = options.getString("shotPrefix") ?: "guide-interactive"
             ui.shot(prefix)
+            fun unchanged() { check(store.load()!!.session!!.confirmed==0) { "Preview mutated progress" } }
+            ui.click("Mở mô hình toàn màn hình")
+            ui.await("Đóng")
+            check(!ui.has("Đã xoay"))
+            ui.shot(prefix+"-expanded")
+            ui.click("Xem mặt")
+            ui.awaitViewChanged()
+            ui.shot(prefix+"-focus")
+            ui.click("Xem lại động tác")
+            SystemClock.sleep(1200)
+            unchanged()
+            sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            // Large text can keep the step heading above the restored scroll position.
+            ui.await("Hướng dẫn giải")
+            ui.awaitViewChanged()
+            ui.click("Về hướng chuẩn")
+            unchanged()
             if (options.getString("visualOnly")=="true") {
                 ui.click("Toàn bộ")
                 ui.await("Chạm một nước để xem trước. Tiến độ giữ nguyên.")
                 ui.shot(prefix+"-sheet")
                 result.putString("status","PASS")
-                result.putString("checks","Visual layout and sheet, confirmed=0")
+                result.putString("checks","Expanded view, focus, replay, Back, sheet, confirmed=0")
                 check(store.load()!!.session!!.confirmed==0)
                 runOnMainSync { activity.finish() }
                 finish(Activity.RESULT_OK,result)
                 return
             }
-            fun unchanged() { check(store.load()!!.session!!.confirmed==0) { "Preview mutated progress" } }
             // Actual touch injection into the canvas, not accessibility shortcuts.
             ui.dragCube()
             ui.awaitViewChanged()
@@ -52,6 +69,9 @@ class GuideUiSmokeInstrumentation : Instrumentation() {
             ui.shot(prefix+"-zoom")
             ui.click("Về hướng chuẩn")
             ui.click("Xem mặt")
+            ui.click("Mở mô hình toàn màn hình")
+            ui.click("Đóng")
+            ui.await("Bước 1 / 25")
             unchanged()
             ui.click("Về hướng chuẩn")
             ui.click("Chậm")

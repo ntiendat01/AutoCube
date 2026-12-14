@@ -36,6 +36,8 @@ CubeScene chứa vector, camera và cung chỉ hướng, không thay state cube.
 
 Guide giữ camera, tốc độ và index tham khảo trong Compose state. Chỉ footer ở chế độ bước hiện tại phát confirm với revision/index. ModalBottomSheet được gỡ khỏi composition khi đóng. Sự lựa chọn này giữ domain và storage gọn, đổi lại tốc độ xem chưa được lưu qua process death. Chi tiết ở [GUIDE_UI.md](GUIDE_UI.md).
 
+Từ 14/12/2026, mỗi mặt nhỏ ghép vỏ và sticker vào cùng một phần tử để sắp theo độ sâu. Mesh chỉ dựng 54 bề mặt ngoài và thêm 18 mặt nhựa ở hai bên lớp cắt nếu có nước xoay. Canvas dùng chung khoảng cách camera để chiếu và loại mặt khuất. Thứ tự vẽ vẫn dựa trên tâm từng ô, có thể sai tại góc nhìn rất xiên trong lúc chuyển động. Chế độ toàn màn hình dùng chung góc nhìn và phát lại của Guide. Khi mở, thay vùng vẽ bên dưới bằng khoảng trống cùng kích thước để giữ vị trí cuộn và tránh vẽ khối chính hai lần.
+
 ## Domain contracts
 
 ```kotlin

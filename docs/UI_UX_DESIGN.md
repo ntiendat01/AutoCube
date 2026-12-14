@@ -9,7 +9,7 @@ Phiên bản 1.1 · 10/12/2026 · Android native / Jetpack Compose.
 Yêu cầu mới của người dùng: tăng cảm giác 3D, giảm chữ dư. Các quyết định dưới đây thay thế phần mô tả thị giác cũ nếu có khác biệt:
 
 - Cube dùng các cubie có vỏ tối, sticker bo góc và inset, perspective projection, ánh sáng theo mặt và bóng tiếp xúc. Cùng geometry/domain move transform như trước; demo không xác nhận bước.
-- Vùng cube có halo mint rất nhẹ, góc bo 32dp; không dùng khung căn camera làm trang trí quanh cube. Màu sticker giữ nhận diện, shading tiết chế; camera/editor không dùng tint ánh sáng này.
+- Vùng cube có nền mint nhẹ, góc bo 24dp, bóng tiếp xúc và viền vỏ bắt sáng. Màu sticker giữ nhận diện, ánh sáng theo góc nhìn chỉ áp dụng trên mô hình.
 - Home chỉ giữ chip “3×3 · Offline”, headline hai dòng “Giải Rubik. / Từng bước một.”, cube và CTA. Không lặp lại câu mô tả luồng.
 - CTA mint cao tối thiểu 58dp, radius 20dp, elevation 5dp/pressed 1dp; soft panel radius 24dp. Phân cấp text action nhỏ hơn CTA.
 - Hướng cầm rút thành hai nhãn có swatch và tên màu. Setup chỉ giữ cảnh báo không xoay lớp; chi tiết đặt máy/ánh sáng vào “Hướng dẫn”.
@@ -30,7 +30,7 @@ Yêu cầu mới của người dùng: tăng cảm giác 3D, giảm chữ dư. C
 
 **Phong cách:** pastel sáng, chính xác và thân thiện; khoảng trống rộng quanh mô hình, typography rõ, một hành động nổi bật mỗi màn. Đồ họa có cấu trúc ô vuông lấy từ chính mặt Rubik.
 
-**Dấu ấn:** bốn góc khung mint ôm quanh vùng cube, nối hình ảnh giữa màn Home, khung quét và màn Guide. Home dùng khung như chi tiết nhận diện; Scan dùng khung để căn khối; Guide dùng các góc khung tĩnh làm biên vùng minh họa. Mũi tên chuyển động luôn gắn với lớp đang xoay, không trang trí toàn màn.
+**Dấu ấn** của Guide là lớp có viền mint và cung mũi tên trên mặt đang xoay. Nút bốn góc mở mô hình toàn màn hình. Scan dùng khung riêng để căn khối.
 
 Bố cục: phần trên cho biết đang ở đâu, vùng giữa tập trung vào khối, phần dưới dành cho động tác kế tiếp và xác nhận. Chỉ Home có họa tiết 3×3 rất nhẹ phía sau cube; vùng Guide dùng nền phẳng để đọc màu chính xác. Không thêm dashboard thống kê, tab cộng đồng hoặc tính năng AI ngoài scope.
 
@@ -184,29 +184,30 @@ Bản nâng cấp ngày 12/12/2026 theo [GUIDE_UI.md](GUIDE_UI.md) dùng mũi t�
 
 Mặc định B/L/D được nhìn ở góc thấy mặt đang xoay, U/R/F theo góc chuẩn. Mini cube tham chiếu cùng trạng thái ở hướng U/F chỉ hiện khi đổi góc. Nút reset đưa góc và zoom về chuẩn. Tâm và màu sticker giữ nguyên. Các thao tác đọc, xem trước và đổi góc không ghi session.
 
+Từ 14/12/2026, thanh điều khiển nằm dưới mô hình. Chạm biểu tượng bốn góc để mở toàn màn hình. Chế độ này giữ ký hiệu, trạng thái trước/trong/sau khi xoay, hai màu tâm và nút phát lại. Đóng hoặc Back giữ góc nhìn và độ phóng. Người dùng trở về bước đang làm để xác nhận.
+
 ```text
 ┌──────────────────────────────┐
 │ ‹  Hướng dẫn giải         ⋮ │
 │ Bước 7 / 23                 │
 │ ━━━━━━━╸━━━━━━━━━━━━━━━━━━━ │
-│ Trên: {màu U}                │
-│ Trước: {màu F}               │
-│ ┌─                        ─┐ │
-│          CUBE 3D             │
-│    lớp đang xoay + mũi tên    │
-│ └─                        ─┘ │
+│ [7 R] [8 U] [9 F2] [Toàn bộ] │
 │ R     Xoay mặt phải          │
 │ ¼ vòng theo chiều kim đồng   │
 │ hồ khi nhìn vào mặt phải.    │
-│ [     Xem lại động tác    ]  │
-│ [         Đã xoay         ]  │
+│          CUBE 3D             │
+│    lớp đang xoay + mũi tên   │
+│ [−] [+] [Xem mặt] [↺] [⛶]    │
+│ Trên {màu U}  Trước {màu F}  │
+│ [Bình thường] [Chậm]         │
+│ [Xem lại]       [Đã xoay]    │
 │    Khối không giống hình     │
 └──────────────────────────────┘
 ```
 
 “Đã xoay” là CTA mint duy nhất. Tiến độ thanh = số bước đã xác nhận / tổng bước; “Bước 7/23” tức đang chờ làm bước 7, mới xác nhận 6 bước. Sau bước cuối sang màn kiểm tra khối thật. Camera tắt trong Guide.
 
-Mô hình hiển thị trạng thái thật của session; suffix `2` đi kèm “½ vòng”. Khi demo giữ trạng thái cuối, nhãn “Sau khi xoay” xuất hiện để người dùng phân biệt trạng thái dự kiến. Xem lại bắt đầu từ state trước bước, không tăng tiến độ. Nút reset góc nhìn “Về hướng chuẩn” có mặt khi người dùng đổi góc xem.
+Mô hình hiển thị trạng thái dự đoán của phiên. Hậu tố `2` đi kèm “½ vòng”. Khi hoạt ảnh kết thúc, nhãn “Sau khi xoay” cho biết kết quả dự kiến. Xem lại bắt đầu từ trước bước, không tăng tiến độ. Nút “Về hướng chuẩn” được bật khi người dùng đổi góc hoặc mức phóng.
 
 Menu có “Tạm dừng”, “Xem bước trước” khi k > 0, “Tôi bấm nhầm”. Chế độ xem bước trước có nhãn tham khảo và CTA “Về bước hiện tại”; không có “Đã xoay”. Recovery sheet có “Căn lại hướng” / “Quét lại khối”, giải thích ngắn rằng quét lại tính lời giải từ khối đang cầm.
 

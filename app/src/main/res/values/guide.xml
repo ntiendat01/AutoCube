@@ -5,12 +5,12 @@
     <string name="view_zoom_out">Thu nhỏ mô hình</string>
     <string name="view_face_short">Xem mặt</string>
     <string name="interactive_cube">Mô hình 3D, mặt đang xoay %1$s. Kéo để đổi góc nhìn, chụm để phóng to. Góc nhìn không thay đổi hướng cầm chuẩn.</string>
-    <string name="reference_orientation">Mô hình tham chiếu theo hướng chuẩn Trên và Trước</string>
-    <string name="reference_short">Hướng chuẩn</string>
-    <string name="face_hidden">Mặt đang xoay ở phía khuất. Chọn Xem mặt.</string>
+    <string name="expand_cube">Mở mô hình toàn màn hình</string>
+    <string name="cube_inspector_title">%1$s · Mặt %2$s</string>
+    <string name="cube_playing">Đang minh họa</string>
+    <string name="face_hidden">Chọn “Xem mặt” để thấy rõ chiều xoay.</string>
     <string name="minus_symbol">−</string>
     <string name="plus_symbol">+</string>
-    <string name="reset_symbol">↺</string>
     <string name="tap_preview">Chạm một nước để xem trước. Tiến độ giữ nguyên.</string>
     <string name="all_moves_short">Toàn bộ</string>
     <string name="playback_speed">Tốc độ</string>

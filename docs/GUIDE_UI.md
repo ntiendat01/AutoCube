@@ -11,21 +11,30 @@ Nền #F4FAFA hoặc theme tối hiện có, chữ #143234, CTA #80DED9 với ch
     [7 R′] [8 U] [9 F2] [10 L] [Toàn bộ]
     R′   Mặt phải      ¼ vòng ngược chiều
     ┌─────────────────────────────────────┐
-    │ Cube 3D + mũi tên     mini hướng U/F │
-    │ [−] [+] [Xem mặt] [↺ Góc chuẩn]     │
+    │          Cube 3D + mũi tên          │
     └─────────────────────────────────────┘
+    [−] [+] [Xem mặt] [U/F] [Mở rộng]
     Trên / Trước             Bình thường / Chậm
     ───────────────────────────────────────
     [Xem lại]                   [Đã xoay]
     Khối không giống hình
 
-Màn thấp dùng viewport ngang hơn. Màn ngang từ 600dp chia hai cột: cube và hướng cầm bên trái; bước, chỉ dẫn, tốc độ và footer bên phải. Thanh điều khiển góc nhìn nằm trong đáy vùng cube. Nội dung cuộn khi chữ lớn, khu vực xem lại/xác nhận cố định. Mọi nút và ô chọn ít nhất 48dp.
+Màn thấp dùng viewport ngang hơn. Màn ngang từ 600dp chia hai cột với cube và hướng cầm bên trái, chỉ dẫn và xác nhận bên phải. Thanh điều khiển nằm dưới vùng vẽ. Nội dung cuộn khi chữ lớn, khu vực xem lại/xác nhận cố định. Mọi nút và ô chọn ít nhất 48dp.
 
 ## Tương tác 3D
 
+### Cập nhật 14/12/2026
+
+Người mới cần đối chiếu lớp sắp xoay với khối đang cầm. Mô hình dùng vỏ graphite #122329, mép bắt sáng, sticker bo nhẹ, bóng tiếp xúc trên nền mint và mũi tên mint #80DED9 có viền tối. Giữ màu sticker theo hướng cầm, Be Vietnam Pro, nền #F4FAFA hoặc #0D2023 và chữ theo theme. Hướng sáng cố định theo màn hình để tránh đổi sắc đột ngột khi xoay.
+
+    [         Khối 3D và mũi tên        ]
+    [ − ][ + ][ Xem mặt ][ ↺ ][ Mở rộng ]
+
+Thanh điều khiển nằm ngoài vùng vẽ. Khi đổi góc, mô hình nhỏ ở nút về chuẩn cho biết hướng U/F. Xem mặt và về chuẩn chuyển góc theo đường ngắn. Ở toàn màn hình, cho phép đổi góc, phóng to và phát lại cùng nước. Back hoặc Đóng trở về Guide, giữ góc nhìn và bước đã xác nhận. Khi phóng lớn có thể thấy một phần khối, nút về chuẩn luôn cho phép khôi phục khung ban đầu.
+
 Kéo một ngón để đổi góc nhìn, chụm hai ngón để zoom. Có nút zoom và xem mặt đang xoay cho người không dùng gesture. Giới hạn góc dọc tránh lật camera, giới hạn zoom để mô hình vẫn sử dụng được. Nút Về hướng chuẩn reset cả góc và zoom.
 
-Mặc định góc chuẩn cho U/R/F. B/L/D mở theo góc thấy mặt đang xoay, có nhãn góc xem và mini cube ở hướng U/F. Chỉ thay camera, giữ frame ký hiệu và hai màu tâm. Mini cube vẽ trạng thái trước nước đang minh họa ở hướng chuẩn U/F; giữ yên trong lúc mô hình chính chạy animation để làm mốc hướng cầm. Đây là trạng thái dự đoán của phiên, không phải dữ liệu quan sát camera.
+Mặc định góc chuẩn cho U/R/F. B/L/D mở theo góc thấy mặt đang xoay. Nút về chuẩn hiện mô hình nhỏ ở hướng U/F khi góc nhìn thay đổi. Mô hình nhỏ giữ trạng thái dự đoán trước nước đang minh họa trong suốt hoạt ảnh. Nhãn trợ năng đọc góc chuẩn hoặc góc đã đổi kèm tỷ lệ phóng.
 
 Cung mũi tên nằm trên mặt đang xoay, dùng basis right/up/normal từ domain. Clockwise quét góc âm khi nhìn trực diện mặt đó, prime quét góc dương, double turn quét nửa vòng. Khi mặt khuất sau thao tác orbit, hiện gợi ý Xem mặt. Outline lớp không đổi màu sticker. Mọi hình vẽ dùng phép quay cứng 3D.
 
