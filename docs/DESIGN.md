@@ -6,7 +6,7 @@ Chuẩn triển khai chi tiết: [UI_UX_DESIGN.md](UI_UX_DESIGN.md). File đó c
 
 Một công cụ hướng dẫn tập trung vào khối đang cầm: ít lựa chọn trên mỗi màn, chỉ dẫn cụ thể, vùng thao tác chính ở dưới. Native Material 3/Compose; camera và mô hình cube là nội dung trung tâm. Không cần bottom navigation cho quy trình tuyến tính này.
 
-MVP gồm Home → Setup → Scan → Review → Solve → Align → Guide → Complete, kèm Settings đơn giản. Nhập tay dùng chung Review/editor. System Back đi về bước trước hợp lý; từ Guide về Home giữ checkpoint. Rời scan giữ các mặt đã xác nhận và nhắc giữ nguyên khối khi quay lại.
+MVP gồm Home → Setup → Scan → Review → Solve → Align → Guide → Complete, kèm Settings đơn giản. Nhập tay dùng chung Review/editor. Nút quay lại thoát tham khảo về bước đang làm, sau đó về Home và giữ tiến độ đã lưu. Rời scan giữ các mặt đã xác nhận và nhắc giữ nguyên khối khi quay lại.
 
 ## Hệ thống hiển thị
 
@@ -68,7 +68,7 @@ Luồng recovery triển khai chi tiết tại [SMART_RECOVERY.md](SMART_RECOVER
 - Scan chỉ hiển thị một gợi ý ưu tiên: camera lỗi → khối ngoài khung → mờ/chói → giữ yên → sẵn sàng. Thiết kế [Smart Scan](SMART_SCAN.md) bổ sung chấm màu, tùy chọn tự chụp và hoạt ảnh chỉ hướng sau khi lưu. Gợi ý không nhấp nháy theo từng frame; dùng ổn định theo thời gian.
 - Face strip 6 mặt cho biết đã lưu bằng dấu check và nhãn mặt, không chỉ màu. Có thể chạm mặt đã lưu để xem/chụp lại.
 - Review net chỉ để tổng quan. Chạm mặt mở editor đủ lớn; mỗi ô đọc được bởi TalkBack: “Mặt trước, hàng 1 cột 2, đỏ”. Palette màu có tên đầy đủ và chọn trạng thái bằng viền + check.
-- Guide giữ “Đã xoay” cùng vị trí. Khi demo chạy vẫn cho dừng/xem lại; debounce xác nhận theo revision + step index, không dựa riêng vào timeout nút.
+- Guide giữ “Đã xoay” cùng vị trí. Trong khi minh họa, khóa xác nhận và chọn Trước/Sau. Cho phép phát lại sau khi kết thúc. Dừng giữa chừng vẫn là mục tiêu thiết kế. Chặn xác nhận lặp theo revision và số bước.
 - Xem bước trước mở chế độ tham khảo có nhãn “Đang xem lại — tiến độ vẫn ở bước 7”, nút “Về bước hiện tại”; không đặt nút “Đã xoay” trong chế độ này.
 - Cảnh báo lệch khối giải thích ngắn: “Đặt lại đúng màu trên và trước. Nếu vẫn khác, hãy quét lại khối hiện tại.”
 - Haptic nhẹ khi lưu mặt/xác nhận bước, có thể tắt. Không dùng âm thanh làm tín hiệu duy nhất.

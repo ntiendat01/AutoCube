@@ -8,7 +8,7 @@
     <string name="expand_cube">Mở mô hình toàn màn hình</string>
     <string name="cube_inspector_title">%1$s · Mặt %2$s</string>
     <string name="cube_playing">Đang minh họa</string>
-    <string name="face_hidden">Chọn “Xem mặt” để thấy rõ chiều xoay.</string>
+    <string name="face_hidden">Mặt bị khuất · Chọn “Xem mặt”</string>
     <string name="minus_symbol">−</string>
     <string name="plus_symbol">+</string>
     <string name="tap_preview">Chạm một nước để xem trước. Tiến độ giữ nguyên.</string>
@@ -26,5 +26,16 @@
     <string name="guide_confirmed_count">Đã xác nhận %1$d bước</string>
     <string name="guide_review_step">Xem lại %1$d/%2$d</string>
     <string name="replay_short">Xem lại</string>
-    <string name="current_step_short">Bước hiện tại</string>
+    <string name="guide_return_step">Về bước %1$d</string>
+    <string name="guide_go_step">Xem bước %1$d</string>
+    <string name="guide_before">Trước</string>
+    <string name="guide_after">Sau</string>
+    <string name="guide_after_description">Sau khi xoay, %1$d ô đổi màu</string>
+    <string name="guide_changed_count">%1$d ô đổi màu</string>
+    <string name="guide_grip">Giữ khối</string>
+    <string name="guide_view_face">Đang nhìn mặt %1$s</string>
+    <string name="guide_oblique">Góc nhìn nghiêng</string>
+    <string name="guide_description">%1$s %2$s. %3$s</string>
+    <string name="solution_index_current">▶ %1$d</string>
+    <string name="guide_viewing">%1$s, Đang xem</string>
 </resources>

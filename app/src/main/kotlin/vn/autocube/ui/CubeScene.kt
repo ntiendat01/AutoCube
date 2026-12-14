@@ -31,6 +31,12 @@ internal data class CubeView(val yaw: Float = 0f, val pitch: Float = 0f, val zoo
     // Leave a margin beyond the edge-on plane so the arc cannot look reversed.
     fun visible(face: Face) = Geometry.normal(face).point().dot(camera) > DISTANCE * .24f
 
+    // Only name a face when it is clearly frontmost. The physical grip stays fixed.
+    fun focusedFace(): Face? {
+        val eye = camera
+        return Face.entries.firstOrNull { Geometry.normal(it).point().dot(eye) > DISTANCE * .86f }
+    }
+
     fun toward(target: CubeView, t: Float): CubeView {
         if (t >= 1f) return target
         return CubeView(wrap(yaw + wrap(target.yaw - yaw) * t),

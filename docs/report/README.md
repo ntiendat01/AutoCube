@@ -9,3 +9,5 @@ Mỗi task có một file riêng theo mẫu YYYY-MM-DD-ten-task.md. Báo cáo gh
 | 12/12/2026 | [Tối ưu solver](2026-12-12-solver-optimization.md)   | Hoàn thành triển khai, có số đo JVM/Android, còn UI QA máy thật |
 | 12/12/2026 | [UI/UX hướng dẫn 3D](2026-12-12-guide-ui-ux.md)      | Đang kiểm thử                                                   |
 | 14/12/2026 | [Mô hình Rubik 3D](2026-12-14-cube-3d.md)            | Đã kiểm tra trên máy ảo, còn QA máy thật                         |
+| 14/12/2026 | [Ưu tiên sau 3D](2026-12-14-uu-tien-sau-cube-3d.md) | Đã phân tích, chưa triển khai đề xuất                           |
+| 14/12/2026 | [Hướng dẫn 3D đợt 1](2026-12-14-guide-dot-1.md)      | Đã kiểm tra trên máy ảo, còn QA máy thật                        |

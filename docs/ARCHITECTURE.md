@@ -38,6 +38,8 @@ Guide giữ camera, tốc độ và index tham khảo trong Compose state. Chỉ
 
 Từ 14/12/2026, mỗi mặt nhỏ ghép vỏ và sticker vào cùng một phần tử để sắp theo độ sâu. Mesh chỉ dựng 54 bề mặt ngoài và thêm 18 mặt nhựa ở hai bên lớp cắt nếu có nước xoay. Canvas dùng chung khoảng cách camera để chiếu và loại mặt khuất. Thứ tự vẽ vẫn dựa trên tâm từng ô, có thể sai tại góc nhìn rất xiên trong lúc chuyển động. Chế độ toàn màn hình dùng chung góc nhìn và phát lại của Guide. Khi mở, thay vùng vẽ bên dưới bằng khoảng trống cùng kích thước để giữ vị trí cuộn và tránh vẽ khối chính hai lần.
 
+Trong Guide, `GuideStep` tính trạng thái trước từ tiền tố của lời giải và trạng thái sau bằng `Cube.apply`. So sánh theo cùng vị trí URFDLB. Chỉ ở ảnh sau mới dựng mesh tĩnh có dấu đổi màu. Cách này dùng cùng engine cho mọi điểm kết thúc, đổi lại phải tính lại tiền tố khi chuyển bước. `GuidePlayback` có vòng đời theo bước đang xem. Đổi bước hủy hoạt ảnh cũ, còn mở rộng dùng cùng trạng thái phát lại. Chỉ số xem không lưu xuống checkpoint. Nút trên thanh tiêu đề dùng cùng bộ xử lý Back của Android để thoát tham khảo trước khi rời Guide.
+
 ## Domain contracts
 
 ```kotlin

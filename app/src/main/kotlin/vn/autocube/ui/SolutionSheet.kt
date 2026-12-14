@@ -22,12 +22,13 @@ import vn.autocube.cube.SolveSession
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> Unit)? = null) {
+fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> Unit)? = null,
+                  viewed: Int = session.confirmed) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val grid = rememberLazyGridState()
     val large = LocalDensity.current.fontScale > 1.3f
     var notation by remember { mutableStateOf(false) }
-    LaunchedEffect(session.confirmed) { grid.scrollToItem(session.confirmed.coerceAtMost(session.moves.lastIndex).coerceAtLeast(0)) }
+    LaunchedEffect(viewed) { grid.scrollToItem(viewed.coerceAtMost(session.moves.lastIndex).coerceAtLeast(0)) }
     ModalBottomSheet(onDismissRequest = dismiss, sheetState = state,
         containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).padding(horizontal = 20.dp)) {
@@ -44,7 +45,7 @@ fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> 
                 modifier = Modifier.weight(1f,fill = false),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 itemsIndexed(session.moves) { index, move ->
-                    MoveTile(session,index, selected = index == session.confirmed, onClick = select?.let { { it(index) } })
+                    MoveTile(session,index, selected = index == viewed, onClick = select?.let { { it(index) } })
                 }
             }
             Row {
@@ -67,7 +68,7 @@ fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> 
 }
 
 @Composable
-internal fun MoveTile(session: SolveSession, index: Int, selected: Boolean, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
+internal fun MoveTile(session: SolveSession, index: Int, selected: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val done = index < session.confirmed
     val status = stringResource(when {
         done -> R.string.solution_done
@@ -80,14 +81,20 @@ internal fun MoveTile(session: SolveSession, index: Int, selected: Boolean, onCl
         if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant)
     val content: @Composable () -> Unit = {
         Column(Modifier.padding(horizontal = 10.dp,vertical = 6.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-            Text(stringResource(if (done) R.string.solution_index_done else R.string.solution_index,index+1),
+            Text(stringResource(when {
+                done -> R.string.solution_index_done
+                index == session.confirmed && !selected -> R.string.solution_index_current
+                else -> R.string.solution_index
+            },index+1),
                 modifier = Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(session.moves[index].toString(), modifier = Modifier.clearAndSetSemantics {}, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold,
                 style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
         }
     }
+    val label = if (selected && onClick != null) stringResource(R.string.guide_viewing, description) else description
     val accessible = modifier.heightIn(min = 56.dp).semantics(mergeDescendants = true) {
-        contentDescription = description
+        contentDescription = label
+        if (onClick != null) role = Role.Tab
         this.selected = selected
     }
     if (onClick == null) Surface(modifier = accessible, shape = MaterialTheme.shapes.medium,

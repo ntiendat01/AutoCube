@@ -3,6 +3,7 @@ package vn.autocube
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
@@ -62,13 +63,14 @@ class MainActivity : ComponentActivity() {
 private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
     val title=when(state.screen){Screen.Home->R.string.app_name; Screen.Setup->R.string.scan_setup; Screen.Scan->R.string.scan; Screen.Review->R.string.review; Screen.Align->R.string.align
         Screen.History->R.string.previous_step;Screen.Guide->R.string.guide;Screen.Check->R.string.check_short;Screen.Complete->R.string.app_name}
+    val dispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
     val backLabel = stringResource(R.string.back)
-    Scaffold(topBar={TopAppBar(colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent), title={Text(stringResource(title), style = MaterialTheme.typography.titleLarge)},navigationIcon={
-        if(state.screen!=Screen.Home)TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick={if(state.busy)vm.cancelSolve() else vm.back()}){Text("‹", fontSize = 30.sp, modifier = Modifier.semantics { contentDescription = backLabel })}
+    Scaffold(topBar={if (state.screen != Screen.Guide) TopAppBar(colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent), title={Text(stringResource(title), style = MaterialTheme.typography.titleLarge)},navigationIcon={
+        if(state.screen!=Screen.Home)TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick=dispatcher::onBackPressed){Text("‹", fontSize = 30.sp, modifier = Modifier.semantics { contentDescription = backLabel })}
     })}) { insets ->
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
             if (state.solving) SolvingScreen(state, vm)
-            else if (state.screen == Screen.Guide) GuideScreen(state, vm)
+            else if (state.screen == Screen.Guide) GuideScreen(state, vm, dispatcher::onBackPressed)
             else if (state.screen == Screen.Review) ReviewScreen(state, vm)
             else key(state.screen) {
                 val scroll = rememberScrollState()

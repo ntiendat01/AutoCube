@@ -39,10 +39,16 @@ internal fun DrawScope.drawTile(facet: Facet, points: List<Offset>, scale: Float
     drawPath(sticker, Brush.linearGradient(
         listOf(Color.White.copy(alpha = .52f), Color.Transparent, Color.Black.copy(alpha = .26f)),
         start, end), style = Stroke(rim * 1.35f))
-    if (facet.layer) {
+    if (facet.layer || facet.changed) {
         val width = (scale * .047f).coerceIn(1.2.dp.toPx(), 2.8.dp.toPx())
         drawPath(sticker, Ink.copy(alpha = .65f), style = Stroke(width + rim))
         drawPath(sticker, Mint, style = Stroke(width))
+    }
+    if (facet.changed) {
+        val width = points.maxOf { it.x } - points.minOf { it.x }
+        val radius = minOf(scale * .095f, minOf(width, height) * .15f, 5.dp.toPx())
+        drawCircle(Ink, radius * 1.45f, center)
+        drawCircle(Mint, radius, center)
     }
 }
 

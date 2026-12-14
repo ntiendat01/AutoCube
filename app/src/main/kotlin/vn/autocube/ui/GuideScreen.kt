@@ -1,8 +1,6 @@
 package vn.autocube.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -13,96 +11,82 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import vn.autocube.AppState
 import vn.autocube.AppViewModel
 import vn.autocube.R
 
 @Composable
-fun GuideScreen(state: AppState, vm: AppViewModel) {
+fun GuideScreen(state: AppState, vm: AppViewModel, onBack: () -> Unit) {
     val session = state.session ?: return
     if (session.finished) return
     var preview by rememberSaveable(session.revision) { mutableStateOf<Int?>(null) }
     var all by rememberSaveable { mutableStateOf(false) }
     var slow by rememberSaveable { mutableStateOf(false) }
     val index = preview ?: session.confirmed
-    val reference = preview != null
-    BackHandler(reference && !all) { preview = null }
-    fun select(next: Int) { preview = next.takeIf { it != session.confirmed } }
-    key(session.revision,index) {
-        GuideTurn(state,vm,index,reference,slow,{ slow=it },{ preview=null },::select,{ all=true })
+    val step = remember(session, index) { GuideStep(session, index) }
+    val play = rememberPlayback(step, slow)
+    BackHandler(step.reference && !all) { preview = null }
+    fun select(next: Int) {
+        if (!state.busy && next in session.moves.indices) preview = next.takeIf { it != session.confirmed }
     }
-    if (all) SolutionSheet(session,dismiss = { all=false },select = { select(it); all=false })
+    fun replay() { if (!state.busy) play.replay(slow) }
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        GuideHeader(play, onBack)
+        GuideContent(play, state, vm, slow, { slow = it }, ::select, ::replay, { all = true })
+    }
+    if (all) SolutionSheet(session, dismiss = { all = false },
+        select = { select(it); all = false }, viewed = index)
 }
 
 @Composable
-private fun GuideTurn(
-    state: AppState, vm: AppViewModel, index: Int, reference: Boolean,
-    slow: Boolean, setSlow: (Boolean) -> Unit, current: () -> Unit,
-    preview: (Int) -> Unit, all: () -> Unit
+private fun GuideContent(
+    play: GuidePlayback, state: AppState, vm: AppViewModel, slow: Boolean, setSlow: (Boolean) -> Unit,
+    select: (Int) -> Unit, replay: () -> Unit, all: () -> Unit
 ) {
-    val session = state.session ?: return
-    val move = session.moves[index]
-    val cube = remember(session,index) { session.initial.apply(session.moves.take(index)) }
-    val progress = remember { Animatable(0f) }
-    var playing by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    fun replay() {
-        if (playing || state.busy) return
-        playing = true
-        scope.launch {
-            try { progress.snapTo(0f); progress.animateTo(1f,tween(if (slow) 1500 else 900)) }
-            finally { playing=false }
-        }
-    }
-    LaunchedEffect(Unit) { if (reference) replay() }
-    val after = progress.value == 1f
-    BoxWithConstraints(Modifier.fillMaxSize(),contentAlignment = Alignment.TopCenter) {
+    val step = play.step
+    val session = step.session
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val wide = maxWidth >= 600.dp && maxWidth > maxHeight
-        val compact = maxHeight < 650.dp
-        val status: @Composable () -> Unit = {
-            GuideHeader(index,session.moves.size,after,!playing && !state.busy,reference,session.confirmed) {
-                scope.launch { progress.snapTo(if (after) 0f else 1f) }
-            }
-        }
+        val compact = maxHeight < 560.dp
         val plan: @Composable () -> Unit = {
-            LinearProgressIndicator(progress = { session.confirmed.toFloat()/session.moves.size },
-                modifier = Modifier.fillMaxWidth().height(4.dp),color = MaterialTheme.colorScheme.secondary,
+            LinearProgressIndicator(progress = { session.confirmed.toFloat() / session.moves.size },
+                modifier = Modifier.fillMaxWidth().height(4.dp), color = MaterialTheme.colorScheme.secondary,
                 trackColor = MaterialTheme.colorScheme.outlineVariant)
-            UpcomingMoves(session,index,preview,all)
+            UpcomingMoves(step, select, all)
+        }
+        val settings: @Composable () -> Unit = {
+            PlaybackSpeed(slow, setSlow, !play.playing)
+            if (!step.reference && session.confirmed > 0)
+                SecondaryAction(stringResource(R.string.previous_step), !state.busy && !play.playing, vm::openHistory)
         }
         val footer: @Composable () -> Unit = {
-            GuideFooter(state.busy,playing,reference,::replay,current,
-                { vm.confirm(session.revision,session.confirmed) },vm::recover)
+            GuideFooter(play, state.busy, replay, select,
+                { vm.confirm(session.revision, session.confirmed) }, vm::recover)
         }
+        val scroll = rememberScrollState()
+        LaunchedEffect(step) { scroll.scrollTo(0) }
         if (wide) Row(Modifier.widthIn(max = 1100.dp).fillMaxSize().padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            Column(Modifier.weight(1.15f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                InteractiveCube(cube, move, progress.value, true, !playing && !state.busy, ::replay)
-                Orientation()
+            Column(Modifier.weight(1.15f).verticalScroll(rememberScrollState())) {
+                InteractiveCube(play, true, !state.busy, replay, select)
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                Column(Modifier.weight(1f).verticalScroll(scroll),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    status()
-                    MoveInstructions(move,compact = true)
+                    MoveInstructions(step.move, compact = true)
                     plan()
-                    PlaybackSpeed(slow,setSlow,!playing)
-                    if (session.confirmed > 0) SecondaryAction(stringResource(R.string.previous_step),!state.busy && !playing,vm::openHistory)
+                    settings()
                 }
                 footer()
             }
         } else Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp,vertical = if (compact) 4.dp else 8.dp),
-                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 10.dp)) {
-                status()
+            Column(Modifier.weight(1f).verticalScroll(scroll)
+                .padding(horizontal = 20.dp, vertical = if (compact) 4.dp else 8.dp),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
                 plan()
-                MoveInstructions(move)
-                InteractiveCube(cube, move, progress.value, compact, !playing && !state.busy, ::replay)
-                Orientation()
-                PlaybackSpeed(slow,setSlow,!playing)
-                if (session.confirmed > 0) SecondaryAction(stringResource(R.string.previous_step),!state.busy && !playing,vm::openHistory)
+                MoveInstructions(step.move)
+                InteractiveCube(play, compact, !state.busy, replay, select)
+                settings()
             }
             footer()
         }

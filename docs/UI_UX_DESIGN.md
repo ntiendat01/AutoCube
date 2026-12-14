@@ -120,7 +120,7 @@ Thiết kế tham chiếu ở viewport 390×844dp, xác minh thêm 360×640dp. K
 - Compact dưới 600dp chiều rộng khả dụng: một cột. Vùng cube khoảng 240–320dp khi đủ chỗ; màn thấp cho phép cuộn nội dung, không thu nhỏ chữ để ép vừa.
 - Từ 600dp hoặc landscape đủ rộng: hai pane; cube/camera khoảng 55%, hướng dẫn khoảng 45%. Pane điều khiển tối đa 420dp. Trên màn lớn căn cụm nội dung giữa, tổng rộng tối đa 1100dp. Đây là breakpoint của dự án.
 - Tôn trọng fold/hinge nếu có; không đặt CTA hoặc cube dưới bản lề. Có fallback một cột khi hai pane không đủ chỗ.
-- Không có bottom navigation. System Back từ Guide lưu tiến độ rồi về Home; từ editor đóng editor về Review. Back từ loading hủy request và về Review.
+- Không có bottom navigation. System Back đóng lớp đang mở, thoát xem tham khảo, rồi từ bước đang làm về Home với tiến độ đã lưu; từ editor đóng editor về Review. Back từ loading hủy request và về Review.
 
 ## 5. Màn hình và nội dung cụ thể
 
@@ -180,25 +180,24 @@ Cube tĩnh, spinner nhỏ, “Đang tìm lời giải…”, nút “Hủy”. K
 
 Cập nhật 12/12/2026 theo [Smart Recovery](SMART_RECOVERY.md). Guide và Check có “Xem bước trước” khi đã xác nhận ít nhất một nước. Màn tham khảo có hình trước/sau, nút đổi bước và “Về bước hiện tại”, luôn hiện số bước đã xác nhận. Recovery chia thành lựa chọn tình huống, câu hỏi xoay thật và so sánh trước/sau. Align khi resume đặt câu hỏi xoay thêm ở đầu màn, khóa “Đã cầm đúng” cho tới khi người dùng xác nhận chưa xoay thêm. Bản nháp quét lại có banner phiên trước và xác nhận trước khi bỏ bản nháp để khôi phục.
 
-Bản nâng cấp ngày 12/12/2026 theo [GUIDE_UI.md](GUIDE_UI.md) dùng mũi tên cung trên mặt xoay và orbit/pinch 3D. Guide giữ thanh các nước sắp tới, bảng toàn bộ mở từ dưới. Align có ô thu gọn mở cùng bảng ở chế độ đọc. Chạm một nước khác trong Guide để xem trước/xem lại, có nhãn tham khảo và thay CTA xác nhận bằng Về bước hiện tại. Tốc độ 900/1500ms, Replay ở cạnh xác nhận trong footer. Nội dung cuộn khi màn thấp hoặc phóng chữ. Khung ngang đủ rộng chia cube và nội dung thành hai phần.
+Bản nâng cấp ngày 12/12/2026 theo [GUIDE_UI.md](GUIDE_UI.md) dùng mũi tên cung trên mặt xoay và orbit/pinch 3D. Guide giữ thanh các nước sắp tới, bảng toàn bộ mở từ dưới. Align có ô thu gọn mở cùng bảng ở chế độ đọc. Chạm một nước khác trong Guide để xem trước/xem lại, có nhãn tham khảo và thay CTA xác nhận bằng nút về bước đang làm. Tốc độ 900/1500ms, Replay ở cạnh xác nhận trong footer. Nội dung cuộn khi màn thấp hoặc phóng chữ. Khung ngang đủ rộng chia cube và nội dung thành hai phần.
 
 Mặc định B/L/D được nhìn ở góc thấy mặt đang xoay, U/R/F theo góc chuẩn. Mini cube tham chiếu cùng trạng thái ở hướng U/F chỉ hiện khi đổi góc. Nút reset đưa góc và zoom về chuẩn. Tâm và màu sticker giữ nguyên. Các thao tác đọc, xem trước và đổi góc không ghi session.
 
-Từ 14/12/2026, thanh điều khiển nằm dưới mô hình. Chạm biểu tượng bốn góc để mở toàn màn hình. Chế độ này giữ ký hiệu, trạng thái trước/trong/sau khi xoay, hai màu tâm và nút phát lại. Đóng hoặc Back giữ góc nhìn và độ phóng. Người dùng trở về bước đang làm để xác nhận.
+Từ 14/12/2026, hai màu tâm nằm cạnh nhãn Giữ khối, tách với góc quan sát. Điều khiển nằm dưới mô hình. Nút bốn góc mở toàn màn hình, giữ số bước, chế độ tham khảo, hướng xoay bằng chữ, Trước/Sau, duyệt hai chiều và phát lại. Đóng hoặc Back giữ bước đang xem, góc nhìn và độ phóng. Người dùng về bước đang làm để xác nhận. Khi tham khảo, ẩn các thao tác phục hồi và xác nhận. Thanh bước và bảng toàn bộ chọn cùng một nước, thanh tiến độ luôn theo số đã xác nhận.
 
 ```text
 ┌──────────────────────────────┐
-│ ‹  Hướng dẫn giải         ⋮ │
-│ Bước 7 / 23                 │
+│ ‹ Bước 7 / 23  [Trước | Sau] │
 │ ━━━━━━━╸━━━━━━━━━━━━━━━━━━━ │
 │ [7 R] [8 U] [9 F2] [Toàn bộ] │
 │ R     Xoay mặt phải          │
 │ ¼ vòng theo chiều kim đồng   │
 │ hồ khi nhìn vào mặt phải.    │
+│ Giữ khối · {màu U} · {màu F} │
 │          CUBE 3D             │
 │    lớp đang xoay + mũi tên   │
 │ [−] [+] [Xem mặt] [↺] [⛶]    │
-│ Trên {màu U}  Trước {màu F}  │
 │ [Bình thường] [Chậm]         │
 │ [Xem lại]       [Đã xoay]    │
 │    Khối không giống hình     │
@@ -207,7 +206,7 @@ Từ 14/12/2026, thanh điều khiển nằm dưới mô hình. Chạm biểu t�
 
 “Đã xoay” là CTA mint duy nhất. Tiến độ thanh = số bước đã xác nhận / tổng bước; “Bước 7/23” tức đang chờ làm bước 7, mới xác nhận 6 bước. Sau bước cuối sang màn kiểm tra khối thật. Camera tắt trong Guide.
 
-Mô hình hiển thị trạng thái dự đoán của phiên. Hậu tố `2` đi kèm “½ vòng”. Khi hoạt ảnh kết thúc, nhãn “Sau khi xoay” cho biết kết quả dự kiến. Xem lại bắt đầu từ trước bước, không tăng tiến độ. Nút “Về hướng chuẩn” được bật khi người dùng đổi góc hoặc mức phóng.
+Mô hình hiển thị trạng thái dự đoán của phiên. Hậu tố `2` đi kèm “½ vòng”. Khi hoạt ảnh kết thúc, chọn “Sau”, ẩn mũi tên và đánh dấu những ô dự kiến đổi màu. Xem lại bắt đầu từ trước bước, không tăng tiến độ. Nút “Về hướng chuẩn” được bật khi người dùng đổi góc hoặc mức phóng.
 
 Menu có “Tạm dừng”, “Xem bước trước” khi k > 0, “Tôi bấm nhầm”. Chế độ xem bước trước có nhãn tham khảo và CTA “Về bước hiện tại”; không có “Đã xoay”. Recovery sheet có “Căn lại hướng” / “Quét lại khối”, giải thích ngắn rằng quét lại tính lời giải từ khối đang cầm.
 

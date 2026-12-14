@@ -27,17 +27,18 @@ import vn.autocube.cube.*
 
 @Composable
 internal fun InteractiveCube(
-    cube: Cube, move: Move, progress: Float, compact: Boolean,
-    canReplay: Boolean, replay: () -> Unit
+    play: GuidePlayback, compact: Boolean, enabled: Boolean, replay: () -> Unit, select: (Int) -> Unit
 ) {
+    val step = play.step
+    val move = step.move
     val initial = remember(move.face) { CubeView.initial(move.face) }
-    var yaw by rememberSaveable(move.face) { mutableFloatStateOf(initial.yaw) }
-    var pitch by rememberSaveable(move.face) { mutableFloatStateOf(initial.pitch) }
-    var zoom by rememberSaveable(move.face) { mutableFloatStateOf(initial.zoom) }
+    var yaw by rememberSaveable(step) { mutableFloatStateOf(initial.yaw) }
+    var pitch by rememberSaveable(step) { mutableFloatStateOf(initial.pitch) }
+    var zoom by rememberSaveable(step) { mutableFloatStateOf(initial.zoom) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     val view = CubeView(yaw, pitch, zoom)
-    val scope = rememberCoroutineScope()
-    var motion by remember { mutableStateOf<Job?>(null) }
+    val scope = key(step) { rememberCoroutineScope() }
+    var motion by remember(step) { mutableStateOf<Job?>(null) }
     fun update(next: CubeView) {
         yaw = next.yaw
         pitch = next.pitch
@@ -50,37 +51,49 @@ internal fun InteractiveCube(
         }
     }
     val stage: @Composable (Modifier) -> Unit = { bounds ->
-        CubeStage(cube, move, progress, view, bounds, ::change) { dx, dy, scale ->
+        CubeStage(play, view, bounds, ::change) { dx, dy, scale ->
             motion?.cancel()
             update(CubeView(yaw,pitch,zoom).orbit(dx,dy,scale))
         }
     }
+    val grip: @Composable () -> Unit = { GuideGrip(play, view) }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         val ratio = if (compact) 2.22f else 1.36f
         val bounds = Modifier.widthIn(max = 460.dp).fillMaxWidth().aspectRatio(ratio)
+        grip()
         if (expanded) Spacer(bounds) else stage(bounds)
-        CubeControls(cube, move.face, view, ::change) { expanded = true }
+        CubeControls(step.before, move.face, view, ::change) { if (enabled) expanded = true }
     }
-    if (expanded) CubeInspector(move, progress, canReplay, replay, { expanded = false }, stage) {
-        CubeControls(cube, move.face, view, ::change)
+    if (expanded) CubeInspector(play, replay, select, { expanded = false }, stage, grip) {
+        CubeControls(step.before, move.face, view, ::change)
     }
 }
 
 @Composable
 private fun CubeStage(
-    cube: Cube, move: Move, progress: Float, view: CubeView, modifier: Modifier,
+    play: GuidePlayback, view: CubeView, modifier: Modifier,
     change: (CubeView) -> Unit, drag: (Float, Float, Float) -> Unit
 ) {
+    val step = play.step
+    val move = step.move
     val onDrag by rememberUpdatedState(drag)
     val density = LocalDensity.current.density
-    val description = stringResource(R.string.interactive_cube, faceName(move.face))
+    val phase = when {
+        play.playing -> stringResource(R.string.cube_playing)
+        play.after -> stringResource(R.string.guide_after_description, step.changedCount)
+        else -> stringResource(R.string.before_move)
+    }
+    val description = stringResource(R.string.guide_description,
+        stringResource(R.string.interactive_cube, faceName(move.face)), turnText(move), phase)
     val viewLabel = stringResource(if (view == CubeView()) R.string.view_standard_state else R.string.view_changed_state)
     val viewState = stringResource(R.string.view_state, viewLabel, (view.zoom * 100).toInt())
     val reset = stringResource(R.string.view_reset)
     val focus = stringResource(R.string.view_focus, faceName(move.face))
     val zoomIn = stringResource(R.string.view_zoom_in)
     val zoomOut = stringResource(R.string.view_zoom_out)
-    CubeViewport(cube, move = move, progress = progress, view = view, showArrow = true, fillStage = true,
+    CubeViewport(if (play.after) step.after else step.before, move = move.takeUnless { play.after },
+        previous = step.before.takeIf { play.after }, progress = play.progress, view = view,
+        showArrow = !play.after, fillStage = true,
         modifier = modifier.pointerInput(density) {
             detectTransformGestures { _, pan, scale, _ -> onDrag(pan.x / density,pan.y / density,scale) }
         }.clearAndSetSemantics {
@@ -135,8 +148,7 @@ private fun CubeControls(
                 }
             }
         }
-        if (!view.visible(face)) Text(stringResource(R.string.face_hidden),
-            style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+
     }
 }
 

@@ -7,17 +7,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import vn.autocube.R
-import vn.autocube.cube.SolveSession
 
 @Composable
-internal fun UpcomingMoves(session: SolveSession, selected: Int, preview: (Int) -> Unit, all: () -> Unit) {
+internal fun UpcomingMoves(step: GuideStep, preview: (Int) -> Unit, all: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         BoxWithConstraints(Modifier.weight(1f)) {
             val minimum = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 76f else 52f
             val count = ((maxWidth.value+6)/(minimum+6)).toInt().coerceIn(1,5)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                (session.confirmed until minOf(session.confirmed+count,session.moves.size)).forEach { index ->
-                    MoveTile(session,index,index == selected,{ preview(index) },Modifier.weight(1f))
+                step.window(count).forEach { index ->
+                    MoveTile(step.session, index, index == step.index, Modifier.weight(1f)) { preview(index) }
                 }
             }
         }

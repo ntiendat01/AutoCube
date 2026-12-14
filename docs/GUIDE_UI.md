@@ -6,20 +6,21 @@ Thiết kế 12/12/2026. Người dùng đang cầm Rubik thật cần thấy r�
 
 Nền #F4FAFA hoặc theme tối hiện có, chữ #143234, CTA #80DED9 với chữ #083B3D, action #006568, viền #D3E5E5. Be Vietnam Pro cho nội dung, monospace chỉ cho ký hiệu. Khoảng cách 8–16dp, lề 20dp. Cube chiếm vùng trung tâm, tránh card và đoạn giải thích lặp.
 
-    Bước 7/23                  Trước khi xoay
+    ‹ Bước 7/23                 [Trước | Sau]
     tiến độ
     [7 R′] [8 U] [9 F2] [10 L] [Toàn bộ]
     R′   Mặt phải      ¼ vòng ngược chiều
+    Giữ khối   Trên · Trắng  Trước · Xanh lá
     ┌─────────────────────────────────────┐
     │          Cube 3D + mũi tên          │
     └─────────────────────────────────────┘
     [−] [+] [Xem mặt] [U/F] [Mở rộng]
-    Trên / Trước             Bình thường / Chậm
+    Tốc độ                  Bình thường / Chậm
     ───────────────────────────────────────
     [Xem lại]                   [Đã xoay]
     Khối không giống hình
 
-Màn thấp dùng viewport ngang hơn. Màn ngang từ 600dp chia hai cột với cube và hướng cầm bên trái, chỉ dẫn và xác nhận bên phải. Thanh điều khiển nằm dưới vùng vẽ. Nội dung cuộn khi chữ lớn, khu vực xem lại/xác nhận cố định. Mọi nút và ô chọn ít nhất 48dp.
+Số bước và bộ chọn Trước/Sau nằm ở đầu màn, vẫn hiển thị khi cuộn. Màn thấp dùng viewport ngang hơn. Màn ngang từ 600dp chia hai cột với cube và hướng cầm bên trái, chỉ dẫn và xác nhận bên phải. Thanh điều khiển nằm dưới vùng vẽ. Nội dung cuộn khi chữ lớn, khu vực xem lại/xác nhận cố định. Mọi nút và ô chọn ít nhất 48dp.
 
 ## Tương tác 3D
 
@@ -42,7 +43,25 @@ Cung mũi tên nằm trên mặt đang xoay, dùng basis right/up/normal từ do
 
 Thanh chính hiển thị bước hiện tại cùng tối đa bốn bước tiếp theo, tự về bước hiện tại sau khi xác nhận. Toàn bộ mở bảng từ dưới với lưới có số thứ tự, trạng thái hiện tại và đã xác nhận. Align cũng dùng bảng này.
 
-Chạm một nước khác để xem tham khảo. Hiển thị nhãn xem trước/xem lại, số bước và nút Về bước hiện tại. Footer trong chế độ này thay nút xác nhận bằng nút về bước hiện tại. Có thể xem lại animation của nước đang tham khảo. Mở/đóng bảng, xem trước, orbit, zoom và animation không ghi checkpoint hoặc tăng confirmed.
+### Đợt 1 · Duyệt từng bước và so sánh · 14/12/2026
+
+Chạm một nước khác để xem tham khảo. Khi xem trước 22/25 ở màn đủ bốn ô, thanh bước hiện 22–25. Gần cuối, lấp chỗ trống bằng các bước liền trước. Mở Toàn bộ sẽ cuộn tới bước đang xem. Ô viền đậm là bước đang xem, dấu ▶ chỉ bước cần làm nếu khác bước đang xem, dấu ✓ chỉ bước đã xác nhận. Thanh tiến độ luôn theo số đã xác nhận. Align giữ bảng chỉ đọc.
+
+    Xem trước 22/25              [Trước | Sau]
+    Đã xác nhận 0 bước
+    [22 B] [23 B′] [24 B2] [25 B2] [Toàn bộ]
+    ...
+    [‹] [Xem lại] [Về bước 1] [›]
+
+Khi tham khảo, dùng hai mũi tên để xem nước liền trước hoặc sau kể cả khi chỉ đủ chỗ cho một ô. Ẩn xác nhận, lịch sử và phục hồi. Khi quay về nước cần làm, khôi phục các thao tác của Guide. Back hệ thống và nút trên thanh tiêu đề cùng thoát tham khảo trước khi về Home.
+
+Toàn màn hình giữ loại bước, số bước, ký hiệu và hướng xoay bằng chữ. Cho xem trước/sau, phát lại và duyệt bước liền kề. Đóng về đúng bước và góc đang xem. Đổi bước khởi tạo góc theo mặt mới. Không có thao tác xác nhận khi mở rộng.
+
+### Đọc hướng và kết quả
+
+- Hai màu dưới nhãn **Giữ khối** luôn theo tâm U/F của phiên. Khi góc nhìn gần trực diện một mặt, thêm nhãn mặt đang nhìn. Nếu quá xiên, ghi góc nghiêng hoặc gợi ý **Xem mặt** khi mặt cần xoay bị khuất.
+- **Trước** hiển thị viền lớp và mũi tên. Trong hoạt ảnh, khóa chọn pha và xác nhận. **Sau** bỏ cung, gắn chấm và viền mint lên vị trí đổi màu, kèm tổng số trên cả sáu mặt. Tâm và các ô cùng màu tại cùng vị trí không có dấu. Đây là dự đoán từ engine.
+- Hai hình dùng chung góc và độ phóng. Xem, kéo, phát lại, mở hoặc đóng bảng và chuyển hình không ghi checkpoint. Khi hệ thống tắt hoạt ảnh, không tự phát lúc tham khảo, nút phát lại chuyển giữa hai hình tĩnh.
 
 Bình thường 900ms, Chậm 1500ms, giữ lựa chọn trong UI khi đổi bước/cấu hình. Tôn trọng animation scale hệ thống bằng hình trước/sau khi giảm chuyển động. Không tự phát vòng lặp. Chỉ xác nhận bước hiện tại bằng nút Đã xoay, gửi revision + index.
 

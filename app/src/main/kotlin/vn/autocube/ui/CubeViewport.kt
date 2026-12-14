@@ -24,11 +24,12 @@ import kotlin.math.PI
 internal fun CubeViewport(
     cube: Cube, modifier: Modifier = Modifier, move: Move? = null,
     progress: Float = 0f, compact: Boolean = false, rotation: ScanRotation? = null,
-    view: CubeView = CubeView(), showArrow: Boolean = false, fillStage: Boolean = false
+    view: CubeView = CubeView(), showArrow: Boolean = false, fillStage: Boolean = false,
+    previous: Cube? = null
 ) {
     val palette = StickerColors
-    val mesh = remember(cube, palette, move?.face, rotation != null) {
-        cubeMesh(cube, palette, move?.face, rotation != null)
+    val mesh = remember(cube, palette, move?.face, rotation != null, previous) {
+        cubeMesh(cube, palette, move?.face, rotation != null, previous)
     }
     val arc = remember(move, showArrow) { if (showArrow && move != null) TurnArc.points(move) else null }
     val description = stringResource(if (rotation == null) R.string.cube_description else R.string.rotate_whole)

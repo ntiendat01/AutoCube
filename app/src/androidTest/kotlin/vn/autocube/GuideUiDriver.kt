@@ -33,6 +33,13 @@ internal class GuideUiDriver(private val test: Instrumentation) {
         it.isVisibleToUser && if (prefix) a.startsWith(text) || b.startsWith(text) else a==text || b==text
     }
     fun has(text: String) = find(text)!=null
+    fun awaitAbsent(text: String) {
+        val deadline = SystemClock.uptimeMillis() + 5000
+        while (has(text)) {
+            check(SystemClock.uptimeMillis() < deadline) { "Still visible: $text" }
+            SystemClock.sleep(100)
+        }
+    }
     fun await(text: String,prefix: Boolean = false): AccessibilityNodeInfo {
         val deadline = SystemClock.uptimeMillis()+10_000
         while (SystemClock.uptimeMillis()<deadline) {
@@ -113,8 +120,8 @@ internal class GuideUiDriver(private val test: Instrumentation) {
         val footer=Rect()
         find("Đã xoay")?.getBoundsInScreen(footer)
         val title=Rect()
-        find("Hướng dẫn giải")?.getBoundsInScreen(title)
-        if (!footer.isEmpty) rect.intersect(0,title.bottom+8,rect.right,footer.top-8)
+        find("Quay lại")?.getBoundsInScreen(title)
+        if (!footer.isEmpty) check(rect.intersect(0,title.bottom+8,rect.right,footer.top-8)) { "No visible cube area" }
         val centerX=rect.centerX().toFloat()
         val centerY=rect.centerY().toFloat()
         val start=SystemClock.uptimeMillis()

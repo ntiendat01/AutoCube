@@ -13,21 +13,25 @@ import vn.autocube.R
 import vn.autocube.cube.Move
 
 @Composable
+internal fun turnText(move: Move) = stringResource(when (move.turns) {
+    2 -> R.string.turn_half
+    3 -> R.string.turn_counter
+    else -> R.string.turn_clockwise
+})
+
+@Composable
 internal fun MoveInstructions(move: Move, compact: Boolean = false) {
     val helpLabel = stringResource(R.string.rotation_help_title)
     var help by remember { mutableStateOf(false) }
     if (compact) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("$move · ${faceName(move.face)}",Modifier.weight(1f),style = MaterialTheme.typography.titleLarge)
-            TextButton(onClick = { help=true },modifier = Modifier.size(48.dp).semantics { contentDescription=helpLabel }) {
+            Text(stringResource(R.string.cube_inspector_title, move.toString(), faceName(move.face)),Modifier.weight(1f),style = MaterialTheme.typography.titleLarge)
+            TextButton(onClick = { help=true },modifier = Modifier.size(48.dp).semantics { contentDescription=helpLabel },
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)) {
                 Text(stringResource(R.string.help_symbol),Modifier.clearAndSetSemantics {})
             }
         }
-        Text(stringResource(when (move.turns) {
-            2 -> R.string.turn_half
-            3 -> R.string.turn_counter
-            else -> R.string.turn_clockwise
-        }),style = MaterialTheme.typography.bodyMedium,color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(turnText(move),style = MaterialTheme.typography.bodyMedium,color = MaterialTheme.colorScheme.onSurfaceVariant)
     } else Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(12.dp),verticalAlignment = Alignment.CenterVertically) {
         Surface(shape = MaterialTheme.shapes.large,color = MaterialTheme.colorScheme.primaryContainer) {
             Text(move.toString(),Modifier.padding(horizontal = 14.dp,vertical = 10.dp),fontSize = 32.sp,
@@ -35,11 +39,7 @@ internal fun MoveInstructions(move: Move, compact: Boolean = false) {
         }
         Column(Modifier.weight(1f),verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.turn_face,faceName(move.face)),style = MaterialTheme.typography.titleLarge)
-            Text(stringResource(when (move.turns) {
-                2 -> R.string.turn_half
-                3 -> R.string.turn_counter
-                else -> R.string.turn_clockwise
-            }),style = MaterialTheme.typography.bodyMedium,color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(turnText(move),style = MaterialTheme.typography.bodyMedium,color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         TextButton(onClick = { help=true },modifier = Modifier.size(48.dp).semantics { contentDescription=helpLabel },contentPadding = PaddingValues(0.dp),
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)) {

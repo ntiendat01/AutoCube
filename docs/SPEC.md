@@ -98,6 +98,10 @@ Guide có kéo orbit, pinch/zoom bằng nút, góc nhìn thấy mặt B/L/D khi 
 
 Nút mở rộng cho phép quan sát và phát lại nước đang xem ở toàn màn hình. Đóng hoặc Back giữ bước, góc và mức phóng hiện tại. Chỉ màn Guide ở bước đang làm có hành động xác nhận. Khi mặt xoay gần như nhìn ngang hoặc bị khuất, ẩn mũi tên và gợi ý “Xem mặt”.
 
+Thanh bước và bảng Toàn bộ trong Guide bám theo bước đang xem. Khi tham khảo, ẩn xác nhận và phục hồi, cho phép duyệt hai chiều và về bước cần làm bằng nút quay lại hoặc nút có số bước đích. Toàn màn hình cho duyệt bước ở chế độ chỉ xem. Đóng giữ bước đang xem, không thay số đã xác nhận.
+
+Cả hai bố cục tách hướng cầm U/F khỏi góc quan sát. Cho chọn Trước hoặc Sau tại cùng góc nhìn. Sau khi xoay, thay mũi tên bằng dấu ở những vị trí có màu dự đoán thay đổi và tổng số ô đổi màu trên khối. Khi hệ thống tắt hoạt ảnh, chuyển hình tĩnh theo thao tác người dùng.
+
 **AC:** nhấn nhanh hai lần không bỏ bước; replay không tăng tiến độ; k là số bước người dùng xác nhận và S(k) luôn bằng apply(initial, moves.take(k)). Sau mất tiến trình ở giữa animation, phục hồi k cuối đã lưu và hỏi người dùng đã xoay thêm hay chưa.
 
 ## FR-07 — Kết thúc và phục hồi

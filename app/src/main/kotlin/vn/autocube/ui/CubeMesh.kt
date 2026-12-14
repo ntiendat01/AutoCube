@@ -6,14 +6,15 @@ import vn.autocube.cube.*
 /** Shell and sticker share one depth key, even when the face is almost edge-on. */
 internal data class Facet(
     val corners: List<Point>, val normal: Point, val center: Point,
-    val sticker: Color?, val layer: Boolean
+    val sticker: Color?, val layer: Boolean, val changed: Boolean
 ) {
     fun transform(turn: (Point) -> Point) = copy(
         corners = corners.map(turn), center = turn(center), normal = turn(normal)
     )
 }
 
-internal fun cubeMesh(cube: Cube, palette: List<Color>, face: Face?, centersOnly: Boolean): List<Facet> = buildList {
+internal fun cubeMesh(cube: Cube, palette: List<Color>, face: Face?, centersOnly: Boolean,
+                      previous: Cube? = null): List<Facet> = buildList {
     val axis = face?.let(Geometry::normal)
     for (x in -1..1) for (y in -1..1) for (z in -1..1) {
         val position = Vec(x,y,z)
@@ -28,15 +29,16 @@ internal fun cubeMesh(cube: Cube, palette: List<Color>, face: Face?, centersOnly
             val center = position.point() + normal.point() * .5f
             val corners = listOf(center + right + up, center + right + up * -1f,
                 center + right * -1f + up * -1f, center + right * -1f + up)
+            val index = if (exterior) Geometry.stickers.indexOf(Sticker(position, normal)) else -1
             val color = if (!exterior) null else {
-                val index = Geometry.stickers.indexOf(Sticker(position,normal))
                 when {
                     !centersOnly -> palette[Face.valueOf(cube.facelets[index].toString()).ordinal]
                     index % 9 == 4 -> palette[side.ordinal]
                     else -> Color(0xFF98ACAE)
                 }
             }
-            add(Facet(corners,normal.point(),center,color,layer))
+            val changed = previous != null && exterior && previous.facelets[index] != cube.facelets[index]
+            add(Facet(corners, normal.point(), center, color, layer, changed))
         }
     }
 }
