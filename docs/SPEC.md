@@ -31,6 +31,8 @@ Màn đầu có “Quét Rubik”, “Nhập màu thủ công”, và “Tiếp 
 
 **AC:** lần mở đầu offline đi đến nhập màu được; không crash nếu camera bị app khác dùng hoặc quyền bị thu hồi. Tạo phiên mới khi có phiên cũ cần lựa chọn rõ “Tiếp tục phiên cũ”/“Bắt đầu lại”.
 
+Từ 15/12/2026, Home ưu tiên Tiếp tục trước mô hình. Tiến độ camera tính mặt đã có mẫu tâm, nhập tay tính ô ngoài tâm trên 48. Khi kết hợp hai cách, hiện số mặt quét và ô còn thiếu riêng. Phiên giải hiển thị nước cần làm hoặc nhắc kiểm tra khối thật. Chi tiết tại [đợt 2](EXPERIENCE_POLISH.md).
+
 ## FR-02 — Hướng khối và quét
 
 Chi tiết Smart Scan và hoạt ảnh xoay cả khối nằm trong [SMART_SCAN.md](SMART_SCAN.md). Bản alpha chọn một trong 24 hướng của khối màu chuẩn.
@@ -63,6 +65,8 @@ Lưới net U ở trên, L-F-R-B ở giữa, D dưới F; chọn mặt để m�
 Nhập tay dùng cùng quy tắc hướng như camera; cho chọn 6 màu tâm khác nhau và điền phần còn lại. Hỗ trợ xoay dữ liệu một mặt 90° trong review với bản xem trước và xác nhận, phục vụ sửa ảnh quét sai cạnh trên. Sau mọi edit, bỏ lời giải cũ và kết quả validation cũ.
 
 **AC:** nút “Tìm lời giải” chỉ hoạt động khi đủ dữ liệu, không còn ô chưa xác nhận và validation hợp lệ; thiếu màu/sai count hiển thị lỗi có vị trí nếu xác định được.
+
+Lưới net giữ từng mặt vuông, nhãn số ô thiếu nằm ngoài lưới. Editor đọc hàng, cột và màu đang chọn, có Ô thiếu tiếp theo. Thao tác này chỉ đổi ô chọn. Lưu màu vẫn phải do người dùng chọn rõ ràng.
 
 ## FR-04 — Validate
 
@@ -112,12 +116,15 @@ Hết move chỉ hiển thị “Đã hết các bước — khối của bạn 
 
 Quét lại từ guide giữ phiên cũ cho đến khi trạng thái mới được xác nhận; khi người dùng bắt đầu thay đổi khối hoặc không chắc trạng thái cũ, đánh dấu phiên cũ cần kiểm tra trước khi resume. Lời giải mới thay thế toàn bộ plan, reset k = 0 và tăng revision, không nối đuôi lời giải cũ.
 
+So sánh trạng thái trong phục hồi cho chọn sáu mặt, kéo và zoom. Đổi giữa hai hình giữ cùng góc nhìn, không ghi checkpoint. Xác nhận nhầm vẫn chỉ lùi khi người dùng trả lời chưa xoay khối thật.
+
 ## Phi chức năng
 
 - MinSdk 26 là baseline đề xuất; targetSdk/compileSdk chọn theo yêu cầu và toolchain hiện hành lúc triển khai.
 - UI phản hồi thao tác trong 100ms mục tiêu; camera preview ≥24fps và analysis ≥5fps trên thiết bị tham chiếu trong điều kiện hỗ trợ. Đo riêng latency từ frame đến gợi ý, mục tiêu p95 ≤250ms.
 - Pause/background giải phóng camera; session snapshot bền vững sau mỗi edit được xác nhận và mỗi bước; ảnh thô không lưu.
 - Có dark/light theme, font scale 200%, TalkBack, giảm chuyển động, không dùng riêng màu để truyền lỗi hoặc chọn mặt.
+- Cài đặt rung, giảm chuyển động và tốc độ minh họa lưu riêng qua các lần mở app. Rung theo hệ thống, chỉ phát sau lưu mặt hoặc xác nhận nước thành công. Giảm chuyển động thay hoạt ảnh bằng hình tĩnh trong Guide và chuyển mặt quét, luôn tôn trọng hệ thống tắt hoạt ảnh.
 - Benchmark và bài test camera ghi model máy, Android version, ánh sáng, cube, cấu hình và sample size. Không lấy emulator làm bằng chứng chất lượng camera.
 
 Chi tiết triển khai Review và quét lại một mặt tại [SMART_REVIEW.md](SMART_REVIEW.md). Nút giải dựa trên validation hiện tại. Lượt quét lại đơn lẻ giữ nguyên năm mặt còn lại.

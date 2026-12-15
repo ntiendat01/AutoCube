@@ -279,3 +279,7 @@ Phạm vi bàn giao lần này: tài liệu triển khai và wireframe chữ. Fo
 ## Smart Review — 12/12/2026
 
 [SMART_REVIEW.md](SMART_REVIEW.md) bổ sung thông báo inline theo loại lỗi, dấu hỏi ở ô thiếu, lọc màu thừa, mở đúng mặt cần sửa, preview xoay 90° và quét lại mặt từ editor. Nút giải cố định, chỉ bật khi hợp lệ. Lỗi toàn khối chưa có vị trí không đánh dấu tùy ý.
+
+## Hoàn thiện trải nghiệm · 15/12/2026
+
+[Đợt 2](EXPERIENCE_POLISH.md) đưa thông tin phiên và Tiếp tục lên trước mô hình ở Home, đếm đúng ô ngoài tâm và mặt có mẫu quét. Lưới net giữ ô vuông, nhãn lỗi nằm bên dưới. Editor có hàng/cột đang chọn và nút tìm ô thiếu tiếp theo. Phục hồi dùng màn đối chiếu đủ sáu mặt, giữ góc khi đổi hình. Nút cài đặt ở thanh trên mở ba tùy chọn rung, giảm chuyển động và tốc độ chậm, có lưu lâu dài. Giữ theme mint và màu sticker theo phiên.

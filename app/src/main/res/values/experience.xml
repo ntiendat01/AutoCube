@@ -1,0 +1,26 @@
+<resources>
+    <string name="experience_settings">Tùy chỉnh trải nghiệm</string>
+    <string name="experience_haptics">Rung phản hồi</string>
+    <string name="experience_haptics_help">Rung nhẹ sau khi lưu mặt hoặc xác nhận bước thành công. Theo cài đặt rung của thiết bị.</string>
+    <string name="experience_motion">Giảm chuyển động</string>
+    <string name="experience_motion_help">Dùng hình trước/sau và đổi góc tức thời. Luôn tôn trọng tùy chọn tắt hoạt ảnh của hệ thống.</string>
+    <string name="experience_slow">Minh họa chậm</string>
+    <string name="experience_slow_help">Giữ tốc độ chậm cho các lần mở app sau.</string>
+    <string name="home_scanned">Đã quét %1$d/6 mặt</string>
+    <string name="home_entered">Đã nhập %1$d/48 ô ngoài tâm</string>
+    <string name="home_missing">Còn %1$d ô cần điền hoặc kiểm tra</string>
+    <string name="home_next_face">Tiếp theo · Mặt %1$s</string>
+    <string name="home_check_colors">Tiếp theo · Kiểm tra 6 mặt</string>
+    <string name="home_next_step">Tiếp theo · Bước %1$d/%2$d · %3$s</string>
+    <string name="home_check_cube">Tiếp theo · Kiểm tra khối thật</string>
+    <string name="review_cell_selected">Đang sửa hàng %1$d, cột %2$d · %3$s</string>
+    <string name="review_next_missing">Ô thiếu tiếp theo</string>
+    <string name="recovery_view">Đối chiếu khối</string>
+    <string name="recovery_view_help">Giữ đúng hai màu tâm. Chọn mặt để xem, rồi đối chiếu khối thật. Các hình đều là trạng thái dự đoán.</string>
+    <string name="recovery_change_face">Nhìn mặt %1$s</string>
+    <string name="recovery_saved">Theo bước đã lưu</string>
+    <string name="recovery_next">Sau nước tiếp theo</string>
+    <string name="scan_static_continue">Đã đổi mặt</string>
+    <string name="recovery_cube_description">Mô hình đối chiếu khối</string>
+    <string name="recovery_cube_view">%1$s. %2$s</string>
+</resources>

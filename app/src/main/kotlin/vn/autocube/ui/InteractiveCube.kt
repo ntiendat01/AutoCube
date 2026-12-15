@@ -36,6 +36,7 @@ internal fun InteractiveCube(
     var pitch by rememberSaveable(step) { mutableFloatStateOf(initial.pitch) }
     var zoom by rememberSaveable(step) { mutableFloatStateOf(initial.zoom) }
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val reduced = reduceCubeMotion()
     val view = CubeView(yaw, pitch, zoom)
     val scope = key(step) { rememberCoroutineScope() }
     var motion by remember(step) { mutableStateOf<Job?>(null) }
@@ -46,6 +47,7 @@ internal fun InteractiveCube(
     }
     fun change(next: CubeView) {
         motion?.cancel()
+        if (reduced) { update(next); return }
         motion = scope.launch {
             animate(0f, 1f, animationSpec = tween(280)) { fraction, _ -> update(view.toward(next, fraction)) }
         }
@@ -109,7 +111,7 @@ private fun CubeStage(
 }
 
 @Composable
-private fun CubeControls(
+internal fun CubeControls(
     cube: Cube, face: Face, view: CubeView, change: (CubeView) -> Unit, expand: (() -> Unit)? = null
 ) {
     val reset = stringResource(R.string.view_reset)

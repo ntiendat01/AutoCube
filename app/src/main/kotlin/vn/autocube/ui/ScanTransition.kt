@@ -33,8 +33,10 @@ fun rotationText(path: ScanRotation): String {
 @Composable
 fun ScanTransition(path: ScanRotation, onFinish: () -> Unit) {
     val position = remember(path) { Animatable(0f) }
+    val reduced = reduceCubeMotion()
     val finish by rememberUpdatedState(onFinish)
-    LaunchedEffect(path) {
+    LaunchedEffect(path, reduced) {
+        if (reduced) { position.snapTo(1f); return@LaunchedEffect }
         delay(180)
         path.turns.indices.forEach { step ->
             position.animateTo((step + 1f) / path.turns.size, tween(if (path.turns.size == 1) 900 else 680))
@@ -49,7 +51,7 @@ fun ScanTransition(path: ScanRotation, onFinish: () -> Unit) {
             Text(stringResource(R.string.rotate_whole), style = MaterialTheme.typography.titleLarge)
             CubeViewport(Cube.SOLVED, Modifier.fillMaxWidth(.85f).weight(1f), progress = position.value, rotation = path)
             TextButton(onClick = onFinish) {
-                Text(stringResource(R.string.skip_rotation), color = MaterialTheme.colorScheme.secondary)
+                Text(stringResource(if (reduced) R.string.scan_static_continue else R.string.skip_rotation), color = MaterialTheme.colorScheme.secondary)
             }
         }
     }

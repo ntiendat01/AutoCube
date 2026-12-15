@@ -137,7 +137,7 @@ stateDiagram-v2
 
 Reducer duy nhất nhận event và tạo session mới. `ConfirmMove(sessionId, revision, expectedIndex)` chỉ hợp lệ khi index khớp k và đang Guiding. Mỗi commit tăng revision, nên callback hoặc double tap cũ không tăng k lần nữa.
 
-Storage dùng snapshot JSON có version, ghi nguyên tử qua temp/rename hoặc AtomicFile trong app-private storage; serialize writes bằng mutex/actor để checkpoint cũ không ghi đè mới. Chỉ mở bước kế sau khi lưu thành công; lưu thất bại giữ draft trong RAM và thông báo retry. Mọi thay đổi đã commit là một transaction gồm k, phase và revision. Preferences nhỏ dùng DataStore. Nếu thêm history nhiều phiên mới đánh giá Room.
+Storage dùng snapshot JSON có version, ghi nguyên tử qua temp/rename hoặc AtomicFile trong app-private storage; serialize writes bằng mutex/actor để checkpoint cũ không ghi đè mới. Chỉ mở bước kế sau khi lưu thành công; lưu thất bại giữ draft trong RAM và thông báo retry. Mọi thay đổi đã commit là một transaction gồm k, phase và revision. Cấu hình trải nghiệm hiện dùng SharedPreferences app-private qua ExperienceViewModel. Nếu thêm history nhiều phiên mới đánh giá Room.
 
 SavedStateHandle giữ route/session ID nhỏ; snapshot disk là nguồn phục hồi bền vững. Reload kiểm tra schema, hash, range của k và replay solution. Snapshot hỏng phải mở đường bắt đầu mới, không crash. Process death trong Solving phục hồi về Reviewing hoặc chạy request mới; trong Guiding phục hồi qua Aligning. Process death giữa xoay vật lý và bấm nút không thể suy ra trạng thái thật: hỏi đã xoay chưa, hoặc quét lại.
 
@@ -157,3 +157,11 @@ Thêm `MoveObserver` xuất observation: visible facelets, pose, chất lượng
 ## Smart Review
 
 ReviewAnalysis là phép phân tích draft thuần Kotlin ở app, dùng CubeValidator hiện có. rescanFace là route tạm trong AppState, không thay schema checkpoint. Quét lại một mặt bỏ phân loại merge toàn khối để bảo toàn các mặt khác. Chỉ commit nhãn và mẫu mặt đích sau xác nhận màu. Chi tiết và tradeoff ở [SMART_REVIEW.md](SMART_REVIEW.md).
+
+## Cài đặt trải nghiệm và phản hồi
+
+`ExperienceViewModel` giữ `ExperienceOptions` bất biến qua StateFlow. Ba giá trị boolean lưu vào SharedPreferences app-private, tách với SessionRepository. Chọn hạ tầng có sẵn cho cấu hình nhỏ, chưa thêm thư viện lưu mới. Compose nhận tùy chọn qua CompositionLocal. Cài đặt tốc độ trong Guide và dialog dùng cùng nguồn dữ liệu.
+
+`feedbackTick` trong AppState là bộ đếm tạm, chỉ tăng khi commit lưu mặt hoặc xác nhận nước thành công. UI phát haptic một lần theo sự kiện, tôn trọng cài đặt app và hệ thống. Bộ đếm không lưu xuống checkpoint nên reload không rung. Lỗi lưu hoặc callback cũ không tạo sự kiện.
+
+`DraftProgress` tính riêng số ô ngoài tâm và mặt có mẫu tâm. Phục hồi so sánh hai trạng thái từ engine tại cùng camera, không ghi phiên khi duyệt hình. Chi tiết hành vi tại [đợt 2](EXPERIENCE_POLISH.md).

@@ -32,6 +32,49 @@ internal class GuideUiDriver(private val test: Instrumentation) {
         val b = it.contentDescription?.toString().orEmpty()
         it.isVisibleToUser && if (prefix) a.startsWith(text) || b.startsWith(text) else a==text || b==text
     }
+    fun scrollTo(text: String) {
+        for (direction in listOf(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) {
+            repeat(12) {
+                if (find(text, true) != null) {
+                    SystemClock.sleep(600)
+                    if (find(text, true) != null) return
+                }
+                nodes().firstOrNull { it.isScrollable }?.performAction(direction)
+                automation.waitForIdle(100, 2000)
+                SystemClock.sleep(180)
+            }
+        }
+        // Small windows can page past a short label. Use a gradual touch scroll as fallback.
+        for (direction in listOf(1, -1)) repeat(24) {
+            if (find(text, true) != null) return
+            val rect = Rect()
+            nodes().firstOrNull { it.isScrollable }?.getBoundsInScreen(rect)
+            if (!rect.isEmpty) {
+                val start = SystemClock.uptimeMillis()
+                val span = rect.height() * .36f
+                val x = rect.exactCenterX()
+                val y = rect.exactCenterY() - direction * span / 2
+                for (i in 0..8) {
+                    val action = when (i) { 0 -> MotionEvent.ACTION_DOWN; 8 -> MotionEvent.ACTION_UP; else -> MotionEvent.ACTION_MOVE }
+                    if (i == 8) SystemClock.sleep(150)
+                    val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action,
+                        x, y + direction * span * minOf(i, 7) / 7, 0)
+                    event.source = InputDevice.SOURCE_TOUCHSCREEN
+                    automation.injectInputEvent(event, true)
+                    event.recycle()
+                    SystemClock.sleep(18)
+                }
+                SystemClock.sleep(200)
+            }
+        }
+        await(text, true)
+    }
+    fun viewState(text: String): String {
+        scrollTo(text)
+        val node = await(text, true)
+        node.refresh()
+        return node.contentDescription?.toString().orEmpty()
+    }
     fun has(text: String) = find(text)!=null
     fun awaitAbsent(text: String) {
         val deadline = SystemClock.uptimeMillis() + 5000
@@ -61,6 +104,7 @@ internal class GuideUiDriver(private val test: Instrumentation) {
                     SystemClock.sleep(250)
                 }
                 nodes().firstOrNull { it.isScrollable }?.performAction(direction)
+                automation.waitForIdle(100, 2000)
                 SystemClock.sleep(200)
             }
         }

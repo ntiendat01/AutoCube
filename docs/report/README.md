@@ -12,3 +12,4 @@ Mỗi task có một file riêng theo mẫu YYYY-MM-DD-ten-task.md. Báo cáo gh
 | 14/12/2026 | [Ưu tiên sau 3D](2026-12-14-uu-tien-sau-cube-3d.md) | Đã phân tích, chưa triển khai đề xuất                           |
 | 14/12/2026 | [Hướng dẫn 3D đợt 1](2026-12-14-guide-dot-1.md)      | Đã kiểm tra trên máy ảo, còn QA máy thật                        |
 | 15/12/2026 | [Hoàn thành từ toàn bộ](2026-12-15-hoan-thanh-tu-toan-bo.md) | Đã kiểm tra máy ảo, còn thiết bị thật |
+| 15/12/2026 | [Hoàn thiện trải nghiệm đợt 2](2026-12-15-trai-nghiem-dot-2.md) | Đã kiểm tra máy ảo, còn QA thiết bị thật |

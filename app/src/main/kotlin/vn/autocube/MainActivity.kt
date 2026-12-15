@@ -44,11 +44,15 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun AutoCubeApp(vm:AppViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val experience: ExperienceViewModel = viewModel()
+    val options by experience.options.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.pauseGuide() }
     var newDialog by remember { mutableStateOf(false) }
     BackHandler(state.screen!=Screen.Home) { if(state.busy)vm.cancelSolve() else vm.back() }
     val palette = remember(state.scheme) { CubePalette(state.scheme) }
-    CompositionLocalProvider(LocalCubePalette provides palette) {
+    CompositionLocalProvider(LocalCubePalette provides palette,
+        LocalExperience provides options, LocalExperienceChange provides experience::update) {
+        CommitFeedback(state.feedbackTick)
         AppScaffold(state, vm) { newDialog = true }
         RecoveryDialog(state, vm)
     }
@@ -65,20 +69,21 @@ private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
         Screen.History->R.string.previous_step;Screen.Guide->R.string.guide;Screen.Check->R.string.check_short;Screen.Complete->R.string.app_name}
     val dispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
     val backLabel = stringResource(R.string.back)
-    Scaffold(topBar={if (state.screen != Screen.Guide) TopAppBar(colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent), title={Text(stringResource(title), style = MaterialTheme.typography.titleLarge)},navigationIcon={
+    Scaffold(topBar={if (state.screen != Screen.Guide) TopAppBar(colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent), title={Text(stringResource(title), style = MaterialTheme.typography.titleLarge)},actions = { SettingsAction() }, navigationIcon={
         if(state.screen!=Screen.Home)TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary), onClick=dispatcher::onBackPressed){Text("‹", fontSize = 30.sp, modifier = Modifier.semantics { contentDescription = backLabel })}
     })}) { insets ->
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
             if (state.solving) SolvingScreen(state, vm)
+            else if (state.screen == Screen.Home) HomeScreen(state, vm, onNew)
             else if (state.screen == Screen.Guide) GuideScreen(state, vm, dispatcher::onBackPressed)
             else if (state.screen == Screen.Review) ReviewScreen(state, vm)
             else key(state.screen) {
                 val scroll = rememberScrollState()
                 Column(Modifier.widthIn(max=640.dp).fillMaxWidth().verticalScroll(scroll).padding(20.dp),
                 verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                PreviousPlanBanner(state, vm)
+                if (state.screen != Screen.Home) PreviousPlanBanner(state, vm)
                 when(state.screen) {
-                    Screen.Home -> HomeScreen(state, vm, onNew)
+                    Screen.Home -> Unit
                     Screen.Setup -> {
                         CubeViewport(Cube.SOLVED)
                         SoftPanel {

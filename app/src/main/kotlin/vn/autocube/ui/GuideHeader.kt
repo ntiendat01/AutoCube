@@ -60,6 +60,7 @@ internal fun GuideHeader(play: GuidePlayback, onBack: () -> Unit) {
                 }
                 heading(Modifier.weight(1f))
                 if (!stacked) PhaseSelector(play)
+                SettingsAction()
             }
             if (stacked) Box(Modifier.align(Alignment.CenterHorizontally)) { PhaseSelector(play) }
         }

@@ -21,7 +21,9 @@ fun GuideScreen(state: AppState, vm: AppViewModel, onBack: () -> Unit) {
     if (session.finished) return
     var preview by rememberSaveable(session.revision) { mutableStateOf<Int?>(null) }
     var all by rememberSaveable { mutableStateOf(false) }
-    var slow by rememberSaveable { mutableStateOf(false) }
+    val slow = LocalExperience.current.slow
+    val change = LocalExperienceChange.current
+    val options = LocalExperience.current
     val index = preview ?: session.confirmed
     val step = remember(session, index) { GuideStep(session, index) }
     val play = rememberPlayback(step, slow)
@@ -32,7 +34,7 @@ fun GuideScreen(state: AppState, vm: AppViewModel, onBack: () -> Unit) {
     fun replay() { if (!state.busy) play.replay(slow) }
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         GuideHeader(play, onBack)
-        GuideContent(play, state, vm, slow, { slow = it }, ::select, ::replay, { all = true })
+        GuideContent(play, state, vm, slow, { change(options.copy(slow = it)) }, ::select, ::replay, { all = true })
     }
     if (all) SolutionSheet(session, dismiss = { all = false },
         select = { select(it); all = false }, viewed = index, busy = state.busy,

@@ -16,6 +16,10 @@ import vn.autocube.R
 fun RecoveryDialog(state: AppState, vm: AppViewModel) {
     if (!state.recovery) return
     val session = state.session ?: return
+    if (state.recoveryPage == RecoveryPage.Compare) {
+        RecoveryComparison(state, vm)
+        return
+    }
     AlertDialog(onDismissRequest = vm::dismissRecovery, containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = { Text(stringResource(when (state.recoveryPage) {
             RecoveryPage.Choices -> R.string.recovery
@@ -45,20 +49,7 @@ fun RecoveryDialog(state: AppState, vm: AppViewModel) {
                         SecondaryAction(stringResource(R.string.already_turned), !state.busy, vm::dismissRecovery)
                         SecondaryAction(stringResource(R.string.unsure_rescan), !state.busy, vm::startRecovery)
                     }
-                    RecoveryPage.Compare -> {
-                        var after by rememberSaveable(session.revision) { mutableStateOf(false) }
-                        val next = session.moves.getOrNull(session.confirmed)
-                        Text(stringResource(R.string.compare_help))
-                        Text(stringResource(if (after && next != null) R.string.after_move else R.string.saved_state),
-                            style = MaterialTheme.typography.titleLarge)
-                        CubeViewport(if (after && next != null) session.predicted.apply(next) else session.predicted, compact = true)
-                        Orientation()
-                        if (next != null) SecondaryAction(stringResource(if (after) R.string.show_saved else R.string.show_next)) {
-                            after = !after
-                        }
-                        SecondaryAction(stringResource(R.string.realign), !state.busy, vm::realign)
-                        SecondaryAction(stringResource(R.string.unsure_rescan), !state.busy, vm::startRecovery)
-                    }
+                    RecoveryPage.Compare -> Unit
                 }
             }
         },

@@ -1,6 +1,6 @@
 # Trạng thái triển khai
 
-Cập nhật 14/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập tay.
+Cập nhật 15/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập tay.
 
 ## Có trong mã nguồn
 
@@ -17,7 +17,7 @@ Cập nhật 14/12/2026. Bản alpha hỗ trợ quét bằng camera và nhập t
 
 - Chưa đo độ chính xác màu, tỷ lệ quét thành công toàn khối và hiệu năng trên điện thoại thật.
 - Có 24 hướng cầm từ bố trí tâm chuẩn. Chưa hỗ trợ bố trí tâm tùy ý.
-- Guide có tốc độ Bình thường/Chậm và hai hình tĩnh nếu hệ thống tắt hoạt ảnh. Chưa có cài đặt lưu lâu dài cho chuyển động, tốc độ và rung. Highlight và mũi tên cần kiểm chứng chiều xoay bằng cube thật.
+- Guide có tốc độ Bình thường/Chậm và hai hình tĩnh nếu hệ thống tắt hoạt ảnh. Đã có cài đặt lưu riêng cho chuyển động, tốc độ và rung. Highlight và mũi tên cần kiểm chứng chiều xoay bằng cube thật.
 - Guide đã có hai cột trên màn ngang từ 600dp và kiểm tra emulator light/dark/font 200%; chưa có alternative net cho accessibility, chưa kiểm tra đầy đủ TalkBack hoặc tablet thật.
 - Smart Review báo thiếu ô, lệch số lượng màu và thông báo theo CubeIssue. Có đối chiếu màu thừa, preview xoay mặt và quét lại đúng mặt. Lỗi cấu trúc toàn khối chưa có vị trí cạnh/góc cụ thể.
 - Đã có bảng tìm kiếm đóng gói offline và tìm nhanh lời giải trong bốn nước. Preparing/Searching được hiển thị riêng. Chưa đo cold latency trên điện thoại thật.
@@ -90,3 +90,11 @@ Cập nhật phối cảnh, ánh sáng, viền lớp và cung chỉ chiều xoay
 ## Hoàn thành từ bảng toàn bộ · 15/12/2026
 
 Bảng lời giải ở Align và Guide có **Hoàn thành**. Người dùng đã tự xoay theo chuỗi có thể xác nhận khối thật đã giải và kết thúc phiên ngay, không cần xác nhận từng nước. Hủy giữ phiên, lỗi lưu cho thử lại. Đây là xác nhận của người dùng, chưa có camera kiểm chứng. Kiểm thử và giới hạn tại [báo cáo task](report/2026-12-15-hoan-thanh-tu-toan-bo.md).
+
+## Hoàn thiện trải nghiệm · Đợt 2 · 15/12/2026
+
+Home đưa Tiếp tục trước mô hình và phân biệt số mặt quét với số ô ngoài tâm. Phục hồi có đối chiếu sáu mặt, giữ góc khi đổi hình, cùng cơ chế xác nhận nhầm và quét lại có bản dự phòng. Lưới kiểm tra màu giữ từng mặt vuông và editor có hàng/cột đang chọn, Ô thiếu tiếp theo. Cài đặt rung, giảm chuyển động và tốc độ chậm lưu app-private qua ViewModel riêng. Rung chỉ được yêu cầu sau lưu mặt hoặc xác nhận bước thành công. Giảm chuyển động áp dụng cả Guide và chuyển mặt quét.
+
+Đã chạy 51 unit test đạt, build debug và lint thành công với 0 lỗi, 26 cảnh báo. Các luồng được kiểm tra trên máy ảo với màn dọc, chữ 200%, ngang và nền tối. Bản cuối của nhánh Home ngang đã được kiểm tra lại toàn bộ kịch bản.
+
+Thiết kế tại [EXPERIENCE_POLISH](EXPERIENCE_POLISH.md), kết quả kiểm thử và giới hạn tại [báo cáo task](report/2026-12-15-trai-nghiem-dot-2.md). Chưa xác minh rung thật, camera và TalkBack đầy đủ trên điện thoại.

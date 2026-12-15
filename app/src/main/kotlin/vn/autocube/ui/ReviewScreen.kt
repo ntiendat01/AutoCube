@@ -34,22 +34,24 @@ import vn.autocube.cube.*
     PreviousPlanBanner(state,vm)
     ReviewFindings(analysis) { editing=analysis.missing.first()/9 }
     Orientation()
-    val largeFont=androidx.compose.ui.platform.LocalDensity.current.fontScale>1.3f
     val rows = listOf(listOf(null,Face.U,null,null), listOf(Face.L,Face.F,Face.R,Face.B), listOf(null,Face.D,null,null))
     rows.forEach { row -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-        row.forEach { face -> Box(Modifier.weight(1f).aspectRatio(if(largeFont) .60f else .85f)) {
+        row.forEach { face -> Box(Modifier.weight(1f)) {
             if (face != null) {
                 val missing = analysis.missing.count { it/9 == face.ordinal }
                 val label = if (missing > 0) stringResource(R.string.review_face_missing,faceName(face),missing)
                     else stringResource(R.string.review_face_open,faceName(face))
-                Column(Modifier.fillMaxSize().padding(2.dp).shadow(3.dp,RoundedCornerShape(10.dp))
+                Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(2.dp).shadow(3.dp,RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainer,RoundedCornerShape(10.dp))
                     .clickable(enabled=!state.busy) { editing=face.ordinal }
                     .semantics(mergeDescendants = true) { contentDescription=label },
                     horizontalAlignment=Alignment.CenterHorizontally) {
-                    FaceGrid(state.draft,face,Modifier.weight(1f),filter)
-                    Text(faceName(face),style=MaterialTheme.typography.labelSmall)
-                    if (missing>0) Text(stringResource(R.string.question_mark),color=MaterialTheme.colorScheme.error)
+                    FaceGrid(state.draft,face,Modifier.fillMaxWidth().aspectRatio(1f),filter)
+                    Text(if (missing > 0) stringResource(R.string.review_face_missing, faceName(face), missing) else faceName(face),
+                        Modifier.padding(horizontal = 2.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        color = if (missing > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                 }
             }
         } }
@@ -96,11 +98,19 @@ import vn.autocube.cube.*
                 Text(stringResource(R.string.edit_face,faceName(face)),style=MaterialTheme.typography.headlineMedium)
                 val up = when(face) { Face.U -> Face.B; Face.D -> Face.F; else -> Face.U }
                 Text(stringResource(R.string.edge_up,faceName(up)))
-                Text(stringResource(R.string.choose_cell))
+                val selectedColor = state.draft[face.ordinal * 9 + cell]
+                val selectedName = if (selectedColor == '?') stringResource(R.string.unknown)
+                    else stringResource(ColorNames[Face.valueOf(selectedColor.toString()).ordinal])
+                Text(stringResource(R.string.review_cell_selected, cell / 3 + 1, cell % 3 + 1, selectedName),
+                    Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                val missingCells = (0..8).filter { state.draft[face.ordinal * 9 + it] == '?' }
+                if (missingCells.isNotEmpty()) SecondaryAction(stringResource(R.string.review_next_missing), !state.busy) {
+                    cell = missingCells.firstOrNull { it > cell } ?: missingCells.first()
+                }
                 LaunchedEffect(state.draft) {
                     if(state.draft[face.ordinal*9+cell]!='?') (0..8).firstOrNull { state.draft[face.ordinal*9+it]=='?' }?.let { cell=it }
                 }
-                repeat(3) { r -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                repeat(3) { r -> Row(Modifier.widthIn(max = 320.dp).fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     repeat(3) { c ->
                         val i=r*3+c; val ch=state.draft[face.ordinal*9+i]
                         val color=if(ch=='?')null else Face.valueOf(ch.toString())
@@ -109,7 +119,7 @@ import vn.autocube.cube.*
                         val status=stringResource(if(i==4) R.string.center_locked else if(ch=='?') R.string.review_cell_status else R.string.choose_cell)
                         Box(Modifier.weight(1f).aspectRatio(1f).heightIn(min=64.dp)
                             .background(color?.let{StickerColors[it.ordinal]} ?: MaterialTheme.colorScheme.surfaceVariant,RoundedCornerShape(4.dp))
-                            .border(if(cell==i)4.dp else 1.dp,if(cell==i)Deep else Ink,RoundedCornerShape(4.dp))
+                            .border(if(cell==i)4.dp else 1.dp,if(cell==i)MaterialTheme.colorScheme.secondary else Ink,RoundedCornerShape(4.dp))
                             .clickable(enabled=i!=4 && !state.busy) { cell=i }
                             .semantics { contentDescription=desc; stateDescription=status; selected=cell==i },contentAlignment=Alignment.Center) {
                             if(i==4)Text(face.name,color=Ink)

@@ -84,3 +84,7 @@ Font scale 200% cho phép phần hướng dẫn scroll; CTA không che nội dun
 ## Checklist visual QA khi có app
 
 Kiểm tra light/dark, font 100%/200%, màn nhỏ, landscape, TalkBack, preview camera thực, cả 18 move ở mọi góc nhìn cho phép, lỗi và loading. Chụp ảnh màn hình các trạng thái để review. Bộ tài liệu hiện tại là wireframe/spec, chưa phải mockup pixel hoàn chỉnh hay UI đã được kiểm chứng trên thiết bị.
+
+## Cập nhật trải nghiệm · 15/12/2026
+
+[Đợt 2](EXPERIENCE_POLISH.md) ưu tiên Tiếp tục và số liệu phiên ở Home. Lưới kiểm tra màu giữ mặt vuông và đưa nhãn lỗi ra ngoài lưới. So sánh khi phục hồi cho xem sáu mặt tại cùng góc. Cài đặt rung, giảm chuyển động và tốc độ được lưu riêng. Khi bật giảm chuyển động, chuyển mặt quét chờ người dùng chọn Đã đổi mặt.

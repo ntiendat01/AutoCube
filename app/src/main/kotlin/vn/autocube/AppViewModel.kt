@@ -21,7 +21,7 @@ data class AppState(
     val samples: List<Int?> = List(54) { null }, val scanFace: Face = Face.F,
     val busy: Boolean = true, val solving: Boolean = false, val error: Int? = null, val recovery: Boolean = false,
     val recoveryPage: RecoveryPage = RecoveryPage.Choices, val resumeCheck: Boolean = false,
-    val rescanFace: Face? = null,
+    val rescanFace: Face? = null, val feedbackTick: Long = 0,
     val previous: SavedPlan? = null, val solveStage: SolveStage = SolveStage.Idle
 )
 fun emptyDraft() = (0..53).joinToString("") { if (it % 9 == 4) Face.entries[it / 9].name else "?" }
@@ -85,11 +85,12 @@ class AppViewModel(
         val merged = if (complete && s.rescanFace == null) ScanPlan.merge(String(draft),raw) else String(draft)
         val next = ScanPlan.order.firstOrNull { raw[it.ordinal*9+4] == null } ?: face
         checkpoint(s.copy(draft = merged, samples = raw.toList(), session = null, scanFace = next,
-            screen = if (complete || s.rescanFace != null) Screen.Review else Screen.Scan, rescanFace = null, error = null))
+            screen = if (complete || s.rescanFace != null) Screen.Review else Screen.Scan, rescanFace = null, error = null), feedback = true)
     }
     fun openReview() { if (!mutable.value.busy) mutable.value = mutable.value.copy(screen = Screen.Review, rescanFace = null, error = null) }
     fun resume() {
         val s = mutable.value
+        if (s.busy) return
         mutable.value = s.copy(screen = if (s.session == null && s.samples.any{it != null} && s.samples.filterIndexed{i,_->i%9==4}.any{it==null}) Screen.Setup else if (s.session == null) Screen.Review else Screen.Align, resumeCheck = s.session != null, error = null)
     }
     fun back() {
@@ -160,7 +161,7 @@ class AppViewModel(
         val old = s.session ?: return
         val next = old.confirm(revision, index)
         if (next == old) return
-        checkpoint(s.copy(session = next, screen = if (next.finished) Screen.Check else Screen.Guide))
+        checkpoint(s.copy(session = next, screen = if (next.finished) Screen.Check else Screen.Guide), feedback = true)
     }
     fun recover() {
         if (!mutable.value.busy && mutable.value.session != null)
@@ -220,15 +221,16 @@ class AppViewModel(
         if (mutable.value.screen == Screen.Check && mutable.value.session?.finished == true)
             checkpoint(mutable.value.copy(screen = Screen.Complete, session = null, draft = emptyDraft(), samples = List(54){null}))
     }
-    private fun checkpoint(next: AppState) {
+    private fun checkpoint(next: AppState, feedback: Boolean = false) {
         if (mutable.value.busy) return
         mutable.value = mutable.value.copy(busy = true)
-        scope.launch { saveAndPublish(next) }
+        scope.launch { saveAndPublish(next, feedback) }
     }
-    private suspend fun saveAndPublish(next: AppState) {
+    private suspend fun saveAndPublish(next: AppState, feedback: Boolean = false) {
         try {
             withContext(Dispatchers.IO) { store.save(Checkpoint(next.draft, next.session, next.samples, next.scheme, next.previous)) }
             mutable.value = next.copy(busy = false, solving = false,
+                feedbackTick = mutable.value.feedbackTick + if (feedback) 1 else 0,
                 screen = if (needsAlignment && next.screen in listOf(Screen.Guide, Screen.Check)) Screen.Align else next.screen,
                 resumeCheck = next.resumeCheck || (needsAlignment && next.screen in listOf(Screen.Guide, Screen.Check)))
         } catch (_: Exception) { mutable.value = mutable.value.copy(busy = false, solving = false, error = R.string.save_failed) }

@@ -9,7 +9,7 @@ import kotlinx.coroutines.launch
 
 /** One animation per viewed step, shared by Guide and its full-screen dialog. */
 @Stable
-internal class GuidePlayback(val step: GuideStep, private val scope: CoroutineScope) {
+internal class GuidePlayback(val step: GuideStep, private val scope: CoroutineScope, private val reducedMotion: Boolean) {
     private val position = Animatable(0f)
     val progress get() = position.value
     val after get() = progress == 1f
@@ -22,7 +22,7 @@ internal class GuidePlayback(val step: GuideStep, private val scope: CoroutineSc
 
     fun replay(slow: Boolean) {
         if (playing) return
-        if (!ValueAnimator.areAnimatorsEnabled()) {
+        if (reducedMotion || !ValueAnimator.areAnimatorsEnabled()) {
             show(!after)
             return
         }
@@ -39,11 +39,14 @@ internal class GuidePlayback(val step: GuideStep, private val scope: CoroutineSc
 }
 
 @Composable
-internal fun rememberPlayback(step: GuideStep, slow: Boolean): GuidePlayback = key(step) {
-    val scope = rememberCoroutineScope()
-    val play = remember { GuidePlayback(step, scope) }
-    LaunchedEffect(Unit) {
-        if (step.reference && ValueAnimator.areAnimatorsEnabled()) play.replay(slow)
+internal fun rememberPlayback(step: GuideStep, slow: Boolean): GuidePlayback {
+    val reduced = reduceCubeMotion()
+    return key(step, reduced) {
+        val scope = rememberCoroutineScope()
+        val play = remember { GuidePlayback(step, scope, reduced) }
+        LaunchedEffect(Unit) {
+            if (step.reference && !reduced && ValueAnimator.areAnimatorsEnabled()) play.replay(slow)
+        }
+        play
     }
-    play
 }
