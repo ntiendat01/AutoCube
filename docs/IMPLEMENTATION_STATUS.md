@@ -86,3 +86,7 @@ Cập nhật phối cảnh, ánh sáng, viền lớp và cung chỉ chiều xoay
 Đã đồng bộ bước đang xem với thanh bước, bảng Toàn bộ và mô hình mở rộng. Nút quay lại và Back cùng thoát tham khảo về bước cần làm. Khi tham khảo không có hành động xác nhận hoặc phục hồi. Guide phân biệt màu tâm cố định với mặt đang nhìn và cho so sánh hai trạng thái dự đoán theo từng ô. Chi tiết tại [GUIDE_UI](GUIDE_UI.md) và [báo cáo kèm ảnh](report/2026-12-14-guide-dot-1.md).
 
 Đã chạy thành công 43 unit test, build hai APK debug, lint có 0 lỗi và 22 cảnh báo. Kiểm tra Guide trên máy ảo Android 15 đạt ở năm cấu hình. Kịch bản đầy đủ xác minh bản lưu chỉ tăng một bước sau khi bấm Đã xoay. Chưa kiểm chứng với điện thoại và Rubik thật, người mới hoặc TalkBack đầy đủ.
+
+## Hoàn thành từ bảng toàn bộ · 15/12/2026
+
+Bảng lời giải ở Align và Guide có **Hoàn thành**. Người dùng đã tự xoay theo chuỗi có thể xác nhận khối thật đã giải và kết thúc phiên ngay, không cần xác nhận từng nước. Hủy giữ phiên, lỗi lưu cho thử lại. Đây là xác nhận của người dùng, chưa có camera kiểm chứng. Kiểm thử và giới hạn tại [báo cáo task](report/2026-12-15-hoan-thanh-tu-toan-bo.md).

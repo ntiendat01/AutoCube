@@ -207,6 +207,15 @@ class AppViewModel(
     fun leaveHistory() {
         if (mutable.value.screen == Screen.History) mutable.value = mutable.value.copy(screen = historyReturn)
     }
+    /** Explicit physical completion from the full plan, independent of per-move progress. */
+    fun completeFromOverview(revision: Long, index: Int) {
+        val s = mutable.value
+        val session = s.session ?: return
+        if (s.busy || s.recovery || s.screen !in listOf(Screen.Align, Screen.Guide) ||
+            session.revision != revision || session.confirmed != index) return
+        checkpoint(s.copy(screen = Screen.Complete, session = null, draft = emptyDraft(),
+            samples = List(54) { null }, previous = null, resumeCheck = false))
+    }
     fun completed() {
         if (mutable.value.screen == Screen.Check && mutable.value.session?.finished == true)
             checkpoint(mutable.value.copy(screen = Screen.Complete, session = null, draft = emptyDraft(), samples = List(54){null}))

@@ -210,6 +210,8 @@ Mô hình hiển thị trạng thái dự đoán của phiên. Hậu tố `2` đ
 
 Menu có “Tạm dừng”, “Xem bước trước” khi k > 0, “Tôi bấm nhầm”. Chế độ xem bước trước có nhãn tham khảo và CTA “Về bước hiện tại”; không có “Đã xoay”. Recovery sheet có “Căn lại hướng” / “Quét lại khối”, giải thích ngắn rằng quét lại tính lời giải từ khối đang cầm.
 
+Từ 15/12/2026, cuối bảng Toàn bộ có CTA mint **Hoàn thành** để người đã tự xoay theo cả chuỗi kết thúc phiên. Nút nằm ngoài lưới cuộn, cao tối thiểu 58dp. Câu hỏi “Khối Rubik đã giải xong?” yêu cầu kiểm tra cả sáu mặt và giải thích việc kết thúc phiên khi chưa bấm từng nước. Có **Khối đã giải** và **Tiếp tục xem**. Hủy giữ nguyên vị trí xem và tiến độ.
+
 ### Hoàn thành / Settings
 
 Hết chuỗi bước: “Khối của bạn đã hoàn thành chưa?”, CTA “Khối đã giải”, secondary “Chưa đúng”. Chỉ sau xác nhận mới hiện “Bạn đã giải xong!” và nút “Giải khối khác”. Không hiển thị thời gian/độ chính xác nếu chưa có dữ liệu hợp lệ để tính.

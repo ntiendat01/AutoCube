@@ -35,7 +35,8 @@ fun GuideScreen(state: AppState, vm: AppViewModel, onBack: () -> Unit) {
         GuideContent(play, state, vm, slow, { slow = it }, ::select, ::replay, { all = true })
     }
     if (all) SolutionSheet(session, dismiss = { all = false },
-        select = { select(it); all = false }, viewed = index)
+        select = { select(it); all = false }, viewed = index, busy = state.busy,
+        complete = { vm.completeFromOverview(session.revision, session.confirmed) })
 }
 
 @Composable

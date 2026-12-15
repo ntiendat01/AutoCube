@@ -25,7 +25,7 @@ Giúp người mới giải một khối Rubik 3×3 đã xáo trộn mà không 
 | P0 | Kiểm tra trạng thái | Màu, tâm, cubie, orientation và parity |
 | P0 | Giải offline | Solver two-phase qua adapter; kiểm chứng lời giải bằng replay |
 | P0 | Hướng dẫn | Mô hình 3D, mũi tên, lời giải thích tiếng Việt, ký hiệu tùy chọn |
-| P0 | Điều khiển tiến độ | Xem lại, xác nhận bước, tạm dừng, tiếp tục phiên gần nhất |
+| P0 | Điều khiển tiến độ | Xem lại, xác nhận bước, tạm dừng, tiếp tục phiên gần nhất. Khi làm theo toàn bộ chuỗi, cho xác nhận khối thật đã giải để kết thúc trực tiếp |
 | P0 | Phục hồi lỗi | Chụp lại mặt, căn lại hướng cầm, quét lại khối và tính lại |
 | P0 | Hoàn tất | Người dùng xác nhận khối thật đã giải; phân biệt với hết danh sách bước |
 | P1 | Tiện ích | Âm thanh đọc bước, lịch sử nhiều phiên, xuất lời giải |

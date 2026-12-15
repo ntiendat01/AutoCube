@@ -106,6 +106,8 @@ Cả hai bố cục tách hướng cầm U/F khỏi góc quan sát. Cho chọn T
 
 ## FR-07 — Kết thúc và phục hồi
 
+Từ 15/12/2026, bảng Toàn bộ ở Align và Guide có nút **Hoàn thành** cố định dưới danh sách. Nút mở câu hỏi “Khối Rubik đã giải xong?” với lựa chọn **Khối đã giải** hoặc **Tiếp tục xem**. Xác nhận khối thật đã đồng màu cả sáu mặt kết thúc phiên trực tiếp, kể cả khi chưa xác nhận từng nước. Hủy hoặc Back giữ nguyên bảng và tiến độ. Đây là hành động kết thúc phiên riêng, không tự tăng k để lấp các bước chưa xác nhận. Nếu lưu thất bại, giữ phiên và cho thử lại. Không thêm nút này vào mô hình toàn màn hình.
+
 Hết move chỉ hiển thị “Đã hết các bước — khối của bạn đã hoàn thành chưa?”. “Khối đã giải” ghi `CompletedByUser`; “Chưa đúng” đi đến quét lại. Không hiển thị “Camera đã xác minh” trong MVP. Phiên có một checkpoint active. Quét lại có thêm một phiên dự phòng cho đến khi thay lời giải thành công. Xem bước trước là chế độ tham khảo trong phiên, không phải lịch sử nhiều phiên. Xóa phiên xóa dữ liệu đã lưu.
 
 Quét lại từ guide giữ phiên cũ cho đến khi trạng thái mới được xác nhận; khi người dùng bắt đầu thay đổi khối hoặc không chắc trạng thái cũ, đánh dấu phiên cũ cần kiểm tra trước khi resume. Lời giải mới thay thế toàn bộ plan, reset k = 0 và tăng revision, không nối đuôi lời giải cũ.

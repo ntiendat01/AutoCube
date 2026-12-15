@@ -23,10 +23,11 @@ import vn.autocube.cube.SolveSession
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> Unit)? = null,
-                  viewed: Int = session.confirmed) {
+                  viewed: Int = session.confirmed, busy: Boolean = false, complete: (() -> Unit)? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val grid = rememberLazyGridState()
     val large = LocalDensity.current.fontScale > 1.3f
+    var finishing by remember(session.revision) { mutableStateOf(false) }
     var notation by remember { mutableStateOf(false) }
     LaunchedEffect(viewed) { grid.scrollToItem(viewed.coerceAtMost(session.moves.lastIndex).coerceAtLeast(0)) }
     ModalBottomSheet(onDismissRequest = dismiss, sheetState = state,
@@ -48,6 +49,10 @@ fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> 
                     MoveTile(session,index, selected = index == viewed, onClick = select?.let { { it(index) } })
                 }
             }
+            if (complete != null) {
+                Spacer(Modifier.height(12.dp))
+                PrimaryAction(stringResource(R.string.finish_solution), !busy) { finishing = true }
+            }
             Row {
                 Box(Modifier.weight(1f)) {
                     SecondaryAction(stringResource(R.string.notation_help)) { notation=true }
@@ -57,6 +62,22 @@ fun SolutionSheet(session: SolveSession, dismiss: () -> Unit, select: ((Int) -> 
 
         }
     }
+    if (finishing && complete != null) AlertDialog(
+        onDismissRequest = { if (!busy) finishing = false },
+        title = { Text(stringResource(R.string.finish_solution_question)) },
+        text = { Text(stringResource(R.string.finish_solution_help), Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = {
+            TextButton(onClick = complete, enabled = !busy,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)) {
+                Text(stringResource(R.string.cube_solved))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { finishing = false }, enabled = !busy,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)) {
+                Text(stringResource(R.string.finish_solution_continue))
+            }
+        })
     if (notation) AlertDialog(onDismissRequest = { notation=false },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = { Text(stringResource(R.string.notation_help)) },

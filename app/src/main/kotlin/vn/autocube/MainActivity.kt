@@ -94,7 +94,9 @@ private fun AppScaffold(state: AppState, vm: AppViewModel, onNew: () -> Unit) {
                     Screen.History -> HistoryScreen(state, vm)
                     Screen.Align -> {
                         if (state.resumeCheck) ResumeCheck(state, vm)
-                        state.session?.let { SolutionOverview(it) }
+                        state.session?.let { session -> SolutionOverview(session, state.busy) {
+                            vm.completeFromOverview(session.revision, session.confirmed)
+                        } }
                         CubeViewport(state.session?.predicted ?: Cube.SOLVED)
                         SoftPanel { Orientation(); Text(stringResource(R.string.align_brief)) }
                         HelpDisclosure(stringResource(R.string.align_help))

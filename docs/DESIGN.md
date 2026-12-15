@@ -72,6 +72,7 @@ Luồng recovery triển khai chi tiết tại [SMART_RECOVERY.md](SMART_RECOVER
 - Xem bước trước mở chế độ tham khảo có nhãn “Đang xem lại — tiến độ vẫn ở bước 7”, nút “Về bước hiện tại”; không đặt nút “Đã xoay” trong chế độ này.
 - Cảnh báo lệch khối giải thích ngắn: “Đặt lại đúng màu trên và trước. Nếu vẫn khác, hãy quét lại khối hiện tại.”
 - Haptic nhẹ khi lưu mặt/xác nhận bước, có thể tắt. Không dùng âm thanh làm tín hiệu duy nhất.
+- Bảng Toàn bộ có Hoàn thành, mở xác nhận khối thật đã giải để kết thúc trực tiếp. Hủy giữ phiên và tiến độ.
 - Hoàn thành chỉ có celebration sau xác nhận người dùng; giảm chuyển động thay animation bằng trạng thái tĩnh.
 
 ## Adaptive và accessibility

@@ -65,6 +65,10 @@ Toàn màn hình giữ loại bước, số bước, ký hiệu và hướng xoa
 
 Bình thường 900ms, Chậm 1500ms, giữ lựa chọn trong UI khi đổi bước/cấu hình. Tôn trọng animation scale hệ thống bằng hình trước/sau khi giảm chuyển động. Không tự phát vòng lặp. Chỉ xác nhận bước hiện tại bằng nút Đã xoay, gửi revision + index.
 
+## Hoàn thành từ bảng toàn bộ · 15/12/2026
+
+Bảng Toàn bộ ở Align và Guide có CTA mint **Hoàn thành** dưới danh sách cuộn, kể cả khi đang xem bước tham khảo. Chạm mở câu hỏi kiểm tra cả sáu mặt. **Khối đã giải** kết thúc phiên bằng một lần lưu. **Tiếp tục xem**, Back hoặc chạm ngoài câu hỏi giữ nguyên tiến độ và bảng. Đóng bảng đơn thuần cũng không kết thúc phiên. Khi lưu, khóa hai lựa chọn xác nhận. Lỗi ghi giữ phiên cũ và cho thử lại. Mô hình mở rộng vẫn chỉ để xem và phát lại.
+
 ## Xác minh
 
 Unit test hình học cung cho cả 18 move, camera nhìn đúng mặt, giới hạn zoom/góc, projection và endpoint animation dùng cùng domain. Chạy app tests, lint và build. Smoke UI kéo/zoom/reset, bảng toàn bộ, preview bước khác, tốc độ, replay, cấu hình màn thấp/ngang và checkpoint giữ nguyên trước xác nhận. Chạy light/dark và font lớn nếu môi trường cho phép. Kiểm tra cube thật và TalkBack đầy đủ vẫn cần máy thật.

@@ -15,7 +15,7 @@ import vn.autocube.cube.SolveSession
 
 /** Align opens the same sheet as Guide. Reading the plan never changes physical progress. */
 @Composable
-fun SolutionOverview(session: SolveSession) {
+fun SolutionOverview(session: SolveSession, busy: Boolean = false, complete: (() -> Unit)? = null) {
     if (session.moves.isEmpty()) return
     var open by rememberSaveable { mutableStateOf(false) }
     Surface(onClick = { open = true }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
@@ -30,5 +30,5 @@ fun SolutionOverview(session: SolveSession) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-    if (open) SolutionSheet(session,{ open = false })
+    if (open) SolutionSheet(session, { open = false }, busy = busy, complete = complete)
 }

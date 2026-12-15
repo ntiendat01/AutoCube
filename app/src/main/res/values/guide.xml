@@ -38,4 +38,8 @@
     <string name="guide_description">%1$s %2$s. %3$s</string>
     <string name="solution_index_current">▶ %1$d</string>
     <string name="guide_viewing">%1$s, Đang xem</string>
+    <string name="finish_solution">Hoàn thành</string>
+    <string name="finish_solution_question">Khối Rubik đã giải xong?</string>
+    <string name="finish_solution_help">Kiểm tra cả 6 mặt, mỗi mặt cần đồng màu. Xác nhận sẽ kết thúc phiên này dù bạn chưa bấm xác nhận từng bước.</string>
+    <string name="finish_solution_continue">Tiếp tục xem</string>
 </resources>
